@@ -194,4 +194,5 @@ strange email can't break it.
 ---
 
 Built by [Judy Lee](https://github.com/judyleeisme), a UX research lead who studies what
-makes people feel at home and builds things for the fun of it.
+makes people feel at home and builds things for the fun of it. Built with
+[Claude](https://claude.ai). MIT licensed.
