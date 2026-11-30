@@ -1,7 +1,7 @@
-# ⌂ Out & about (curated events)
+# ⚑ Events you might be interested in
 
 Runs only on `events.days` (default Mon + Thu). Skip if a brief already sent today
-included an Out & about section.
+included an Events section.
 
 ## What they asked for
 Two lists from setup drive every pick:
@@ -66,7 +66,7 @@ connected, set `conflict: true` when a pick overlaps one of their events (never 
 Choose up to 8 events, ordered by their activity ranking, with at most 3 of any one
 activity so the mix stays varied. Add up to 2 **ongoing** exhibitions (date ranges).
 
-**No repeats:** open the last brief that had Out & about and drop anything already listed.
+**No repeats:** open the last brief that had Events and drop anything already listed.
 
 ## Output (into brief.json → `events`)
 ```json

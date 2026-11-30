@@ -12,7 +12,7 @@ Store nothing new in the config unless the user asks.
 
 **While away** (today falls inside a trip):
 - Weather: use the destination city as the main line.
-- Out & about: switch `city` to the destination, and keep only events during the stay.
+- Events: switch `city` to the destination, and keep only events during the stay.
   Back home, skip events dated while they're away.
 - Headline may nod to the place (one word, not a travel guide).
 

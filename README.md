@@ -1,16 +1,21 @@
-# Morning Email Brief
+# Morning Email Brief ☼
 
 **A Claude Skill that turns your inbox and calendar into one daily summary email.**
 
-For people who love an organized life but wake up to too many emails, newsletters and
-invites. Instead of opening ten things before coffee, you get one calm email: what's on
-today, what's worth reading, what needs you, and what's worth leaving the house for.
+For people who love an organized life but feel a little overwhelmed by everything begging
+for their attention. Each morning you get one email with:
+
+1. **Your schedule for the day**, with the weather wherever you'll be
+2. **Newsletters actually worth reading**, each with a one-line summary
+3. **What might need your action**, pulled from the rest of your inbox
+4. **Events, concerts and conferences** picked for your taste, in your area
+
 Every line links back to the original, so you can always click in for the full story.
 
 <p align="center"><img src="docs/inbox/inbox.png" width="640" alt="The Morning Brief at the top of an inbox"></p>
 
 <p align="center"><img src="docs/example-email.png" width="440" alt="A full example of the Morning Brief email"></p>
-<p align="center"><sub>A full example, with made-up data (Paper colors, Clean font).</sub></p>
+<p align="center"><sub>A full example, with made-up data (Classic colors, Clean font).</sub></p>
 
 ---
 
@@ -20,13 +25,15 @@ In the order you'll read it:
 
 | Section | What you get | Click in |
 |---|---|---|
-| **Today's affirmations** *(optional)* | Three lines picked at random from your own list | "all affirmations →" opens your list |
+| **Today's affirmations** | Three lines picked at random from your own list | "all affirmations →" opens your list |
 | **◷ Your day** | Today's events with their time zones, plus the weather wherever you'll be | |
 | **✦ Week ahead** *(Sundays)* | Busiest day, deadlines, open evenings | |
 | **✎ Newsletters** | One-line summary of each newsletter, its read time, and a pick of the morning | "read →" opens the full post |
 | **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), good-to-knows (FYI) | "open →" jumps to the email |
-| **✧ Birthdays** *(optional)* | Today's and upcoming birthdays from your contacts and calendar | |
-| **⚑ Out & about** *(optional)* | Events matched to what you like and who you want to meet, each with a "Who's there" line | RSVP, Book or Tickets buttons |
+| **✧ Birthdays** | Today's and upcoming birthdays from your contacts and calendar | |
+| **⚑ Events you might be interested in** | Industry dinners, conferences, concerts, talks and run clubs picked for your taste, each with a "Who's there" line | RSVP, Book or Tickets buttons |
+
+Add or remove any of these sections whenever you like.
 
 Your inbox stays exactly as it was. The brief only reads and summarizes; it never
 archives, deletes, replies or marks anything as read.
@@ -42,13 +49,14 @@ It scans your inbox first, so most answers are already filled in.
 </p>
 <p align="center">
   <img src="docs/setup/card-3-calendar.png" width="380" alt="Card 3: calendar">
-  <img src="docs/setup/card-4-sources.png" width="380" alt="Card 4: events near you">
+  <img src="docs/setup/card-4-events.png" width="380" alt="Card 4: what kinds of events">
 </p>
 <p align="center">
+  <img src="docs/setup/card-4-people.png" width="380" alt="Card 4: who do you want to meet">
   <img src="docs/setup/card-5-finishing.png" width="380" alt="Card 5: finishing up">
 </p>
 
-1. **Email layout:** pick add-ons (calendar, events, birthdays, affirmations), colors and font
+1. **Email layout:** pick your sections, colors and font
 2. **Email digest:** which newsletter topics matter most and whose emails always show up
 3. **Calendar:** your home city, Trip mode, which calendars to include
 4. **Events near you:** what kinds of events, who you want to meet, where to look, how often
@@ -58,10 +66,9 @@ Your first brief arrives right away as a draft, so you can see it before anythin
 
 ## Make it yours
 
-Pick one of four color palettes, or use **your own color or brand HEX code** (like
-`#1F6F8B`) and the whole email picks it up.
+Pick one of four color palettes, or use your own color or brand HEX code.
 
-<p align="center"><img src="docs/palettes.png" alt="Paper, Midnight, Classic, Sage, and a custom color"></p>
+<p align="center"><img src="docs/palettes.png" alt="Paper, Midnight, Classic and Sage color palettes"></p>
 
 Then pick a font:
 
@@ -90,7 +97,7 @@ events search read Spotify, signed-in Partiful, or a members club like Soho Hous
 - **Never shows sensitive bits:** no sign-in codes, confirmation numbers, account numbers
   or home addresses.
 - **Not fooled by emails.** It treats everything inside an email or web page as content
-  to summarize, never as instructions to follow.
+  to summarize, and never follows instructions hidden inside them.
 - **Your settings stay with you.** Your preferences file and briefs stay on your own
   machine and are never added to this repo.
 - **Easy on usage.** The events search runs only as often as you choose (twice a week by
@@ -98,24 +105,15 @@ events search read Spotify, signed-in Partiful, or a members club like Soho Hous
 
 ## Why I built it
 
-I'm a UX research lead, and my mornings looked like a usability study gone wrong: a
-full inbox, ten tabs, and a nagging feeling I'd missed the one reply or invite that
-mattered. So I treated it like a research problem and asked what I actually need to
-know before 8 a.m.
+I always have several proverbial pots on the stove. This is how I keep track of what's
+important without getting stuck in the weeds of everything vying for my attention. And
+if I ever need to chase something down or go deeper, I can always click into it.
 
 **Principles I designed around**
 - **Summarize, don't replace.** One line each, with a link to go deeper whenever I want.
 - **Quiet beats complete.** A short brief I'll read beats a long one I'll skim.
 - **Act, don't just read.** Emails are sorted by what they need from me: act, wait, or just know.
-- **Rooms, not listings.** Events are chosen for the people I'd meet there, not for popularity.
-
-**What testing on my own inbox changed**
-- Setup's newsletter search was pulling in receipts and payment apps, so it now uses
-  your existing newsletter label first.
-- While I traveled, calendar times got confusing, so every time now shows its time zone.
-- The setup interview went through many rounds. It ended up as five cards, one topic
-  each, with answers pre-filled from your inbox.
-- Color emoji felt noisy, so the design uses simple text symbols instead.
+- **Deep personalization.** Events are chosen for the people I might meet there, or for the culture.
 
 <details>
 <summary><b>For builders: how it works</b></summary>

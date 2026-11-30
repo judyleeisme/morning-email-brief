@@ -77,7 +77,7 @@ TEXT = "\ufe0e"
 TITLES = {
     "today": "◷ Your day", "week": "✦ Week ahead",
     "newsletters": "✎ Newsletters", "inbox": "⌕ Possible action items",
-    "birthdays": "✧ Birthdays", "events": "⚑ Out &amp; about",
+    "birthdays": "✧ Birthdays", "events": "⚑ Events you might be interested in",
 }
 
 # Event kinds: marker, chip label (plural), legend label, color role
@@ -413,7 +413,7 @@ def events(b, ref: date) -> str:
     if not sec:
         return ""
     items = sorted(sec.get("items") or [], key=lambda x: (x.get("date_iso", ""), x.get("time", "")))
-    out = [section_header(f'{TITLES["events"]} in {e(sec.get("city"))}')]
+    out = [section_header(TITLES["events"], sec.get("city") or "")]
     bands: dict[str, list] = {}
     for it in items:
         try:
@@ -558,7 +558,7 @@ def render_text(b: dict) -> str:
     if b.get("birthdays") and b["birthdays"].get("items"):
         L += ["Birthdays"] + [f"{i.get('when')}: {i.get('who')}" for i in b["birthdays"]["items"]] + [""]
     if b.get("events"):
-        L.append(f"Out & about in {b['events'].get('city')}")
+        L.append(f"Events you might be interested in · {b['events'].get('city')}")
         for it in sorted(b["events"].get("items") or [], key=lambda x: x.get("date_iso", "")):
             bits = [it.get("date_iso"), when(it, b["events"].get("tz")), it.get("name"),
                     it.get("venue"), it.get("room"), it.get("url")]

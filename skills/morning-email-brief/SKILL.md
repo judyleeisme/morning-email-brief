@@ -44,7 +44,7 @@ Read `brief-config.yaml`. Run only the components set to `true`.
 ### Step 1: Window
 Find the last brief you sent (`in:sent subject:"Morning brief"`, newest first). The window
 starts at that message's timestamp; if none, use the last 24 hours. Note its headline,
-affirmations and Out & about items so you don't repeat them.
+affirmations and event picks so you don't repeat them.
 
 ### Step 2: Modules
 Run each enabled module (independently; if one fails, skip it and keep going) and
@@ -61,7 +61,7 @@ Run ➶ Trip mode first if it's on, because it changes the city for weather and 
 | ✎ Newsletters | `modules/newsletters.md` | every run |
 | ⌕ Possible action items (+ waiting on) | `modules/inbox.md` | every run |
 | ✧ Birthdays | `modules/birthdays.md` | every run |
-| ⚑ Out & about | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
+| ⚑ Events you might be interested in | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
 
 ### Step 3: Headline and vibe line
 - Headline: `Good morning, {first_name}`. Only if `look.playful_headlines` is true, about
