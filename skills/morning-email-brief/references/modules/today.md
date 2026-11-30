@@ -8,7 +8,7 @@ Set `today.tz` to the IANA time zone the user is in today (e.g. `America/Los_Ang
 **Every time shows its time zone**, written American-style: "9:30 a.m. PST", "7 p.m. EST"
 (the renderer adds the abbreviation from the `tz` field, so PST/PDT and EST/EDT switch
 automatically). Use the time zone of where the thing happens.
-For `where`, use a short place name: a venue, neighborhood or city ("Pasadena",
+For `where`, use a short place name: a venue, neighborhood, or city ("Pasadena",
 "Zoom"). Never show a full street address, especially not their home's.
 Skip all-day reminders, declined events, events that already ended before the brief is
 sent, and anything matching `today.hide` (e.g. focus blocks, meals). Show times in the

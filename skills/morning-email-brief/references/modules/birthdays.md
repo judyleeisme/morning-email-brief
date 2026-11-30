@@ -11,5 +11,5 @@ in their contact card; if only a first name is available, use that.
 Output, soonest first, at most 4:
 `{"birthdays": {"items": [{"who": "Maya Chen", "when": "Today"}, {"who": "Chris Okafor", "when": "Thu"}]}}`
 
-`when` is "Today", "Tomorrow" or a short weekday. Add an optional short `note` only if
+`when` is "Today", "Tomorrow", or a short weekday. Add an optional short `note` only if
 the user wrote one on the event (e.g. "turning 30"). Never draft or send messages for them.

@@ -8,7 +8,7 @@ for their attention. Each morning you get one email with:
 1. **Your schedule for the day**, with the weather wherever you'll be
 2. **Newsletters actually worth reading**, each with a one-line summary
 3. **What might need your action**, pulled from the rest of your inbox
-4. **Events, concerts and conferences** picked for your taste, in your area
+4. **Events, concerts, and conferences** picked for your taste, in your area
 
 Every line links back to the original, so you can always click in for the full story.
 
@@ -21,11 +21,11 @@ Works with **Gmail** and **Google Calendar**, inside your own Claude account.
 
 Pick one of four color palettes, or use your own color or brand HEX code.
 
-<p align="center"><img src="docs/palettes.png" width="760" alt="Paper, Midnight, Classic and Sage color palettes"></p>
+<p align="center"><img src="docs/palettes.png" width="760" alt="Paper, Midnight, Classic, and Sage color palettes"></p>
 
 Then pick a font:
 
-<p align="center"><img src="docs/fonts.png" width="600" alt="Editorial, Modern, Clean and Bookish fonts"></p>
+<p align="center"><img src="docs/fonts.png" width="600" alt="Editorial, Modern, Clean, and Bookish fonts"></p>
 
 You can change anything later by just asking: *"switch me to Midnight," "use #E4572E as my
 color," "add birthdays," "more music events, fewer talks."*
@@ -34,25 +34,25 @@ color," "add birthdays," "more music events, fewer talks."*
 
 Every morning, Claude checks the places your life already lives, then writes one email.
 
-<p align="center"><img src="docs/sources.gif" width="760" alt="Animation: Claude reads Google Calendar, Gmail, Contacts, Spotify, Partiful and a members club, and the morning email fills in section by section"></p>
-<p align="center"><sub>Made-up data. Spotify, Partiful and members clubs are optional.</sub></p>
+<p align="center"><img src="docs/sources.gif" width="760" alt="Animation: Claude reads Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club; then the morning email fills in section by section"></p>
+<p align="center"><sub>Made-up data. Spotify, Partiful, and members clubs are optional.</sub></p>
 
 In the order you'll read it:
 
 | Section | What you get | Comes from | Click in |
 |---|---|---|---|
-| **Today's affirmations** | Three lines picked at random from your own list | Your own list (a Notion page, Google Doc or file) | "all affirmations →" |
+| **Today's affirmations** | Three lines picked at random from your own list | Your own list (a Notion page, Google Doc, or file) | "all affirmations →" |
 | **◷ Your day** | Today's events with their time zones, plus the weather wherever you'll be | Google Calendar | |
 | **✦ Week ahead** *(Sundays)* | Busiest day, deadlines, open evenings | Google Calendar | |
 | **✎ Newsletters** | One-line summary of each newsletter, its read time, and a pick of the morning | Gmail | "read →" opens the full post |
 | **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), good-to-knows (FYI) | Gmail | "open →" jumps to the email |
 | **✧ Birthdays** | Today's and upcoming birthdays | Google Contacts and Calendar | |
-| **⚑ Events you might be interested in** | Industry dinners, conferences, concerts, talks and run clubs picked for your taste, each with a "Who's there" line | Your invites, Luma, Partiful, Spotify, a members club like Soho House | RSVP, Book or Tickets buttons |
+| **⚑ Events you might be interested in** | Industry dinners, conferences, concerts, talks, and run clubs picked for your taste, each with a "Who's there" line | Your invites, Luma, Partiful, Spotify, and a members club like Soho House | RSVP, Book, or Tickets buttons |
 
 Add or remove any of these sections whenever you like.
 
 Your inbox stays exactly as it was. The brief only reads and summarizes; it never
-archives, deletes, replies or marks anything as read.
+archives, deletes, replies, or marks anything as read.
 
 ## Set up in 5 taps
 
@@ -72,11 +72,11 @@ It scans your inbox first, so most answers are already filled in.
   <img src="docs/setup/card-5-finishing.png" width="380" alt="Card 5: finishing up">
 </p>
 
-1. **Email layout:** pick your sections, colors and font
+1. **Email layout:** pick your sections, colors, and font
 2. **Email digest:** which newsletter topics matter most and whose emails always show up
 3. **Calendar:** your home city, Trip mode, which calendars to include
 4. **Events near you:** what kinds of events, who you want to meet, where to look, how often
-5. **Finishing up:** your affirmations link, send time, draft or send
+5. **Finishing up:** your affirmations link, send time, and draft or send
 
 Your first brief arrives right away as a draft, so you can see it before anything is scheduled.
 
@@ -105,7 +105,7 @@ Partiful, or a members club like Soho House.
 
 ## Is it safe?
 
-1. **Read-only.** It reads your mail, calendar and (if you allow it) a few websites. The
+1. **Read-only.** It reads your mail, your calendar, and (if you allow it) a few websites. The
    only thing it ever sends is the brief, to you.
 2. **Never shows sensitive bits:** no sign-in codes, confirmation numbers, account numbers
    or home addresses.
@@ -161,11 +161,11 @@ skills/morning-email-brief/
 
 **Why split Claude and code?** Claude does the judgment: what's worth reading, which
 event is worth your evening. Small Python scripts do the exact jobs (layout, escaping,
-weather, randomness), so the email looks the same every day and a strange email can't
+weather, and randomness), so the email looks the same every day and a strange email can't
 break it.
 
 **Events that need your browser.** Scheduled jobs often run while a laptop is asleep
-and silently skip. So the Spotify, signed-in Partiful and members-club searches run as
+and silently skip. So the Spotify, signed-in Partiful, and members-club searches run as
 a separate "events scout" whenever your computer is on. A free hourly check starts
 Claude only when a search is due, and the morning brief uses the latest results.
 

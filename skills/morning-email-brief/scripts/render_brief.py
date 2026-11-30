@@ -40,7 +40,7 @@ FONTS = {
 
 # ── Themes ───────────────────────────────────────────────────────────────────
 THEMES = {
-    # Warm paper, oxblood and periwinkle; fashion-magazine Didone headlines.
+    # Warm paper, oxblood, and periwinkle; fashion-magazine Didone headlines.
     "paper": dict(
         scheme="light only", page="#F3EDE3", card="#FFFDF9", hair="#E7DDCF", dot="#E2D7C7",
         ink="#2A2421", body="#5A4F48", muted="#8A7F76", faint="#B3A698",
@@ -106,7 +106,7 @@ def _mix(a, b, t):
 
 
 def build_theme(palette: str, font_name: str | None = None, accent: str | None = None) -> dict:
-    """Combine a color palette, a font pairing and an optional custom accent color."""
+    """Combine a color palette, a font pairing, and an optional custom accent color."""
     t = dict(THEMES[palette])
     t.update(FONTS[font_name or t["font"]])
     if accent:

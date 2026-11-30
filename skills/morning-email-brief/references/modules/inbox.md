@@ -5,7 +5,7 @@ Non-newsletter mail in the window that is **interesting or needs action**:
 - real people writing to the user (prioritize `inbox.vip` if configured)
 - invitations and RSVP requests from people they know
 - deadlines, bills, renewals, free trials ending, or appointments that need a step
-- notices from artists, venues or organizations they follow (`inbox.follow`)
+- notices from artists, venues, or organizations they follow (`inbox.follow`)
 
 Skip: routine notifications, shipping, receipts, 2FA/sign-in codes, marketing,
 generic event promos (those belong to ⚑ Events), and anything in `inbox.ignore`.

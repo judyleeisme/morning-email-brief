@@ -18,7 +18,7 @@ python3 scripts/pick_affirmations.py pool.txt --n 3 --exclude last_brief.txt
 The script spreads picks across sections when it can, and avoids lines used in the
 previous brief.
 
-**Quote exactly** as written: their capitals, punctuation and wording. Never trim,
+**Quote exactly** as written: their capitals, punctuation, and wording. Never trim,
 soften or rewrite.
 
 If the source can't be read or the pool is empty, omit the section silently and
