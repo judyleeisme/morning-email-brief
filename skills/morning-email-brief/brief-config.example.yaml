@@ -1,0 +1,84 @@
+# Copy to brief-config.yaml, or let the setup interview write it for you.
+# Everything here is a preference. Nothing here should be a password or API key.
+
+profile:
+  first_name: Sam
+  home_city: New York          # default for weather and events
+  timezone: America/New_York
+  interests: [AI products, design research, cities & housing, live music]
+
+delivery:
+  mode: draft                  # draft | send   (start with draft for a week)
+  to: you@example.com
+  time: "06:00"
+
+look:
+  palette: paper               # paper | midnight | classic | sage
+  accent: ""                   # optional custom accent, e.g. "#E4572E" (overrides the palette's)
+  font: editorial              # editorial | modern | clean | bookish
+  playful_headlines: true
+  # Section titles use monochrome text symbols (☀ ◷ ✎ ⌕ ✧ ⚑), never color emoji.
+
+components:                    # core three on; everything else opt-in
+  newsletters: true
+  inbox: true
+  today: true                  # calendar + weather where you'll be
+  weather: false               # standalone weather line (only if today is off)
+  events: true
+  trip: false
+  week_ahead: false
+  birthdays: false
+  affirmations: false
+
+newsletters:
+  label: Newsletters           # optional Gmail label
+  extra_labels: []             # e.g. a label for a forwarded second inbox
+  known_senders: [letters@example.com]
+  skip_senders: []
+  pick_topics: [AI, research methods]
+
+inbox:
+  vip: []                      # names or addresses that always matter
+  follow: []                   # artists, venues, orgs whose notices are welcome
+  ignore: []
+  follow_ups: {enabled: true, days: 7}
+
+today:
+  calendars: all
+  hide: [Focus time, Lunch]
+
+weather:
+  units: c                     # c | f
+
+events:
+  city: New York               # defaults to profile.home_city
+  radius: "45 min by transit"
+  days: [Mon, Thu]
+  mode: standard               # lean = email + public listings only, no browser, no scout (cheapest)
+  scout_every_hours: 168       # browser scout runs when your computer is on and results are older than this
+  activities: [network, music, culture]          # ranked; see modules/events.md
+  people: [AI builders & founders, designers & researchers, musicians]  # ranked
+  exclude: [generic mixers, job fairs, webinars, pay-to-pitch]
+  sources:
+    email: true                # always on
+    luma: true
+    partiful: {enabled: true, mode: public}      # public | account (Claude in Chrome)
+    eventbrite: false
+    spotify: {enabled: false, refresh_days: 30}  # needs Claude in Chrome; playlists re-read monthly
+    clubs: []                  # [{name: "My Members Club", mode: email}]  mode: email | account
+    ticketing: {sites: [], favorite_artists: []}
+    culture: true
+
+trip:
+  manual: []                   # [{city: Lisbon, from: 2027-03-01, to: 2027-03-09}]
+
+week_ahead:
+  day: Sun
+
+birthdays:
+  days_ahead: 3
+
+affirmations:
+  source: ""                   # paste a Notion / Google Doc link, or a local path
+  exclude_sections: []
+

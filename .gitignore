@@ -1,0 +1,14 @@
+# Personal config and outputs: never commit
+brief-config.yaml
+**/brief-config.yaml
+brief.json
+brief.html
+brief.txt
+pool.txt
+last_brief.txt
+.DS_Store
+__pycache__/
+events-scout.json
+.last-scout
+.scout.log
+artists-cache.json

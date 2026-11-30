@@ -1,0 +1,215 @@
+{
+  "date_label": "Mon · Jan 11",
+  "headline": "Today is soft and full of yeses, Sam",
+  "vibe": "Two sharp AI essays, one form with a Friday deadline, and a supper club worth leaving the house for.",
+  "affirmations": [
+    "I make thoughtful work at a pace that feels like mine.",
+    "The right people find me when I show up as myself.",
+    "Rest is part of the plan, not a break from it."
+  ],
+  "affirmations_url": "https://example.com/my-affirmations",
+  "newsletters": {
+    "items": [
+      {
+        "sender": "The Interface Letter",
+        "title": "Agents need onboarding too",
+        "tldr": "Teams that write a one-page 'how we work' doc for their AI agents see fewer weird outputs; treat context like a new-hire handbook.",
+        "url": "https://example.com/agents-onboarding",
+        "pick": true,
+        "minutes": 6,
+        "also_covered": [
+          "Field Notes Weekly"
+        ]
+      },
+      {
+        "sender": "Field Notes Weekly",
+        "title": "Five interview questions that never fail",
+        "tldr": "Ask about the last time, not the usual time; specific memories beat opinions about habits.",
+        "url": "https://example.com/interview-questions",
+        "minutes": 4
+      },
+      {
+        "sender": "City Desk",
+        "title": "Why every new building looks the same",
+        "tldr": "Building codes and financing push developers toward the same five-over-one box; small code tweaks could change that.",
+        "url": "https://example.com/five-over-one",
+        "minutes": 9
+      }
+    ],
+    "also_in": [
+      {
+        "sender": "Gadget Digest",
+        "subject": "Weekend deals roundup",
+        "url": "https://example.com/deals"
+      },
+      {
+        "sender": "Some New Letter",
+        "subject": "welcome note",
+        "url": "https://example.com/welcome",
+        "skip": true
+      }
+    ]
+  },
+  "inbox": {
+    "items": [
+      {
+        "tag": "act",
+        "who": "Riley (landlord)",
+        "what": "needs the signed renewal form back by Friday, Jan 15.",
+        "url": "https://example.com/thread/1"
+      },
+      {
+        "tag": "wait",
+        "who": "Jordan",
+        "what": "hasn't replied to your Tuesday question about the workshop date; a nudge might help.",
+        "url": "https://example.com/thread/3"
+      },
+      {
+        "tag": "fyi",
+        "who": "Alex",
+        "what": "shared slides from last week's workshop; nothing needed.",
+        "url": "https://example.com/thread/2"
+      }
+    ]
+  },
+  "events": {
+    "city": "New York",
+    "edition": "Mon",
+    "items": [
+      {
+        "name": "Builders' Supper Club: AI x Craft",
+        "kind": "network",
+        "date_iso": "2027-01-14",
+        "time": "7 p.m.",
+        "venue": "Example Hall",
+        "area": "Chelsea",
+        "source": "your newsletter",
+        "room": "24 seats; hosted by two founders; guests are product and design leads.",
+        "action": "Request",
+        "url": "https://example.com/supper-club",
+        "conflict": false
+      },
+      {
+        "name": "Demo Night: Tiny Tools",
+        "kind": "learn",
+        "date_iso": "2027-01-20",
+        "time": "6:30 p.m.",
+        "venue": "Sample Studios",
+        "area": "Brooklyn",
+        "source": "Luma",
+        "room": "Eight five-minute demos, then open floor; mostly solo builders.",
+        "action": "RSVP",
+        "url": "https://example.com/demo-night",
+        "conflict": true
+      },
+      {
+        "name": "Talk: Designing for Belonging",
+        "kind": "culture",
+        "date_iso": "2027-01-21",
+        "time": "7 p.m.",
+        "venue": "Placeholder Museum",
+        "area": "Midtown",
+        "source": "museum email",
+        "room": "Architect in conversation with an anthropologist; Q&A after.",
+        "action": "Book",
+        "url": "https://example.com/talk"
+      },
+      {
+        "name": "Example Band",
+        "kind": "music",
+        "date_iso": "2027-02-06",
+        "time": "8 p.m.",
+        "venue": "Sample Ballroom",
+        "area": "",
+        "source": "your artists",
+        "action": "Tickets",
+        "url": "https://example.com/tickets"
+      },
+      {
+        "name": "Sunday Run Club + Coffee",
+        "kind": "wellness",
+        "date_iso": "2027-01-17",
+        "time": "8 a.m.",
+        "venue": "Example Park",
+        "area": "",
+        "source": "Partiful",
+        "room": "5k at a chatty pace; mostly designers and engineers.",
+        "action": "RSVP",
+        "url": "https://example.com/run"
+      }
+    ],
+    "ongoing": [
+      {
+        "name": "Homes of the Future",
+        "venue": "Placeholder Museum",
+        "until": "Mar 2",
+        "url": "https://example.com/exhibit"
+      }
+    ],
+    "tz": "America/New_York"
+  },
+  "footer": {
+    "all_newsletters_url": "https://example.com/newsletters"
+  },
+  "theme": "paper",
+  "weather": {
+    "city": "New York",
+    "symbol": "☂",
+    "summary": "Rain from 3pm",
+    "high": 11,
+    "low": 4,
+    "unit": "°C",
+    "precip_chance": 80,
+    "tip": "Bring an umbrella"
+  },
+  "today": {
+    "items": [
+      {
+        "time": "9:30 a.m.",
+        "title": "Team standup",
+        "where": "Zoom"
+      },
+      {
+        "time": "12:30 p.m.",
+        "title": "Lunch with Alex",
+        "where": "Union Square"
+      },
+      {
+        "time": "3 p.m.",
+        "title": "Studio visit",
+        "where": "Hoboken",
+        "weather": "☂ 10°"
+      }
+    ],
+    "tz": "America/New_York"
+  },
+  "week_ahead": {
+    "items": [
+      {
+        "day": "Tue",
+        "text": "Light day; good for deep work."
+      },
+      {
+        "day": "Wed",
+        "text": "Packed: 5 meetings, done by 4 p.m. EST. Demo Night is that evening."
+      },
+      {
+        "day": "Fri",
+        "text": "Renewal form due to Riley."
+      }
+    ]
+  },
+  "birthdays": {
+    "items": [
+      {
+        "who": "Maya Chen",
+        "when": "Today"
+      },
+      {
+        "who": "Chris Okafor",
+        "when": "Thu"
+      }
+    ]
+  },
+  "date_iso": "2027-01-11"
+}
