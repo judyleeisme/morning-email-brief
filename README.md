@@ -16,7 +16,7 @@ Works with **Gmail** and **Google Calendar**, inside your own Claude account. It
 
 **[Download the skill](https://github.com/judyleeisme/morning-email-brief/raw/main/morning-email-brief.zip)** · [How to install it](#get-started) · [Is it safe?](#is-it-safe)
 
-<p align="center"><img src="images/example-computer-and-phone.png" width="860" alt="A full example of the Morning Brief email, shown on a computer in two columns and on a phone in one column"></p>
+<p align="center"><img src="images/example-computer-phone.png" width="860" alt="A full example of the Morning Brief email, shown on a computer in two columns and on a phone in one column"></p>
 <p align="center"><sub>A full example with made-up data (Paper colors, Clean font). Click the image to zoom in.</sub></p>
 
 The same email fits both screens: two columns on your computer, and one smaller column on your phone.
@@ -27,9 +27,9 @@ The same email fits both screens: two columns on your computer, and one smaller 
 
 <p align="center"><img src="images/color-schemes.png" width="860" alt="The same email in four color schemes: Paper, Midnight, Classic, and Sage"></p>
 
-**Pick a font.** Each one changes the headings and the reading text.
+**Pick a font.**
 
-<p align="center"><img src="images/fonts-in-email.png" width="860" alt="The top of the email in four fonts: Editorial, Modern, Clean, and Bookish"></p>
+<p align="center"><img src="images/font-samples.png" width="680" alt="Four fonts: Editorial, Modern, Clean, and Bookish, each showing Good morning, Judy"></p>
 
 **Pick your sections.** Only the email digest (action items and newsletters) is always on.
 Calendar, events, birthdays, and affirmations are add-ons.
@@ -67,23 +67,23 @@ Say "Set up my morning email brief" and Claude asks you five tappable cards abou
 want to see. It scans your inbox first, so most answers are already filled in for you.
 
 <p align="center">
-  <img src="images/setup/card-1-name.png" width="400" alt="Card 1: what should I call you">
-  <img src="images/setup/card-1-addons.png" width="400" alt="Card 1: pick your add-ons">
+  <img src="images/cards/card-1-name.png" width="400" alt="Card 1: what should I call you">
+  <img src="images/cards/card-1-addons.png" width="400" alt="Card 1: pick your add-ons">
 </p>
 
 <details>
 <summary><b>See more of the cards</b></summary>
 <br>
 <p align="center">
-  <img src="images/setup/card-2-digest.png" width="400" alt="Card 2: email digest">
-  <img src="images/setup/card-3-calendar.png" width="400" alt="Card 3: calendar">
+  <img src="images/cards/card-2-digest.png" width="400" alt="Card 2: email digest">
+  <img src="images/cards/card-3-calendar.png" width="400" alt="Card 3: calendar">
 </p>
 <p align="center">
-  <img src="images/setup/card-4-events.png" width="400" alt="Card 4: what kinds of events">
-  <img src="images/setup/card-4-people.png" width="400" alt="Card 4: who do you want to meet">
+  <img src="images/cards/card-4-events.png" width="400" alt="Card 4: what kinds of events">
+  <img src="images/cards/card-4-people.png" width="400" alt="Card 4: who do you want to meet">
 </p>
 <p align="center">
-  <img src="images/setup/card-5-finish.png" width="400" alt="Card 5: finishing up">
+  <img src="images/cards/card-5-time.png" width="400" alt="Card 5: finishing up">
 </p>
 </details>
 
@@ -91,7 +91,7 @@ The five cards:
 
 1. **You & your email:** what to call you, plus your sections, colors, and font
 2. **Email digest:** which newsletter topics matter most and whose emails always show up
-3. **Calendar:** your home city, Trip mode, which calendars to include
+3. **Calendar & location:** your home city, Trip mode, which calendars to include
 4. **Events near you:** what kinds of events, who you want to meet, where to look, how often
 5. **Finishing up:** your affirmations link, send time, and draft or send
 

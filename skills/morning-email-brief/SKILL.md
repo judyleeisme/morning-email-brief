@@ -21,7 +21,7 @@ The skill has two modes. Decide which first:
    whenever it's on, not at the brief's send time.)
 1. **Setup mode** if `brief-config.yaml` doesn't exist next to this file, or the user
    says "set up", "reconfigure", "change my brief", "add/remove a section", "change the
-   theme". Follow `references/setup.md` (for a single change, update just that part of
+   theme", "start sending it" (set `delivery.mode: send`). Follow `references/setup.md` (for a single change, update just that part of
    the config). Then offer a first run.
 2. **Run mode** otherwise. Follow the steps below.
 

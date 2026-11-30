@@ -8,7 +8,7 @@ profile:
   interests: [AI products, design research, cities & housing, live music]
 
 delivery:
-  mode: draft                  # draft | send   (start with draft for a week)
+  mode: draft                  # draft | send   (say "start sending it" to switch)
   to: you@example.com
   time: "06:00"
 
