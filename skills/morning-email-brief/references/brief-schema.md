@@ -49,6 +49,6 @@ and only allows http(s)/mailto links.
 
 Every time renders with its zone ("7 p.m. EST"): give `tz` as an IANA name on the section or the item.
 Keep it spare: no summary pills, no counts, no commentary lines. Section order: masthead (+ weather) → affirmations →
-your day → week ahead → newsletters → worth a look → birthdays → out & about → footer.
+your day → week ahead → newsletters → possible actions → birthdays → out & about → footer.
 
 Section titles carry one monochrome text symbol each (◷ ✦ ✎ ⌕ ✧ ⚑); never color emoji. The headline and footer carry none.

@@ -57,8 +57,8 @@ need to know before 8am?** It came down to a few jobs:
 | Job | Section |
 |---|---|
 | "What's my day, and do I need an umbrella *where I'm going*?" | ◷ Your day, with weather per location |
-| "What's worth reading, in one line each?" | ✎ Newsletter TL;DR, with a pick of the morning |
-| "Who's waiting on me, and who am I waiting on?" | ⌕ Worth a look: ACT · WAITING · FYI |
+| "What's worth reading, in one line each?" | ✎ Your reads, with a pick of the morning |
+| "Who's waiting on me, and who am I waiting on?" | ⌕ Possible actions: ACT · WAITING · FYI |
 | "Where should I be this week, and who'll be there?" | ⚑ Out & about, with a **Room:** line for every event |
 | "Start me off grounded." | Three of your own affirmations (optional) |
 
@@ -69,8 +69,8 @@ you can add or drop sections any time by just asking.
 
 | | Section in your email | What it does |
 |---|---|---|
-| **Email digest** (always) | ✎ Newsletter TL;DR | One line per issue, the actual takeaway; read time; same story merged across senders; a pick of the morning |
-| | ⌕ Worth a look | Messages to act on: real people, deadlines, renewals and trials ending, plus replies you're still waiting on |
+| **Email digest** (always) | ✎ Your reads | One line per issue, the actual takeaway; read time; same story merged across senders; a pick of the morning |
+| | ⌕ Possible actions | Messages to act on: real people, deadlines, renewals and trials ending, plus replies you're still waiting on |
 | **Add-on: Calendar** | ◷ Your day | Today's events with their time zones, and the weather wherever you'll be (defaults to your home city) |
 | | ✦ Week ahead | Sundays: busiest day, deadlines, open evenings |
 | **Add-on: Events near you** | ⚑ Out & about | Things worth leaving the house for (below) |

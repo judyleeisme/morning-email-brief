@@ -1,4 +1,4 @@
-# ✎ Newsletter TL;DR
+# ✎ Your reads
 
 **Find** newsletters that arrived in the window:
 - `label:{newsletters.label} after:{ts}` if a label is configured, plus
