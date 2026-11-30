@@ -34,8 +34,8 @@ color," "add birthdays," "more music events, fewer talks."*
 
 Every morning, Claude checks the places your life already lives, then writes one email.
 
-<p align="center"><img src="docs/sources.gif" width="760" alt="Animation: Claude reads Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club; then the morning email fills in section by section"></p>
-<p align="center"><sub>Made-up data. Spotify, Partiful, and members clubs are optional.</sub></p>
+<p align="center"><img src="docs/sources.gif" width="820" alt="Animation: on a laptop, mock screens of Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club open one at a time, while the morning email fills in section by section"></p>
+<p align="center"><sub>Mock screens and made-up data. Spotify, Partiful, and members clubs are optional.</sub></p>
 
 In the order you'll read it:
 
