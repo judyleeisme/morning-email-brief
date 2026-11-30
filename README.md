@@ -12,12 +12,26 @@ for their attention. Each morning you get one email with:
 
 Every line links back to the original, so you can always click in for the full story.
 
-<p align="center"><img src="docs/inbox/inbox.png" width="640" alt="The Morning Brief at the top of an inbox"></p>
+Works with **Gmail** and **Google Calendar**, inside your own Claude account.
+
+<p align="center"><img src="docs/demo.gif" width="600" alt="Demo: the brief lands in an inbox, you skim it, click into a newsletter, then RSVP to an event"></p>
+<p align="center"><sub>A demo with made-up data.</sub></p>
 
 <p align="center"><img src="docs/example-email.png" width="440" alt="A full example of the Morning Brief email"></p>
 <p align="center"><sub>A full example, with made-up data (Classic colors, Clean font).</sub></p>
 
----
+## Make it yours
+
+Pick one of four color palettes, or use your own color or brand HEX code.
+
+<p align="center"><img src="docs/palettes.png" width="760" alt="Paper, Midnight, Classic and Sage color palettes"></p>
+
+Then pick a font:
+
+<p align="center"><img src="docs/fonts.png" width="720" alt="Editorial, Modern, Clean and Bookish fonts"></p>
+
+You can change anything later by just asking: *"switch me to Midnight," "use #E4572E as my
+color," "add birthdays," "more music events, fewer talks."*
 
 ## What's in your morning email
 
@@ -64,31 +78,30 @@ It scans your inbox first, so most answers are already filled in.
 
 Your first brief arrives right away as a draft, so you can see it before anything is scheduled.
 
-## Make it yours
-
-Pick one of four color palettes, or use your own color or brand HEX code.
-
-<p align="center"><img src="docs/palettes.png" alt="Paper, Midnight, Classic and Sage color palettes"></p>
-
-Then pick a font:
-
-<p align="center"><img src="docs/fonts.png" width="720" alt="Editorial, Modern, Clean and Bookish fonts"></p>
-
-Change anything later by just asking: *"switch me to Midnight," "use #E4572E as my
-color," "add birthdays," "more music events, fewer talks."*
-
 ## Get started
 
-**You need:** a Claude account with Gmail connected. Google Calendar is optional (it
-powers Your day and Birthdays). The Claude in Chrome extension is optional (it lets the
-events search read Spotify, signed-in Partiful, or a members club like Soho House).
+**You need:** a Claude account with Gmail connected. Right now it works with Gmail and
+Google Calendar only (not Outlook or Apple Mail). Calendar is optional, and so is the
+Claude in Chrome extension, which lets the events search read Spotify, signed-in
+Partiful, or a members club like Soho House.
 
-1. On this page, click **Code → Download ZIP** and unzip it.
-2. Add the skill to Claude:
-   - **Claude app:** zip the `skills/morning-email-brief` folder and upload it in your Skills settings.
-   - **Claude Code:** copy `skills/morning-email-brief` into `~/.claude/skills/`.
+1. **[Download morning-email-brief.zip](https://github.com/judyleeisme/morning-email-brief/raw/main/morning-email-brief.zip)**. No need to unzip it.
+2. In the Claude app, open your Skills settings and upload the zip.
 3. Say **"Set up my morning email brief"** and tap through the five cards.
 4. Check your first draft. When it looks right, say **"Schedule it."**
+
+<sub>Using Claude Code instead? Unzip it into `~/.claude/skills/`.</sub>
+
+## Questions
+
+**Does it cost anything?** The skill is free. It runs inside your own Claude account,
+so it counts toward your plan's normal usage.
+
+**How long does setup take?** A few minutes. It's five multiple-choice cards, and most
+answers are pre-filled from your inbox.
+
+**How do I pause or stop it?** Say "pause my morning brief" or "stop my morning brief."
+Your settings are kept, so you can pick it back up any time.
 
 ## Is it safe?
 
@@ -110,10 +123,9 @@ important without getting stuck in the weeds of everything vying for my attentio
 if I ever need to chase something down or go deeper, I can always click into it.
 
 **Principles I designed around**
-- **Summarize, don't replace.** One line each, with a link to go deeper whenever I want.
-- **Quiet beats complete.** A short brief I'll read beats a long one I'll skim.
-- **Act, don't just read.** Emails are sorted by what they need from me: act, wait, or just know.
-- **Deep personalization.** Events are chosen for the people I might meet there, or for the culture.
+- **Broad strokes first.** You get one line on each thing, with a link to go deeper if you want.
+- **Surfaces potential action items.** Your emails are sorted by what they need from you: act, wait, or just know.
+- **Deep personalization to your needs.** Events are chosen for the people you might meet there, or for the culture you love.
 
 <details>
 <summary><b>For builders: how it works</b></summary>
@@ -161,6 +173,14 @@ Claude only when a search is due, and the morning brief uses the latest results.
 `python3 skills/morning-email-brief/scripts/render_brief.py examples/sample-brief.json --theme sage --font bookish`
 
 **Add a section:** drop a file in `references/modules/` and add a row to the table in `SKILL.md`.
+
+**What testing on my own inbox changed**
+- Setup's newsletter search was pulling in receipts and payment apps, so it now uses
+  your existing newsletter label first.
+- While I traveled, calendar times got confusing, so every time now shows its time zone.
+- The setup interview went through many rounds. It ended up as five cards, one topic
+  each, with answers pre-filled from your inbox.
+- Color emoji felt noisy, so the design uses simple text symbols instead.
 
 </details>
 

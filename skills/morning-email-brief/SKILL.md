@@ -1,6 +1,6 @@
 ---
 name: morning-email-brief
-description: Builds and sends a personal ☼ Morning Brief email from the user's own Gmail and calendar (Newsletterss, inbox triage, today's schedule with weather where they'll be, curated local events, and optional add-ons like trip mode, affirmations and a week-ahead). Use when the user asks to set up, run, customize, re-theme or schedule their morning brief.
+description: Builds and sends a personal ☼ Morning Brief email from the user's own Gmail and calendar (newsletters, inbox triage, today's schedule with weather where they'll be, curated local events, and optional add-ons like trip mode, affirmations and a week-ahead). Use when the user asks to set up, run, customize, re-theme or schedule their morning brief.
 ---
 
 # ☼ Morning Email Brief
@@ -99,3 +99,9 @@ the environment supports (a Claude scheduled task, or cron + `claude -p "run my 
 The brief itself can run anywhere (it only needs Gmail and Calendar). The browser-based
 event sources don't run on a schedule at all: the events scout runs whenever their
 computer is on (see `modules/events_scout.md`), and the brief uses its latest results.
+
+## Pausing or stopping
+If they say "pause my morning brief" or "stop my morning brief", turn off the scheduled
+run (and, if the events scout is installed, run `bash scripts/install_scout.sh --uninstall`).
+Keep `brief-config.yaml` so "resume my morning brief" picks up where they left off.
+Confirm in one line what was turned off.
