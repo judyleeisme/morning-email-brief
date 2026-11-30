@@ -19,8 +19,8 @@ look:
   playful_headlines: false     # true = a short warm line instead of "Good morning" some days
   # Section titles use monochrome text symbols (☼ ◷ ✎ ⌕ ✧ ⚑), never color emoji.
 
-components:                    # core three on; everything else opt-in
-  newsletters: true
+components:                    # email digest (newsletters + inbox) always on; add-ons opt-in
+  newsletters: true            # email digest
   inbox: true
   today: true                  # calendar + weather where you'll be
   weather: false               # standalone weather line (only if today is off)
