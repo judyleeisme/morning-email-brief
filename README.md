@@ -6,13 +6,8 @@ newsletters; the few emails that actually need you; and twice a week, a short li
 things worth leaving the house for, matched to the kinds of people and activities you
 actually like.
 
-<p align="center">
-  <img src="docs/color-paper.png" width="200" alt="Paper palette">
-  <img src="docs/color-midnight.png" width="200" alt="Midnight palette">
-  <img src="docs/color-classic.png" width="200" alt="Classic palette">
-  <img src="docs/color-sage.png" width="200" alt="Sage palette">
-</p>
-<p align="center"><sub>Pick your colors (<b>Paper · Midnight · Classic · Sage</b>, or any accent color you like) and, separately, your font. Previews use made-up data.</sub></p>
+<p align="center"><img src="docs/hero.png" alt="The brief in four color palettes: Paper, Midnight, Classic, Sage"></p>
+<p align="center"><sub>Pick your colors (or any accent color) and, separately, your font. Previews use made-up data.</sub></p>
 
 ---
 
