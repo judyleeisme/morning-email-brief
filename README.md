@@ -5,49 +5,56 @@
 For people who love an organized life but feel a little overwhelmed by everything begging
 for their attention. Each morning you get one email with:
 
-1. **Your schedule for the day**, with the weather wherever you'll be
-2. **Newsletters actually worth reading**, each with a one-line summary
-3. **What might need your action**, pulled from the rest of your inbox
+1. **Today's meetings and your week ahead**, with the weather wherever you'll be
+2. **What might need your action**, pulled from the rest of your inbox
+3. **Newsletters actually worth reading**, each with a one-line summary
 4. **Events, concerts, and conferences** picked for your taste, in your area
 
 Every line links back to the original, so you can always click in for the full story.
 
-Works with **Gmail** and **Google Calendar**, inside your own Claude account.
+Works with **Gmail** and **Google Calendar**, inside your own Claude account. It's free, and setup takes about five minutes.
 
-<p align="center"><img src="images/example-email-paper.png" width="440" alt="A full example of the Morning Brief email"></p>
-<p align="center"><sub>A full example, with made-up data (Paper colors, Clean font).</sub></p>
+**[Download the skill](https://github.com/judyleeisme/morning-email-brief/raw/main/morning-email-brief.zip)** · [How to install it](#get-started) · [Is it safe?](#is-it-safe)
+
+<p align="center"><img src="images/example-computer-and-phone.png" width="860" alt="A full example of the Morning Brief email, shown on a computer in two columns and on a phone in one column"></p>
+<p align="center"><sub>A full example with made-up data (Paper colors, Clean font). Click the image to zoom in.</sub></p>
+
+The same email fits both screens: two columns on your computer, and one smaller column on your phone.
 
 ## Make it yours
 
-Pick one of four color palettes, or use your own color or brand HEX code.
+**Pick a color scheme.** There are four, or you can use your own color or brand HEX code.
 
-<p align="center"><img src="images/palettes.png" width="760" alt="Paper, Midnight, Classic, and Sage color palettes"></p>
+<p align="center"><img src="images/color-schemes.png" width="860" alt="The same email in four color schemes: Paper, Midnight, Classic, and Sage"></p>
 
-Then pick a font:
+**Pick a font.** Each one changes the headings and the reading text.
 
-<p align="center"><img src="images/fonts.png" width="600" alt="Editorial, Modern, Clean, and Bookish fonts"></p>
+<p align="center"><img src="images/fonts-in-email.png" width="860" alt="The top of the email in four fonts: Editorial, Modern, Clean, and Bookish"></p>
+
+**Pick your sections.** Only the email digest (action items and newsletters) is always on.
+Calendar, events, birthdays, and affirmations are add-ons.
 
 You can change anything later by just asking: *"switch me to Midnight," "use #E4572E as my
-color," "add birthdays," "more music events, fewer talks."*
+color," "add birthdays," "more music events, fewer talks," "make it one column."*
 
 ## What's in your morning email
 
 Every morning, Claude checks the places your life already lives, then writes one email.
 
-<p align="center"><img src="images/sources-paper.gif" width="820" alt="Animation: on a laptop, mock screens of Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club open one at a time, while the morning email fills in section by section"></p>
+<p align="center"><img src="images/how-it-works.gif" width="820" alt="Animation: on a laptop, mock screens of Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club open one at a time, while the morning email fills in section by section"></p>
 <p align="center"><sub>Mock screens and made-up data. Spotify, Partiful, and members clubs are optional.</sub></p>
 
 In the order you'll read it:
 
 | Section | What you get | Comes from | Click in |
 |---|---|---|---|
+| **Greeting, date, and weather** | "Good morning" with your name, today's date, and a weather box with the high, the low, and a tip like "Bring an umbrella" | Your home city, or wherever you're traveling | |
 | **Today's affirmations** | Three lines picked at random from your own list | Your own list (a Notion page, Google Doc, or file) | "all affirmations →" |
-| **◷ Your day** | Today's events with their time zones, plus the weather wherever you'll be | Google Calendar | |
-| **✦ Week ahead** *(Sundays)* | Busiest day, deadlines, open evenings | Google Calendar | |
-| **✎ Newsletters** | One-line summary of each newsletter, its read time, and a pick of the morning | Gmail | "read →" opens the full post |
-| **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), good-to-knows (FYI) | Gmail | "open →" jumps to the email |
-| **✧ Birthdays** | Today's and upcoming birthdays | Google Contacts and Calendar | |
-| **⚑ Events you might be interested in** | Industry dinners, conferences, concerts, talks, and run clubs picked for your taste, each with a "Who's there" line | Your invites, Luma, Partiful, Spotify, and a members club like Soho House | RSVP, Book, or Tickets buttons |
+| **✿ Today's meetings** | Today's events with their time zones, plus the weather wherever you'll be | Google Calendar | |
+| **❀ Week ahead** | The next few days at a glance: your busiest day, deadlines, open evenings, and birthdays (marked ✧) | Google Calendar and Contacts | |
+| **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), and good-to-knows (FYI) | Gmail | "open →" jumps to the email |
+| **✎ Newsletters** | A one-line summary of each newsletter, its read time, and a pick of the morning | Gmail | "read →" opens the full post |
+| **☆ Events you might be interested in** | Industry dinners, conferences, concerts, talks, and run clubs picked for your taste, each with a "Who's there" line | Your invites, Luma, Partiful, Spotify, and a members club like Soho House | RSVP, Book, or Tickets buttons |
 
 Add or remove any of these sections whenever you like.
 
@@ -60,20 +67,27 @@ Say "Set up my morning email brief" and Claude asks you five tappable cards abou
 want to see. It scans your inbox first, so most answers are already filled in for you.
 
 <p align="center">
-  <img src="images/setup/card-1-name.png" width="380" alt="Card 1: what should I call you">
-  <img src="images/setup/card-1-layout.png" width="380" alt="Card 1: pick your sections">
+  <img src="images/setup/card-1-name.png" width="400" alt="Card 1: what should I call you">
+  <img src="images/setup/card-1-addons.png" width="400" alt="Card 1: pick your add-ons">
+</p>
+
+<details>
+<summary><b>See more of the cards</b></summary>
+<br>
+<p align="center">
+  <img src="images/setup/card-2-digest.png" width="400" alt="Card 2: email digest">
+  <img src="images/setup/card-3-calendar.png" width="400" alt="Card 3: calendar">
 </p>
 <p align="center">
-  <img src="images/setup/card-2-digest.png" width="380" alt="Card 2: email digest">
-  <img src="images/setup/card-3-calendar.png" width="380" alt="Card 3: calendar">
+  <img src="images/setup/card-4-events.png" width="400" alt="Card 4: what kinds of events">
+  <img src="images/setup/card-4-people.png" width="400" alt="Card 4: who do you want to meet">
 </p>
 <p align="center">
-  <img src="images/setup/card-4-events.png" width="380" alt="Card 4: what kinds of events">
-  <img src="images/setup/card-4-people.png" width="380" alt="Card 4: who do you want to meet">
+  <img src="images/setup/card-5-finish.png" width="400" alt="Card 5: finishing up">
 </p>
-<p align="center">
-  <img src="images/setup/card-5-finishing.png" width="380" alt="Card 5: finishing up">
-</p>
+</details>
+
+The five cards:
 
 1. **You & your email:** what to call you, plus your sections, colors, and font
 2. **Email digest:** which newsletter topics matter most and whose emails always show up
@@ -112,6 +126,20 @@ The skill is free. It runs inside your own Claude account, so it counts toward y
 <summary><b>How long does setup take?</b></summary>
 
 A few minutes. It's five multiple-choice cards, and most answers are pre-filled from your inbox.
+
+</details>
+
+<details>
+<summary><b>Does it work on my phone?</b></summary>
+
+Yes. The email is two columns on a computer and switches to one column with smaller text on a phone. Say "make it one column" if you'd like a single column everywhere.
+
+</details>
+
+<details>
+<summary><b>Can I change how it looks later?</b></summary>
+
+Any time. Say "switch me to Sage," "use the Bookish font," or "remove affirmations," and the next email follows.
 
 </details>
 
@@ -171,7 +199,7 @@ skills/morning-email-brief/
 │   ├── brief-schema.md          # the JSON contract between Claude and the renderer
 │   └── modules/                 # one file per section; add your own
 └── scripts/
-    ├── render_brief.py          # 4 palettes × 4 fonts + custom colors; email-safe HTML; escapes everything
+    ├── render_brief.py          # 4 color schemes × 4 fonts + custom colors; two columns that stack on phones; escapes everything
     ├── weather.py               # forecast + "bring an umbrella" tip for any city
     ├── pick_affirmations.py     # true random picks, spread across sections, no repeats
     ├── scout_due.py             # "is an events search due?" check
@@ -201,6 +229,10 @@ Claude only when a search is due, and the morning brief uses the latest results.
 - The setup interview went through many rounds. It ended up as five cards, one topic
   each, with answers pre-filled from your inbox.
 - Color emoji felt noisy, so the design uses simple text symbols instead.
+- One long column meant a lot of scrolling on a laptop, so the email is now two columns
+  on a computer and one smaller column on a phone.
+- Birthdays were easy to miss in their own section, so they now sit inside the week
+  ahead, on the day they happen.
 
 </details>
 

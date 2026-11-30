@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Render a brief.json into an email-safe HTML body and a plain-text alternative.
 
-Design goals: inline CSS only, table layout, no images or web fonts (font stacks fall
+Design goals: inline CSS for the whole design (one small <style> block only shrinks
+type and spacing on phones), table layout, no images or web fonts (font stacks fall
 back gracefully per email client), well under Gmail's ~102KB clipping limit, and every
 piece of user content HTML-escaped.
 
 Usage:
-    python3 render_brief.py brief.json [--theme paper|midnight|classic]
+    python3 render_brief.py brief.json [--theme paper|midnight|classic|sage]
+                            [--font editorial|modern|clean|bookish] [--layout two|one]
                             [--out-html brief.html] [--out-text brief.txt]
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date, timedelta
 from html import escape
@@ -75,9 +78,9 @@ T: dict = {}
 # U+FE0E asks for the plain text glyph on symbols that also have an emoji form.
 TEXT = "\ufe0e"
 TITLES = {
-    "today": "◷ Your day", "week": "✦ Week ahead",
+    "today": "✿ Today's meetings", "week": "❀ Week ahead",
     "newsletters": "✎ Newsletters", "inbox": "⌕ Possible action items",
-    "birthdays": "✧ Birthdays", "events": "⚑ Events you might be interested in",
+    "events": "☆ Events you might be interested in",
 }
 
 # Event kinds: marker, chip label (plural), legend label, color role
@@ -135,11 +138,12 @@ def tz_abbr(tz: str | None, day: str | None = None) -> str:
 
 
 def when(item, default_tz=None, day=None) -> str:
-    """Time with its time zone, e.g. '7 p.m. EST'. Every time in the brief carries one."""
+    """Time with its time zone, e.g. '7pm EST'. Every time in the brief carries one."""
     t = item.get("time")
     if not t:
         return ""
     z = tz_abbr(item.get("tz") or default_tz, item.get("date_iso") or day)
+    t = re.sub(r"(?<=\d)\s*([ap])\.?\s*m\b\.?", lambda m: m.group(1).lower() + "m", str(t), flags=re.I)
     return f"{t} {z}".strip()
 
 
@@ -178,6 +182,12 @@ def plural(n, word, suffix="s"):
     return f"{n} {word}{'' if n == 1 else suffix}"
 
 
+def mix(fg, bg, t) -> str:
+    """Blend two #RRGGBB colors (t=1 is all fg). Email clients don't do alpha hex."""
+    a, b = (tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in (fg, bg))
+    return "#" + "".join(f"{round(x * t + y * (1 - t)):02X}" for x, y in zip(a, b))
+
+
 def font(kind="text"):
     return T["head"] if kind == "head" else T["text"]
 
@@ -189,13 +199,16 @@ def rule() -> str:
 
 
 
-def section_header(title, right="", top=34) -> str:
-    return (f'<tr><td style="padding:{top}px 36px 2px;"><table role="presentation" width="100%" '
-            f'cellpadding="0" cellspacing="0" border="0"><tr>'
-            f'<td style="font-family:{font("head")};font-weight:{T["head_weight"]};font-size:22px;'
-            f'color:{T["ink"]};">{title}</td>'
-            f'<td align="right" style="font-family:{font()};font-size:11px;font-weight:600;'
-            f'letter-spacing:1.6px;text-transform:uppercase;color:{T["faint"]};">{e(right)}</td>'
+def section_header(title, right="", top=32) -> str:
+    r = min(T["radius"], 12)
+    return (f'<tr><td class="sec" style="padding:{top}px 36px 0;"><table role="presentation" width="100%" '
+            f'cellpadding="0" cellspacing="0" border="0" style="background:{T["page"]};'
+            f'border:1px solid {T["hair"]};border-left:4px solid {T["accent"]};border-radius:{r}px;"><tr>'
+            f'<td class="sh" style="padding:10px 16px;font-family:{font("head")};font-weight:{T["head_weight"]};'
+            f'font-size:19px;line-height:1.2;color:{T["ink"]};">'
+            f'<span style="color:{T["accent"]};">{title[:1]}</span>{title[1:]}</td>'
+            f'<td align="right" class="shr" style="padding:10px 16px;font-family:{font()};font-size:11px;font-weight:600;'
+            f'letter-spacing:1.6px;text-transform:uppercase;color:{T["muted"]};">{e(right)}</td>'
             f'</tr></table></td></tr>')
 
 
@@ -215,37 +228,61 @@ def table(rows_html) -> str:
 
 
 # ── Sections ─────────────────────────────────────────────────────────────────
-def weather_line(b) -> str:
+def weather_box(b) -> str:
+    """A small weather widget for the top-right corner."""
     w = b.get("weather")
-    if not w:
+    if not w or w.get("high") is None:
         return ""
-    unit = w.get("unit", "°")
-    parts = [f'<span style="font-size:16px;">{e(w.get("symbol", ""))}</span> <b style="color:{T["ink"]};font-weight:600;">'
-             f'{e(w.get("high"))}{e(unit)}</b> / {e(w.get("low"))}{e(unit)} in {e(w.get("city"))}']
+    unit = w.get("unit") or "°"
+    top = " · ".join(x for x in (f'{e(w["low"])}{e(unit)} low' if w.get("low") is not None else "",
+                                 e(w.get("city"))) if x)
+    lines = [f'<div style="font-size:12px;color:{mix(T["cool_ink"], T["cool_tint"], 0.75)};">{top}</div>'] if top else []
     if w.get("summary"):
-        parts.append(e(w["summary"]))
+        lines.append(f'<div style="font-size:13px;font-weight:600;color:{T["cool_ink"]};padding-top:4px;">{e(w["summary"])}</div>')
     if w.get("tip"):
-        parts.append(f'<span style="color:{T["accent"]};">{e(w["tip"])}</span>')
-    return (f'<div style="font-family:{font()};font-size:14px;line-height:1.5;color:{T["body"]};'
-            f'padding-top:12px;">' + " &nbsp;·&nbsp; ".join(parts) + "</div>")
+        lines.append(f'<div style="font-size:12px;color:{T["cool_ink"]};padding-top:1px;">{e(w["tip"])}</div>')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="background:{T["cool_tint"]};border-radius:{min(T["radius"], 14)}px;">'
+            f'<tr><td valign="middle" width="1%" class="wb wt" style="padding:16px 18px 16px 20px;font-family:{font()};'
+            f'color:{T["cool_ink"]};white-space:nowrap;">'
+            f'<span class="f22" style="font-size:22px;line-height:1;">{e(w.get("symbol"))}</span>'
+            f'<span style="font-size:32px;line-height:1;font-weight:600;letter-spacing:-0.5px;">'
+            f'&nbsp;{e(w.get("high"))}{e(unit)}</span></td>'
+            f'<td valign="middle" class="wb wd" style="padding:16px 20px 16px 18px;font-family:{font()};'
+            f'line-height:18px;border-left:1px solid {mix(T["cool"], T["cool_tint"], 0.35)};">'
+            + "".join(lines) + '</td></tr></table>')
+
+
+def today_line(b) -> str:
+    try:
+        d = date.fromisoformat(b.get("date_iso"))
+    except (TypeError, ValueError):
+        return ""
+    return (f'<div style="font-family:{font()};font-size:15px;line-height:1.5;color:{T["body"]};padding-top:10px;">'
+            f'Today is <b style="color:{T["ink"]};">{d.strftime("%A, %B")} {d.day}, {d.year}.</b></div>')
 
 
 def masthead(b) -> str:
     headline = b.get("headline") or "Good morning"
     size = 30 if len(headline) > 30 else 36
-    return (f'<tr><td style="padding:36px 36px 0;">' + table(
-            f'<tr><td style="font-family:{font()};font-size:11px;font-weight:700;letter-spacing:2.6px;'
-            f'text-transform:uppercase;color:{T["accent"]};">The Morning Brief</td>'
-            f'<td align="right" style="font-family:{font()};font-size:11px;letter-spacing:1.6px;'
-            f'text-transform:uppercase;color:{T["faint"]};">{e(b.get("date_label"))}</td></tr>')
-            + f'<div style="font-family:{font("head")};font-weight:{T["head_weight"]};font-size:{size}px;'
+    left = (f'<div style="font-family:{font()};font-size:11px;font-weight:700;letter-spacing:2.6px;'
+            f'text-transform:uppercase;color:{T["accent"]};">The Morning Brief</div>'
+            f'<div style="font-family:{font("head")};font-weight:{T["head_weight"]};font-size:{size}px;'
             f'line-height:1.12;letter-spacing:-0.3px;color:{T["ink"]};padding-top:14px;">{e(headline)}</div>'
-            f'{weather_line(b)}</td></tr>')
+            + today_line(b))
+    wide = CARD_W > 700
+    lw, ww = (436, 370) if wide else (528, 528)
+    box = weather_box(b)
+    right = (f'<div class="wtop" style="display:inline-block;vertical-align:middle;width:100%;max-width:{ww}px;'
+             f'text-align:left;padding-top:{0 if wide else 20}px;">{box}</div>') if box else ""
+    return (f'<tr><td class="mtop" style="padding:36px 36px 0;font-size:0;text-align:right;">'
+            f'<div style="display:inline-block;vertical-align:middle;width:100%;max-width:{lw}px;'
+            f'text-align:left;">{left}</div>{right}</td></tr>')
 
 
-
-def spacer(px) -> str:
-    return f'<tr><td style="height:{px}px;line-height:{px}px;font-size:0;">&nbsp;</td></tr>'
+def spacer(px, cls="") -> str:
+    c = f' class="{cls}"' if cls else ""
+    return f'<tr><td{c} style="height:{px}px;line-height:{px}px;font-size:0;">&nbsp;</td></tr>'
 
 
 def affirmations(b) -> str:
@@ -253,20 +290,20 @@ def affirmations(b) -> str:
     if not lines:
         return ""
     body = "".join(
-        f'<tr><td valign="top" width="26" style="padding-top:12px;font-family:{font()};font-size:13px;'
-        f'font-weight:700;color:{T["accent"]};">{i}.</td>'
-        f'<td valign="top" style="padding-top:10px;font-family:{font("head")};font-size:17px;line-height:1.5;'
-        f'color:{T["ink"]};">{e(t)}</td></tr>' for i, t in enumerate(lines, 1))
+        f'<tr><td valign="top" width="24" style="padding-top:{0 if i == 1 else 8}px;font-family:{font()};'
+        f'font-size:12px;line-height:22px;font-weight:700;color:{T["accent"]};">{i}.</td>'
+        f'<td valign="top" style="padding-top:{0 if i == 1 else 8}px;font-family:{font("head")};font-size:14px;'
+        f'line-height:22px;color:{T["ink"]};">{e(t)}</td></tr>' for i, t in enumerate(lines, 1))
     body = table(body)
     more = ""
     if b.get("affirmations_url"):
-        more = (f'<div style="font-family:{font()};font-size:12px;padding-top:14px;">'
+        more = (f'<div style="font-family:{font()};font-size:12px;line-height:18px;padding-top:14px;">'
                 + link(b["affirmations_url"], "all affirmations&nbsp;→",
                        f"color:{T['accent']};font-weight:600;text-decoration:none;") + "</div>")
-    return (f'<tr><td style="padding:28px 36px 0;">' + table(
-            f'<tr><td style="padding:20px 22px 18px;background:{T["accent_tint"]};'
+    return (f'<tr><td class="sec" style="padding:32px 36px 0;">' + table(
+            f'<tr><td class="abox" style="padding:20px 22px;background:{T["accent_tint"]};'
             f'border-radius:{T["radius"] - 4}px;">' + kicker("Today's affirmations", T["accent"])
-            + f'{body}{more}</td></tr>') + '</td></tr>')
+            + f'<div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>{body}{more}</td></tr>') + '</td></tr>')
 
 
 
@@ -284,12 +321,12 @@ def today(b) -> str:
         extra = f' <span style="color:{T["muted"]};">· {e(it.get("where"))}</span>' if it.get("where") else ""
         if it.get("weather"):
             extra += f' <span style="color:{T["cool_ink"]};white-space:nowrap;">· {e(it["weather"])}</span>'
-        rows.append(f'<tr><td valign="top" width="104" style="padding:9px 0;{border}font-family:{font()};'
-                    f'font-size:12.5px;font-weight:700;color:{T["accent"]};white-space:nowrap;">{e(when(it, sec.get("tz"), b.get("date_iso")))}</td>'
-                    f'<td valign="top" style="padding:9px 0;{border}font-family:{font()};font-size:14px;'
-                    f'line-height:1.45;color:{T["ink"]};">{e(it.get("title"))}{extra}</td></tr>')
+        rows.append(f'<tr><td valign="top" width="96" class="lab1" style="padding:10px 0;{border}font-family:{font()};'
+                    f'font-size:12px;line-height:22px;font-weight:700;color:{T["accent"]};white-space:nowrap;">{e(when(it, sec.get("tz"), b.get("date_iso")))}</td>'
+                    f'<td valign="top" style="padding:10px 0;{border}font-family:{font()};font-size:14px;'
+                    f'line-height:22px;color:{T["ink"]};">{e(it.get("title"))}{extra}</td></tr>')
     if rows:
-        out.append(f'<tr><td style="padding:8px 36px 0;">{table("".join(rows))}</td></tr>')
+        out.append(f'<tr><td style="padding:6px 36px 0;">{table("".join(rows))}</td></tr>')
     for key in ("trip",):
         if sec.get(key):
             color = T["accent"] if key == "trip" else T["muted"]
@@ -299,16 +336,44 @@ def today(b) -> str:
     return "".join(out)
 
 
+DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def _day_order(label, ref_wd):
+    l = str(label or "").strip().lower()
+    if l.startswith("today"):
+        return 0
+    if l.startswith("tomorrow"):
+        return 1
+    if l[:3] in DAYS:
+        return (DAYS.index(l[:3]) - ref_wd) % 7 or 7
+    return 8
+
+
+def week_rows(b):
+    """Week-ahead notes plus upcoming birthdays, in day order."""
+    rows = [(it.get("day"), it.get("text"), False)
+            for it in (b.get("week_ahead") or {}).get("items") or [] if it.get("text")]
+    rows += [(it.get("when") or "Soon", f"{it['who']}'s birthday" + (f" · {it['note']}" if it.get("note") else ""), True)
+             for it in (b.get("birthdays") or {}).get("items") or [] if it.get("who")]
+    try:
+        ref_wd = date.fromisoformat(b.get("date_iso")).weekday()
+    except (TypeError, ValueError):
+        ref_wd = 0
+    return sorted(rows, key=lambda r: _day_order(r[0], ref_wd))
+
+
 def week_ahead(b) -> str:
-    sec = b.get("week_ahead")
-    if not sec or not sec.get("items"):
+    rows = week_rows(b)
+    if not rows:
         return ""
-    rows = "".join(
-        f'<tr><td valign="top" width="54" style="padding:7px 0;font-family:{font()};font-size:11px;font-weight:700;'
-        f'letter-spacing:1.2px;color:{T["accent"]};">{e(str(it.get("day", "")).upper())}</td>'
-        f'<td valign="top" style="padding:7px 0;font-family:{font()};font-size:14px;line-height:1.5;color:{T["body"]};">'
-        f'{e(it.get("text"))}</td></tr>' for it in sec["items"])
-    return section_header(TITLES["week"]) + f'<tr><td style="padding:8px 36px 0;">{table(rows)}</td></tr>'
+    html = "".join(
+        f'<tr><td valign="top" width="64" class="lab2" style="padding:6px 0;font-family:{font()};font-size:11px;'
+        f'line-height:22px;font-weight:700;letter-spacing:1.2px;color:{T["accent"]};">{e(str(day or "").upper())}</td>'
+        f'<td valign="top" style="padding:6px 0;font-family:{font()};font-size:14px;line-height:22px;'
+        f'color:{T["ink"] if bday else T["body"]};">{"✧ " if bday else ""}{e(text)}</td></tr>'
+        for day, text, bday in rows)
+    return section_header(TITLES["week"]) + f'<tr><td style="padding:10px 36px 0;">{table(html)}</td></tr>'
 
 
 def nl_meta(it) -> str:
@@ -337,13 +402,13 @@ def newsletters(b) -> str:
         divider = ("" if i == len(items) - 1 else
                    f'<div style="height:16px;line-height:16px;font-size:0;border-bottom:1px dotted {T["dot"]};">&nbsp;</div>')
         out.append(
-            f'<tr><td style="padding:16px 36px 0;">' + kicker(sender, T["accent"] if is_pick else T["cool"])
+            f'<tr><td style="padding:{16 if i == 0 else 14}px 36px 0;">' + kicker(sender, T["accent"] if is_pick else T["cool"])
             + '<div style="padding-top:4px;">'
             + link(it.get("url"), e(it.get("title")),
                    f"font-family:{font('head')};font-weight:{T['head_weight']};font-size:18px;line-height:1.3;"
                    f"color:{T['ink']};text-decoration:none;")
-            + f'</div><div style="font-family:{font()};font-size:14.5px;line-height:1.55;color:{T["body"]};'
-            f'padding-top:5px;">{e(it.get("summary"))} ' + link(it.get("url"), "read&nbsp;→", arrow())
+            + f'</div><div style="font-family:{font()};font-size:14px;line-height:22px;color:{T["body"]};'
+            f'padding-top:4px;">{e(it.get("summary"))} ' + link(it.get("url"), "read&nbsp;→", arrow())
             + "</div>" + nl_meta(it) + f'{divider}</td></tr>')
     also = sec.get("also_in") or []
     if also:
@@ -374,28 +439,14 @@ def inbox(b) -> str:
         label, role = TAGS.get(it.get("tag"), TAGS["fyi"])
         fg, bg = role_colors(role)
         out.append(
-            f'<tr><td style="padding:12px 36px 0;">' + table(
-                f'<tr><td valign="top" width="82" style="padding-top:2px;"><span style="display:inline-block;'
+            f'<tr><td style="padding:14px 36px 0;">' + table(
+                f'<tr><td valign="top" width="86" class="lab3" style="padding-top:2px;"><span style="display:inline-block;'
                 f'font-family:{font()};font-size:10px;font-weight:700;letter-spacing:1.2px;color:{fg};background:{bg};'
                 f'border-radius:6px;padding:4px 7px;white-space:nowrap;">{label}</span></td>'
-                f'<td valign="top" style="font-family:{font()};font-size:14.5px;line-height:1.55;color:{T["body"]};">'
+                f'<td valign="top" style="font-family:{font()};font-size:14px;line-height:22px;color:{T["body"]};">'
                 f'<b style="color:{T["ink"]};">{e(it.get("who"))}</b>—{e(it.get("what"))} '
                 + link(it.get("url"), "open&nbsp;→", arrow()) + '</td></tr>') + '</td></tr>')
     return "".join(out)
-
-
-def birthdays(b) -> str:
-    sec = b.get("birthdays")
-    if not sec or not sec.get("items"):
-        return ""
-    rows = "".join(
-        f'<tr><td valign="top" width="78" style="padding:7px 0;font-family:{font()};font-size:11px;font-weight:700;'
-        f'letter-spacing:1.2px;text-transform:uppercase;color:{T["accent"]};">{e(it.get("when"))}</td>'
-        f'<td valign="top" style="padding:7px 0;font-family:{font()};font-size:14px;line-height:1.5;color:{T["ink"]};">'
-        f'{e(it.get("who"))}'
-        + (f' <span style="color:{T["muted"]};">· {e(it["note"])}</span>' if it.get("note") else "")
-        + '</td></tr>' for it in sec["items"])
-    return section_header(TITLES["birthdays"]) + f'<tr><td style="padding:8px 36px 0;">{table(rows)}</td></tr>'
 
 
 def _band(d: date, ref: date) -> str:
@@ -411,7 +462,7 @@ def events(b, ref: date) -> str:
     sec = b.get("events")
     if not sec:
         return ""
-    items = sorted(sec.get("items") or [], key=lambda x: (x.get("date_iso", ""), x.get("time", "")))
+    items = sorted(sec.get("items") or [], key=lambda x: (str(x.get("date_iso") or ""), str(x.get("time") or "")))
     out = [section_header(TITLES["events"], sec.get("city") or "")]
     bands: dict[str, list] = {}
     for it in items:
@@ -486,7 +537,7 @@ def footer(b) -> str:
     signoff = e(f.get("signoff") or DEFAULT_SIGNOFF)
     return (f'<tr><td style="padding:40px 36px 34px;" align="center">'
             f'<div style="width:40px;height:1px;line-height:1px;font-size:0;background:{T["hair"]};">&nbsp;</div>'
-            f'<div style="font-family:{font("head")};font-size:16px;line-height:1.6;color:{T["muted"]};'
+            f'<div class="so" style="font-family:{font("head")};font-size:16px;line-height:1.6;color:{T["muted"]};'
             f'padding-top:16px;">{signoff}</div>'
             f'<div style="font-family:{font()};font-size:11.5px;line-height:1.7;color:{T["faint"]};padding-top:10px;">'
             + " &nbsp;·&nbsp; ".join(bits) + "</div></td></tr>")
@@ -505,63 +556,139 @@ def preheader(b) -> str:
     return " · ".join(parts)
 
 
+LAYOUT, CARD_W, COL_W = "two", 880, 420
+
+
+def _column(parts) -> str:
+    """One column of a two-column layout: a fluid block that stacks on phones."""
+    inner = re.sub(r"(padding:[^;\"]*?)36px", r"\g<1>18px", "".join(parts))
+    return (f'<div style="display:inline-block;vertical-align:top;width:100%;max-width:{COL_W}px;">'
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+            f'{inner}</table></div>')
+
+
+# Phones: email clients that honor <style> (Apple Mail, Gmail apps, iOS) get a
+# tighter, smaller version. Inline sizes stay the desktop design.
+PHONE_SIZES = {"36": 23, "32": 20, "30": 19, "24": 18, "22": 16, "19": 14.5, "18": 14, "17": 13.5,
+               "16": 13, "15": 12.5, "14.5": 12.5, "14": 12, "13": 11.5, "12.5": 11.5, "12": 11}
+PHONE_CSS = ("@media only screen and (max-width:520px){"
+             + "".join(f".f{k.replace('.', '_')}{{font-size:{v}px!important}}" for k, v in PHONE_SIZES.items())
+             + ".p36{padding-left:18px!important;padding-right:18px!important}"
+             + ".p18{padding-left:9px!important;padding-right:9px!important}"
+             + ".pcard{padding:12px 8px 28px!important}"
+             + ".wb{padding-top:12px!important;padding-bottom:12px!important}"
+             + ".wt{padding-left:16px!important;padding-right:14px!important}"
+             + ".wd{padding-left:14px!important}"
+             + ".sh{padding:9px 12px!important}.shr{display:none!important}.l22{line-height:19px!important}"
+             + ".sec{padding-top:24px!important}.gap{height:20px!important;line-height:20px!important}"
+             + ".abox{padding:16px!important}.lab1{width:92px!important}.lab2{width:58px!important}.lab3{width:88px!important}"
+             + ".so{font-size:11.5px!important;letter-spacing:-0.1px}.mtop{padding-top:28px!important}.wtop{padding-top:16px!important}}")
+
+
+def _phone_classes(html: str) -> str:
+    """Tag elements with classes the phone stylesheet can shrink."""
+    def tag(m):
+        el, attrs, style = m.group(1), m.group(2), m.group(3)
+        cls = []
+        fs = re.search(r"font-size:([0-9.]+)px", style)
+        if fs and fs.group(1) in PHONE_SIZES:
+            cls.append("f" + fs.group(1).replace(".", "_"))
+        pad = re.match(r"padding:\S+ (36|18)px", style)
+        if pad:
+            cls.append("p" + pad.group(1))
+        if "line-height:22px" in style:
+            cls.append("l22")
+        if not cls:
+            return m.group(0)
+        have = re.search(r' class="([^"]*)"', attrs)
+        if have:
+            attrs = attrs.replace(have.group(0), f' class="{have.group(1)} {" ".join(cls)}"')
+        else:
+            attrs += f' class="{" ".join(cls)}"'
+        return f'<{el}{attrs} style="{style}"'
+    return re.sub(r'<(div|td|span|a)((?: [a-z-]+="[^"]*")*) style="([^"]*)"', tag, html)
+
+
 def render_html(b: dict, ref: date) -> str:
-    sections = [affirmations(b), today(b), week_ahead(b), newsletters(b), inbox(b),
-                birthdays(b), events(b, ref)]
-    rows = [masthead(b), spacer(28), rule()] + sections + [footer(b)]
+    if LAYOUT == "two":
+        left = [x for x in (affirmations(b), today(b), week_ahead(b)) if x]
+        right = [x for x in (inbox(b), newsletters(b)) if x]
+        cols = (f'<tr><td style="padding:0 18px;font-size:0;">{_column(left)}{_column(right)}</td></tr>')
+        rows = [masthead(b), spacer(28, "gap"), rule(), cols, events(b, ref), footer(b)]
+    else:
+        sections = [affirmations(b), today(b), week_ahead(b), inbox(b), newsletters(b), events(b, ref)]
+        rows = [masthead(b), spacer(28, "gap"), rule()] + sections + [footer(b)]
     return (
         '<!DOCTYPE html><html><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<meta name="color-scheme" content="{T["scheme"]}"><meta name="supported-color-schemes" content="{T["scheme"]}">'
-        f'<title>Morning brief</title></head><body style="margin:0;padding:0;background:{T["page"]};'
+        f'<title>Morning brief</title><style>{PHONE_CSS}</style></head><body style="margin:0;padding:0;background:{T["page"]};'
         '-webkit-text-size-adjust:100%;">'
         f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{T["page"]};">{e(preheader(b))}</div>'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{T["page"]}" '
-        f'style="background:{T["page"]};"><tr><td align="center" style="padding:28px 12px 44px;">'
-        f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="{T["card"]}" '
-        f'style="width:100%;max-width:600px;background:{T["card"]};border:1px solid {T["hair"]};'
-        f'border-radius:{T["radius"]}px;">' + "".join(rows) + "</table></td></tr></table></body></html>")
+        f'style="background:{T["page"]};"><tr><td align="center" class="pcard" style="padding:28px 12px 44px;">'
+        f'<table role="presentation" width="{CARD_W}" cellpadding="0" cellspacing="0" border="0" bgcolor="{T["card"]}" '
+        f'style="width:100%;max-width:{CARD_W}px;background:{T["card"]};border:1px solid {T["hair"]};'
+        f'border-radius:{T["radius"]}px;">' + _phone_classes("".join(rows)) + "</table></td></tr></table></body></html>")
+
+
+def _join(sep, *parts) -> str:
+    return sep.join(str(x) for x in parts if x not in (None, ""))
 
 
 def render_text(b: dict) -> str:
-    L = [f"THE MORNING BRIEF · {b.get('date_label', '')}", b.get("headline", "")]
+    L = ["THE MORNING BRIEF", b.get("headline") or "Good morning"]
+    try:
+        d = date.fromisoformat(b.get("date_iso"))
+        L.append(f"Today is {d.strftime('%A, %B')} {d.day}, {d.year}.")
+    except (TypeError, ValueError):
+        pass
     w = b.get("weather")
-    if w:
-        L.append(f"{w.get('symbol', '')} {w.get('high')}{w.get('unit', '°')}/{w.get('low')}{w.get('unit', '°')} in {w.get('city')} · "
-                 f"{w.get('summary', '')} · {w.get('tip', '')}".strip(" ·"))
+    if w and w.get("high") is not None:
+        unit = w.get("unit") or "°"
+        temps = f"{w['high']}{unit}" + (f" / {w['low']}{unit}" if w.get("low") is not None else "")
+        L.append(_join(" · ", _join(" ", w.get("symbol"), temps, f"in {w['city']}" if w.get("city") else ""),
+                       w.get("summary"), w.get("tip")))
     L.append("")
     if b.get("affirmations"):
         L += ["Today's affirmations"] + [f"{i}. {t}" for i, t in enumerate(b["affirmations"], 1)] + [""]
     if b.get("today"):
-        L.append("Your day")
-        L += [" · ".join(str(x) for x in (when(i, b["today"].get("tz"), b.get("date_iso")), i.get("title"),
-                                          i.get("where"), i.get("weather")) if x)
-              for i in b["today"].get("items") or []]
+        L.append("Today's meetings")
+        items = b["today"].get("items") or []
+        L += [_join(" · ", when(i, b["today"].get("tz"), b.get("date_iso")), i.get("title"),
+                    i.get("where"), i.get("weather")) for i in items]
+        if not items:
+            L.append("Wide open today.")
         if b["today"].get("trip"):
             L.append(f"Travel day: {b['today']['trip']}")
         L.append("")
-    if b.get("week_ahead") and b["week_ahead"].get("items"):
-        L += ["Week ahead"] + [f"{i.get('day')}: {i.get('text')}" for i in b["week_ahead"]["items"]] + [""]
-    if b.get("newsletters") is not None:
-        L.append("Newsletters")
-        for it in sorted(b["newsletters"].get("items") or [], key=lambda x: not x.get("pick")):
-            L.append(f"{'[Pick] ' if it.get('pick') else ''}{it.get('sender')}: {it.get('title')}\n  {it.get('summary') or it.get('tldr')}\n  {it.get('url')}")
-        for a in b["newsletters"].get("also_in") or []:
-            L.append(f"Also in: {a.get('sender')}—{a.get('subject')} {a.get('url')}")
-        L.append("")
+    if week_rows(b):
+        L += ["Week ahead"] + [_join(": ", day, text) for day, text, _ in week_rows(b)] + [""]
     if b.get("inbox") is not None:
         L.append("Possible action items")
-        for it in b["inbox"].get("items") or []:
-            L.append(f"[{TAGS.get(it.get('tag'), TAGS['fyi'])[0]}] {it.get('who')}—{it.get('what')} {it.get('url')}")
+        items = b["inbox"].get("items") or []
+        for it in items:
+            L.append(_join(" ", f"[{TAGS.get(it.get('tag'), TAGS['fyi'])[0]}]",
+                           _join("—", it.get("who"), it.get("what")), it.get("url")))
+        if not items:
+            L.append("Nothing needs you today.")
         L.append("")
-    if b.get("birthdays") and b["birthdays"].get("items"):
-        L += ["Birthdays"] + [f"{i.get('when')}: {i.get('who')}" for i in b["birthdays"]["items"]] + [""]
-    if b.get("events"):
-        L.append(f"Events you might be interested in · {b['events'].get('city')}")
-        for it in sorted(b["events"].get("items") or [], key=lambda x: x.get("date_iso", "")):
-            bits = [it.get("date_iso"), when(it, b["events"].get("tz")), it.get("name"),
-                    it.get("venue"), it.get("room"), it.get("url")]
-            L.append(" · ".join(str(x) for x in bits if x))
+    if b.get("newsletters") is not None:
+        L.append("Newsletters")
+        items = sorted(b["newsletters"].get("items") or [], key=lambda x: not x.get("pick"))
+        for it in items:
+            L.append(_join("\n  ", ("[Pick] " if it.get("pick") else "") + _join(": ", it.get("sender"), it.get("title")),
+                           it.get("summary") or it.get("tldr"), it.get("url")))
+        if not items:
+            L.append("Quiet morning; no new newsletters.")
+        for a in b["newsletters"].get("also_in") or []:
+            L.append("Also in: " + _join(" ", _join("—", a.get("sender"), a.get("subject")), a.get("url")))
+        L.append("")
+    if b.get("events") and b["events"].get("items"):
+        L.append(_join(" · ", "Events you might be interested in", b["events"].get("city")))
+        for it in sorted(b["events"]["items"], key=lambda x: str(x.get("date_iso") or "")):
+            L.append(_join(" · ", it.get("date_iso"), when(it, b["events"].get("tz")), it.get("name"),
+                           it.get("venue"), it.get("room"), it.get("url")))
         L.append("")
     L.append((b.get("footer") or {}).get("signoff") or DEFAULT_SIGNOFF)
     L.append(f"Template built by @judyleeisme · {CREDIT_URL}")
@@ -569,12 +696,13 @@ def render_text(b: dict) -> str:
 
 
 def main() -> int:
-    global T
+    global T, LAYOUT, CARD_W
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("brief")
     ap.add_argument("--theme", choices=sorted(THEMES), help="color palette (default paper)")
     ap.add_argument("--font", choices=sorted(FONTS), help="font pairing (default: the palette's own)")
     ap.add_argument("--accent", help="custom accent color as #RRGGBB (overrides the palette's)")
+    ap.add_argument("--layout", choices=["one", "two"], help="two columns that stack on phones (default), or one column")
     ap.add_argument("--out-html", default="brief.html")
     ap.add_argument("--out-text", default="brief.txt")
     ap.add_argument("--today", help="YYYY-MM-DD, for date bands (default: today)")
@@ -582,6 +710,8 @@ def main() -> int:
     with open(a.brief, encoding="utf-8") as fh:
         b = json.load(fh)
     T = build_theme(a.theme or b.get("theme") or "paper", a.font or b.get("font"), a.accent or b.get("accent"))
+    LAYOUT = a.layout or b.get("layout") or "two"
+    CARD_W = 880 if LAYOUT == "two" else 600
     ref = date.fromisoformat(a.today) if a.today else date.today()
     html = render_html(b, ref)
     size = len(html.encode("utf-8"))

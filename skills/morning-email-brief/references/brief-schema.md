@@ -9,24 +9,24 @@ and only allows http(s)/mailto links.
   "theme": "paper | midnight | classic | sage",
   "font": "editorial | modern | clean | bookish (optional; default per palette)",
   "accent": "#RRGGBB (optional custom accent)",
-  "date_label": "Mon · Jan 11",
+  "layout": "two | one (optional; default two)",
   "date_iso": "2027-01-11",
   "headline": "Good morning, Judy",
 
   "weather": {"city": "New York", "symbol": "☂︎", "summary": "Rain from 3pm",
-              "high": 11, "low": 4, "unit": "°C", "precip_chance": 80, "tip": "Bring an umbrella"},
+              "high": 52, "low": 39, "unit": "°F", "precip_chance": 80, "tip": "Bring an umbrella"},
 
   "affirmations": ["…", "…", "…"],
   "affirmations_url": "https://… (optional)",
 
   "today": {
     "tz": "America/New_York",
-    "items": [{"time": "9:30 a.m.", "title": "Team standup", "where": "Zoom"},
-              {"time": "2 p.m.", "title": "Studio visit", "where": "Hoboken", "weather": "☂︎ 10°"}],
+    "items": [{"time": "9:30am", "title": "Team standup", "where": "Zoom"},
+              {"time": "3pm", "title": "Studio visit", "where": "Hoboken", "weather": "☂︎ 50°"}],
     "trip": "Flight at 4:10pm; online check-in is open. (travel days only)"
   },
 
-  "week_ahead": {"items": [{"day": "Wed", "text": "Packed: 5 meetings; open evening."}]},
+  "week_ahead": {"items": [{"day": "Wed", "text": "Packed: 5 meetings, done by 4pm EST; open evening."}]},
 
   "newsletters": {
     "items": [{"sender": "…", "title": "…", "summary": "…", "url": "https://…", "pick": true,
@@ -38,7 +38,7 @@ and only allows http(s)/mailto links.
     "items": [{"tag": "act|wait|fyi", "who": "…", "what": "…", "url": "https://…"}]
   },
 
-  "birthdays": {"items": [{"who": "Maya", "when": "Today", "note": "optional"}]},
+  "birthdays": {"items": [{"who": "Maya Chen", "when": "Today", "note": "optional"}]},
 
   "events": { "...": "see modules/events.md" },
 
@@ -46,10 +46,14 @@ and only allows http(s)/mailto links.
 }
 ```
 
-Every time renders with its zone ("7 p.m. EST"): give `tz` as an IANA name on the section or the item.
+Every time renders with its zone ("7pm EST"): give `tz` as an IANA name on the section or the item.
+`date_iso` is required: it writes the "Today is Monday, January 11, 2027." line and sorts the week.
 "Judy" is a placeholder: the headline always uses the reader's own `profile.first_name`.
 
-Keep it spare: no summary pills, no counts, no commentary lines. Section order: masthead (+ weather) → affirmations →
-your day → week ahead → newsletters → possible action items → birthdays → events → footer.
+Keep it spare: no summary pills, no counts, no commentary lines. Section order: masthead
+(greeting, date, weather widget) → affirmations → today's meetings → week ahead (birthdays
+are merged in, marked ✧, in day order) → possible action items → newsletters → events → footer.
+In the two-column layout the first three sit on the left and the next two on the right;
+on phones everything stacks in that same order.
 
-Section titles carry one monochrome text symbol each (◷ ✦ ✎ ⌕ ✧ ⚑); never color emoji. The headline and footer carry none.
+Section titles carry one monochrome text symbol each (✿ ❀ ⌕ ✎ ☆); never color emoji. The headline and footer carry none.

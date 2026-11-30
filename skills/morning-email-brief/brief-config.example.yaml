@@ -16,18 +16,19 @@ look:
   palette: paper               # paper | midnight | classic | sage
   accent: ""                   # optional custom accent, e.g. "#E4572E" (overrides the palette's)
   font: editorial              # editorial | modern | clean | bookish
+  layout: two                  # two = two columns on a computer, one on phones | one = always one column
   playful_headlines: false     # true = a short warm line instead of "Good morning" some days
-  # Section titles use monochrome text symbols (☼ ◷ ✎ ⌕ ✧ ⚑), never color emoji.
+  # Section titles use monochrome text symbols (✿ ❀ ⌕ ✎ ☆), never color emoji.
 
 components:                    # email digest (newsletters + inbox) always on; add-ons opt-in
   newsletters: true            # email digest
   inbox: true
-  today: true                  # calendar + weather where you'll be
+  today: true                  # today's meetings + weather where you'll be
   weather: false               # standalone weather line (only if today is off)
   events: true
   trip: false
-  week_ahead: false
-  birthdays: false
+  week_ahead: true             # the next 5 days, every morning
+  birthdays: false             # shown inside the week ahead
   affirmations: false
 
 newsletters:
@@ -48,7 +49,7 @@ today:
   hide: [Focus time, Lunch]
 
 weather:
-  units: c                     # c | f
+  units: f                     # f | c
 
 events:
   city: New York               # defaults to profile.home_city
@@ -72,9 +73,6 @@ events:
 
 trip:
   manual: []                   # [{city: Lisbon, from: 2027-03-01, to: 2027-03-09}]
-
-week_ahead:
-  day: Sun
 
 birthdays:
   days_ahead: 3

@@ -3,12 +3,12 @@
 
 Prints one JSON object ready to drop into brief.json as "weather":
     {"city": "New York", "symbol": "☂", "summary": "Rain after 3pm",
-     "high": 9, "low": 3, "unit": "°C", "precip_chance": 80, "tip": "Bring an umbrella"}
+     "high": 48, "low": 37, "unit": "°F", "precip_chance": 80, "tip": "Bring an umbrella"}
 
 Usage:
-    python3 weather.py --city "New York" [--units c|f]
+    python3 weather.py --city "New York" [--units f|c]
     python3 weather.py --lat 40.71 --lon -74.01 --city "New York"
-    python3 weather.py --city Pasadena --compact              # "☂ 12°" for one event row
+    python3 weather.py --city Pasadena --compact              # "☂ 50°" for one event row
     python3 weather.py --fixture sample.json --city Test     # offline testing
 """
 import argparse
@@ -91,21 +91,24 @@ def main():
     ap.add_argument("--city", required=True)
     ap.add_argument("--lat", type=float)
     ap.add_argument("--lon", type=float)
-    ap.add_argument("--units", choices=["c", "f"], default="c")
+    ap.add_argument("--units", choices=["f", "c"], default="f")
     ap.add_argument("--fixture", help="read a saved Open-Meteo response instead of the network")
     ap.add_argument("--compact", action="store_true",
-                    help='print just "☂ 12°" (for an event row in Your day)')
+                    help='print just "☂ 50°" (for an event row in Today's meetings)')
     a = ap.parse_args()
     if a.fixture:
         with open(a.fixture, encoding="utf-8") as fh:
             data = json.load(fh)
     else:
-        lat, lon, tz = (a.lat, a.lon, "auto") if a.lat is not None else geocode(a.city)
-        data = get_json(FORECAST, {
-            "latitude": lat, "longitude": lon, "timezone": tz or "auto", "forecast_days": 1,
-            "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-            "hourly": "precipitation_probability",
-            "temperature_unit": "fahrenheit" if a.units == "f" else "celsius"})
+        try:
+            lat, lon, tz = (a.lat, a.lon, "auto") if a.lat is not None else geocode(a.city)
+            data = get_json(FORECAST, {
+                "latitude": lat, "longitude": lon, "timezone": tz or "auto", "forecast_days": 1,
+                "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+                "hourly": "precipitation_probability",
+                "temperature_unit": "fahrenheit" if a.units == "f" else "celsius"})
+        except OSError as err:  # no internet, blocked host, or a timeout
+            raise SystemExit(f"weather unavailable (couldn't reach Open-Meteo: {err}); leave weather out")
     out = {"city": a.city, **summarize(data["daily"], data.get("hourly"), a.units)}
     if a.compact:
         print(f'{out["symbol"]} {out["high"]}°')

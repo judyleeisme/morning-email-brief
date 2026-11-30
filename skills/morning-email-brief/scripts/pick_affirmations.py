@@ -48,9 +48,16 @@ def main():
     a = ap.parse_args()
     exclude = set()
     if a.exclude:
-        with open(a.exclude, encoding="utf-8") as fh:
-            exclude = {line.strip() for line in fh if line.strip()}
-    for line in pick(load_pool(a.pool), a.n, exclude, random.Random(a.seed)):
+        try:
+            with open(a.exclude, encoding="utf-8") as fh:
+                exclude = {line.strip() for line in fh if line.strip()}
+        except OSError:
+            pass  # no previous brief yet: nothing to avoid
+    try:
+        sections = load_pool(a.pool)
+    except OSError as err:
+        raise SystemExit(f"couldn't read the affirmations list ({err}); leave affirmations out")
+    for line in pick(sections, a.n, exclude, random.Random(a.seed)):
         print(line)
     return 0
 

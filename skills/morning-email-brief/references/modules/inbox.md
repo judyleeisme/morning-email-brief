@@ -8,7 +8,7 @@ Non-newsletter mail in the window that is **interesting or needs action**:
 - notices from artists, venues, or organizations they follow (`inbox.follow`)
 
 Skip: routine notifications, shipping, receipts, 2FA/sign-in codes, marketing,
-generic event promos (those belong to ⚑ Events), and anything in `inbox.ignore`.
+generic event promos (those belong to ☆ Events), and anything in `inbox.ignore`.
 
 **Waiting on** (if `inbox.follow_ups.enabled`): search mail the user *sent* to a real
 person 3–`inbox.follow_ups.days` days ago (default 7) that asked a question or made a

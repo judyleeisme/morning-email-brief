@@ -1,11 +1,11 @@
-# ◷ Your day (calendar + weather where you'll be)
+# ✿ Today's meetings (calendar + weather where you'll be)
 
 Needs a calendar connection (e.g. Google Calendar). Read today's events from
 `today.calendars` (default: all calendars they own).
 
-**Events:** list up to 6 timed events: `time` ("9:30 a.m."), `title`, optional `where`.
+**Events:** list up to 6 timed events: `time` ("9:30am"), `title`, optional `where`.
 Set `today.tz` to the IANA time zone the user is in today (e.g. `America/Los_Angeles`).
-**Every time shows its time zone**, written American-style: "9:30 a.m. PST", "7 p.m. EST"
+**Every time shows its time zone**, written compactly: "9:30am PST", "7pm EST"
 (the renderer adds the abbreviation from the `tz` field, so PST/PDT and EST/EDT switch
 automatically). Use the time zone of where the thing happens.
 For `where`, use a short place name: a venue, neighborhood, or city ("Pasadena",
@@ -16,15 +16,15 @@ time zone the user is in today (their trip city if ➶ Trip mode says they're aw
 when an event was created in another time zone.
 
 **Weather where they'll be:**
-1. Home weather: run `scripts/weather.py --city "{profile.home_city}"`; that's the
-   main line under the headline.
+1. Home weather: run `scripts/weather.py --city "{profile.home_city}" --units {weather.units}`;
+   that's the weather widget beside the headline.
 2. For each event with a physical location in a **different city or area** from home
    (skip "Zoom", "Home", phone calls), run
-   `scripts/weather.py --city "{place}" --compact` and set the event's `weather` to the
-   result (e.g. "☂︎ 12°"). Use the city/neighborhood name, not the street address.
+   `scripts/weather.py --city "{place}" --units {weather.units} --compact` and set the event's `weather` to the
+   result (e.g. "☂︎ 50°"). Use the city/neighborhood name, not the street address.
    Call the script once per distinct place.
 3. If **most of today** happens somewhere else (a trip, a day out of town), make that
-   place the main weather line and mention home only if it matters.
+   place the main weather widget and mention home only if it matters.
 
 **Trip line** (if ➶ Trip mode is on and today is a travel day): see `trip.md`; put
 its one-liner in `today.trip`.

@@ -50,9 +50,9 @@ Each card covers one topic. Ask follow-ups only when needed (see after Card 5).
    below". Save the answer as `profile.first_name`. If the scan found no name,
    offer Type my name: "Type it in Other" · Skip: "Just say \"Good morning\"".
 2. "Every brief includes an email digest: newsletters + messages to act on.
-   Pick any add-ons:" (multi) · Calendar (Recommended): "Today's events and weather.
-   Sundays: your week ahead." · Events near you: "Things to do, twice a week" ·
-   Birthdays: "From your contacts and calendar" · Affirmations: "3 a day from your own list"
+   Pick any add-ons:" (multi) · Calendar (Recommended): "Today's meetings, weather,
+   and your week ahead." · Events near you: "Things to do, twice a week" ·
+   Birthdays: "Shown in your week ahead" · Affirmations: "3 a day from your own list"
 3. "Pick a color scheme." · Paper (Recommended): "Cream and burgundy" · Midnight: "Black and pink" ·
    Classic: "White and blue" · Sage: "Off-white and green. Type any color in Other."
 4. "Pick a font." · Editorial (Recommended): "Magazine serif (Didot)" · Modern: "Rounded sans (Futura)" ·
@@ -98,8 +98,8 @@ your computer is on; I'll set that up at the end." Offer the events scout instal
 1. (if Affirmations) "Finishing up. Where are your affirmations?" · Paste a link:
    "Notion, Google Doc, or a file. Paste it in Other." · Start me a list: "I'll make a simple
    starter list you can edit"
-2. "What time should your brief arrive?" · 6 a.m. (Recommended): "Your local time" · 7 a.m. ·
-   8 a.m.: "Type another time in Other"
+2. "What time should your brief arrive?" · 6am (Recommended): "Your local time" · 7am ·
+   8am: "Type another time in Other"
 3. "Send it, or save as a draft first?" · Draft for the first week (Recommended): "Check it
    before it lands in your inbox" · Send to my inbox: "Starts tomorrow"
 4. "Which email should it go to?" · {connected address} (Recommended): "Your connected Gmail" ·
@@ -115,7 +115,9 @@ be left out of the draw. If you can't read it, say which connector to turn on or
 local `affirmations.md`.
 
 ## Step 2: Write the config
-Write `brief-config.yaml` next to `SKILL.md`, including `profile.first_name` from Card 1. Store **preferences only**: no email
+Write `brief-config.yaml` next to `SKILL.md`, including `profile.first_name` from Card 1.
+Picking Calendar turns on `today` and `week_ahead`. Set `weather.units` to `f` in the
+United States and `c` elsewhere (from their home city). Leave `look.layout` at `two`. Store **preferences only**: no email
 contents, and no names beyond the ones they chose. Show a short numbered summary
 of their choices (not the YAML), starting with the name you'll greet them by, inside one last card: "Look right?" · Looks right: "Save it
 and make my first brief" · Change something: "Type what to change in Other".

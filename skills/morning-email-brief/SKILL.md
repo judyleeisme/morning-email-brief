@@ -1,6 +1,6 @@
 ---
 name: morning-email-brief
-description: Builds and sends a personal ☼ Morning Brief email from the user's own Gmail and calendar (newsletters, inbox triage, today's schedule with weather where they'll be, curated local events, and optional add-ons like trip mode, affirmations, and a week-ahead). Use when the user asks to set up, run, customize, re-theme, or schedule their morning brief.
+description: Builds and sends a personal ☼ Morning Brief email from the user's own Gmail and calendar (newsletters, inbox triage, today's meetings with weather where they'll be, a week ahead with birthdays, curated local events, and optional add-ons like trip mode and affirmations). Use when the user asks to set up, run, customize, re-theme, or schedule their morning brief.
 ---
 
 # ☼ Morning Email Brief
@@ -58,34 +58,40 @@ Run ➶ Trip mode first if it's on, because it changes the city for weather and 
 | Module | File | When |
 |---|---|---|
 | ➶ Trip mode | `modules/trip.md` | every run (first) |
-| ◷ Your day + weather where you'll be | `modules/today.md` | every run |
-| ☼ Weather (standalone) | `modules/weather.md` | every run, if Your day is off |
+| ✿ Today's meetings + weather where you'll be | `modules/today.md` | every run |
+| ☼ Weather (standalone) | `modules/weather.md` | every run, if Today's meetings is off |
 | ♡ Affirmations | `modules/affirmations.md` | every run |
-| ✦ Week ahead | `modules/week_ahead.md` | Sundays (`week_ahead.day`) |
-| ✎ Newsletters | `modules/newsletters.md` | every run |
+| ❀ Week ahead | `modules/week_ahead.md` | every run |
+| ✧ Birthdays (shown inside Week ahead) | `modules/birthdays.md` | every run |
 | ⌕ Possible action items (+ waiting on) | `modules/inbox.md` | every run |
-| ✧ Birthdays | `modules/birthdays.md` | every run |
-| ⚑ Events you might be interested in | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
+| ✎ Newsletters | `modules/newsletters.md` | every run |
+| ☆ Events you might be interested in | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
 
 ### Step 3: Headline
 - Headline: `Good morning, {first_name}` (see "Use their name" above). Only if `look.playful_headlines` is true, about
   half the days use a short, warm one-liner with their name instead (≤40 chars, never
   about body, money, or relationships, never the same two days running). No emoji,
   kaomoji or symbols in the headline, and keep it grown-up, not cutesy.
-- Weather comes right under the headline, starting with the symbol that matches the
-  forecast (☼ clear, ☁ cloudy, ☂ rain, ❄ snow, ≋ fog). No summary line in between.
+- Always set `date_iso` (today, in the reader's time zone). The renderer writes
+  "Today is **Monday, January 11, 2027.**" under the headline from it. No summary line.
+- Weather goes in the widget beside the headline, starting with the symbol that matches
+  the forecast (☼ clear, ☁ cloudy, ☂ rain, ❄ snow, ≋ fog).
+- Times are written compactly with their zone: "9:30am EST", "3pm PST".
 - Footer: always "It's all going to work out even better than you imagined." (the
   renderer adds it; set `footer.signoff` only if the user chose a different line in setup).
 
 ### Step 4: Render
-Set `"theme"`, `"font"` and `"accent"` in brief.json from `look.palette`, `look.font`
-and `look.accent`, then:
+Set `"theme"`, `"font"`, `"accent"` and `"layout"` in brief.json from `look.palette`,
+`look.font`, `look.accent` and `look.layout`, then:
 
 ```bash
 python3 scripts/render_brief.py brief.json --out-html brief.html --out-text brief.txt
 ```
 
 The renderer owns the design, palettes, fonts, and all HTML-escaping. Don't hand-write HTML.
+The default layout is two columns on a computer (affirmations, today's meetings and week
+ahead on the left; action items and newsletters on the right), which stacks into one
+smaller-type column on phones. `look.layout: one` keeps a single column everywhere.
 Never add color emoji anywhere in the brief; the design uses monochrome text symbols only.
 
 ### Step 5: Deliver

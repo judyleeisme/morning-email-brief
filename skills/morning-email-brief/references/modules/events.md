@@ -1,4 +1,4 @@
-# ⚑ Events you might be interested in
+# ☆ Events you might be interested in
 
 Runs only on `events.days` (default Mon + Thu). Skip if a brief already sent today
 included an Events section.
@@ -54,7 +54,7 @@ site shows a login wall, skip it and set `notice` ("Sign back into {site} in Chr
 user knows. If the browser isn't reachable, use the email and web sources
 only; mention it in your final reply, not in the email.
 
-**Every time shows its time zone**, written American-style: "9:30 a.m. PST", "7 p.m. EST"
+**Every time shows its time zone**, written compactly: "9:30am PST", "7pm EST"
 (the renderer adds the abbreviation from the `tz` field, so PST/PDT and EST/EDT switch
 automatically). Use the time zone of where the thing happens.
 
@@ -72,7 +72,7 @@ activity so the mix stays varied. Add up to 2 **ongoing** exhibitions (date rang
 ```json
 {"city": "…", "edition": "Mon", "tz": "America/New_York",
  "items": [{"name": "…", "kind": "network|music|culture|learn|food|wellness|wildcard",
-            "date_iso": "2027-01-14", "time": "7 p.m.", "tz": "(optional, if different from the section's)", "venue": "…", "area": "…",
+            "date_iso": "2027-01-14", "time": "7pm", "tz": "(optional, if different from the section's)", "venue": "…", "area": "…",
             "source": "Partiful invite", "room": "…",
             "action": "RSVP|Apply|Request|Book|Waitlist|Tickets|Info",
             "url": "https://…", "conflict": false}],

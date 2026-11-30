@@ -1,4 +1,4 @@
-# ⚑ Events scout: runs whenever your computer is on
+# ☆ Events scout: runs whenever your computer is on
 
 The browser sources (Spotify, signed-in Partiful, members-club pages) need the user's
 own computer with Chrome open. Scheduled jobs often fire while a laptop is asleep and

@@ -1,5 +1,4 @@
 {
-  "date_label": "Mon · Jan 11",
   "headline": "Good morning, Judy",
   "affirmations": [
     "I make thoughtful work at a pace that feels like mine.",
@@ -79,7 +78,7 @@
         "name": "Builders' Supper Club: AI x Craft",
         "kind": "network",
         "date_iso": "2027-01-14",
-        "time": "7 p.m.",
+        "time": "7pm",
         "venue": "Example Hall",
         "area": "Chelsea",
         "source": "your newsletter",
@@ -92,7 +91,7 @@
         "name": "Demo Night: Tiny Tools",
         "kind": "learn",
         "date_iso": "2027-01-20",
-        "time": "6:30 p.m.",
+        "time": "6:30pm",
         "venue": "Sample Studios",
         "area": "Brooklyn",
         "source": "Luma",
@@ -105,7 +104,7 @@
         "name": "Talk: Designing for Belonging",
         "kind": "culture",
         "date_iso": "2027-01-21",
-        "time": "7 p.m.",
+        "time": "7pm",
         "venue": "Placeholder Museum",
         "area": "Midtown",
         "source": "museum email",
@@ -117,7 +116,7 @@
         "name": "Example Band",
         "kind": "music",
         "date_iso": "2027-02-06",
-        "time": "8 p.m.",
+        "time": "8pm",
         "venue": "Sample Ballroom",
         "area": "",
         "source": "your artists",
@@ -128,7 +127,7 @@
         "name": "Sunday Run Club + Coffee",
         "kind": "wellness",
         "date_iso": "2027-01-17",
-        "time": "8 a.m.",
+        "time": "8am",
         "venue": "Example Park",
         "area": "",
         "source": "Partiful",
@@ -155,29 +154,29 @@
     "city": "New York",
     "symbol": "☂︎",
     "summary": "Rain from 3pm",
-    "high": 11,
-    "low": 4,
-    "unit": "°C",
+    "high": 52,
+    "low": 39,
+    "unit": "°F",
     "precip_chance": 80,
     "tip": "Bring an umbrella"
   },
   "today": {
     "items": [
       {
-        "time": "9:30 a.m.",
+        "time": "9:30am",
         "title": "Team standup",
         "where": "Zoom"
       },
       {
-        "time": "12:30 p.m.",
+        "time": "12:30pm",
         "title": "Lunch with Alex",
         "where": "Union Square"
       },
       {
-        "time": "3 p.m.",
+        "time": "3pm",
         "title": "Studio visit",
         "where": "Hoboken",
-        "weather": "☂︎ 10°"
+        "weather": "☂︎ 50°"
       }
     ],
     "tz": "America/New_York"
@@ -190,7 +189,7 @@
       },
       {
         "day": "Wed",
-        "text": "Packed: 5 meetings, done by 4 p.m. EST. Demo Night is that evening."
+        "text": "Packed: 5 meetings, done by 4pm EST. Demo Night is that evening."
       },
       {
         "day": "Fri",
