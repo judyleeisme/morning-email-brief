@@ -1,4 +1,4 @@
-# ☀ Morning Email Brief
+# Morning Email Brief
 
 **A Claude Skill that turns your inbox and calendar into one calm email each morning.**
 What's on today, with the weather wherever you'll be; one-line TL;DRs of your
