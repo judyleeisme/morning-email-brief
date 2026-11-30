@@ -14,8 +14,8 @@ Every line links back to the original, so you can always click in for the full s
 
 Works with **Gmail** and **Google Calendar**, inside your own Claude account.
 
-<p align="center"><img src="images/example-email-sage.png" width="440" alt="A full example of the Morning Brief email"></p>
-<p align="center"><sub>A full example, with made-up data (Sage colors, Clean font).</sub></p>
+<p align="center"><img src="images/example-email-paper.png" width="440" alt="A full example of the Morning Brief email"></p>
+<p align="center"><sub>A full example, with made-up data (Paper colors, Clean font).</sub></p>
 
 ## Make it yours
 
