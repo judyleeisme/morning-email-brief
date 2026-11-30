@@ -11,8 +11,7 @@ and only allows http(s)/mailto links.
   "accent": "#RRGGBB (optional custom accent)",
   "date_label": "Mon · Jan 11",
   "date_iso": "2027-01-11",
-  "headline": "Good morning, Judy",
-  "vibe": "One specific, slightly witty sentence about today.",
+  "headline": "Good morning, {their first name}",
 
   "weather": {"city": "New York", "symbol": "☂︎", "summary": "Rain from 3pm",
               "high": 11, "low": 4, "unit": "°C", "precip_chance": 80, "tip": "Bring an umbrella"},

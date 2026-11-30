@@ -63,12 +63,15 @@ Run ➶ Trip mode first if it's on, because it changes the city for weather and 
 | ✧ Birthdays | `modules/birthdays.md` | every run |
 | ⚑ Events you might be interested in | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
 
-### Step 3: Headline and vibe line
-- Headline: `Good morning, {first_name}`. Only if `look.playful_headlines` is true, about
+### Step 3: Headline
+- Headline: `Good morning, {first_name}`, using `profile.first_name` from their config. If
+  it's missing, use the first name on their connected Gmail account, and if that isn't
+  available either, just "Good morning". Never use a name from the examples. Only if `look.playful_headlines` is true, about
   half the days use a short, warm one-liner with their name instead (≤40 chars, never
   about body, money, or relationships, never the same two days running). No emoji,
   kaomoji or symbols in the headline, and keep it grown-up, not cutesy.
-- Vibe line: one specific, slightly witty sentence about today's mix. No filler.
+- Weather comes right under the headline, starting with the symbol that matches the
+  forecast (☼ clear, ☁ cloudy, ☂ rain, ❄ snow, ≋ fog). No summary line in between.
 - Footer: always "It's all going to work out even better than you imagined." (the
   renderer adds it; set `footer.signoff` only if the user chose a different line in setup).
 

@@ -25,6 +25,9 @@ Note what else is available: Google Calendar, web search, a docs connector (Noti
 Google Docs), and Claude in Chrome. Only offer options they can actually use.
 
 ## Step 1: Quiet scan (silent, ~10 searches, metadata and snippets only)
+- **First name:** from the connected Gmail account's display name (or how they sign their
+  sent mail). Save it as `profile.first_name` and show it in the final "Look right?" card so
+  they can correct it.
 - **Newsletters:** first look for an existing label named like "Newsletters" / "Reading" /
   "Subscriptions"; if there is one, use it. Otherwise search
   `newer_than:30d (from:substack.com OR from:beehiiv.com OR from:convertkit.com OR from:ghost.io OR "view this post on the web" OR "read online") -category:promotions -category:purchases`.

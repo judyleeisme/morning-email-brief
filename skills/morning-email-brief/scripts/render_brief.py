@@ -220,14 +220,14 @@ def weather_line(b) -> str:
     if not w:
         return ""
     unit = w.get("unit", "°")
-    parts = [f'{e(w.get("symbol", ""))} <b style="color:{T["ink"]};font-weight:600;">'
+    parts = [f'<span style="font-size:16px;">{e(w.get("symbol", ""))}</span> <b style="color:{T["ink"]};font-weight:600;">'
              f'{e(w.get("high"))}{e(unit)}</b> / {e(w.get("low"))}{e(unit)} in {e(w.get("city"))}']
     if w.get("summary"):
         parts.append(e(w["summary"]))
     if w.get("tip"):
         parts.append(f'<span style="color:{T["accent"]};">{e(w["tip"])}</span>')
-    return (f'<div style="font-family:{font()};font-size:13px;line-height:1.5;color:{T["body"]};'
-            f'padding-top:14px;">' + " &nbsp;·&nbsp; ".join(parts) + "</div>")
+    return (f'<div style="font-family:{font()};font-size:14px;line-height:1.5;color:{T["body"]};'
+            f'padding-top:12px;">' + " &nbsp;·&nbsp; ".join(parts) + "</div>")
 
 
 def masthead(b) -> str:
@@ -240,8 +240,7 @@ def masthead(b) -> str:
             f'text-transform:uppercase;color:{T["faint"]};">{e(b.get("date_label"))}</td></tr>')
             + f'<div style="font-family:{font("head")};font-weight:{T["head_weight"]};font-size:{size}px;'
             f'line-height:1.12;letter-spacing:-0.3px;color:{T["ink"]};padding-top:14px;">{e(headline)}</div>'
-            f'<div style="font-family:{font()};font-size:15px;line-height:1.5;color:{T["muted"]};'
-            f'padding-top:8px;">{e(b.get("vibe"))}</div>{weather_line(b)}</td></tr>')
+            f'{weather_line(b)}</td></tr>')
 
 
 
@@ -525,10 +524,10 @@ def render_html(b: dict, ref: date) -> str:
 
 
 def render_text(b: dict) -> str:
-    L = [f"THE MORNING BRIEF · {b.get('date_label', '')}", b.get("headline", ""), b.get("vibe", "")]
+    L = [f"THE MORNING BRIEF · {b.get('date_label', '')}", b.get("headline", "")]
     w = b.get("weather")
     if w:
-        L.append(f"{w.get('high')}{w.get('unit', '°')}/{w.get('low')}{w.get('unit', '°')} in {w.get('city')} · "
+        L.append(f"{w.get('symbol', '')} {w.get('high')}{w.get('unit', '°')}/{w.get('low')}{w.get('unit', '°')} in {w.get('city')} · "
                  f"{w.get('summary', '')} · {w.get('tip', '')}".strip(" ·"))
     L.append("")
     if b.get("affirmations"):

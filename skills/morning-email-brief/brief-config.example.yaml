@@ -2,7 +2,7 @@
 # Everything here is a preference. Nothing here should be a password or API key.
 
 profile:
-  first_name: Judy
+  first_name: Alex            # filled in from your Gmail account during setup
   home_city: New York          # default for weather and events
   timezone: America/New_York
   interests: [AI products, design research, cities & housing, live music]
