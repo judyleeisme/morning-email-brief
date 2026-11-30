@@ -14,18 +14,18 @@ Every line links back to the original, so you can always click in for the full s
 
 Works with **Gmail** and **Google Calendar**, inside your own Claude account.
 
-<p align="center"><img src="docs/example-email.png" width="440" alt="A full example of the Morning Brief email"></p>
+<p align="center"><img src="images/example-email.png" width="440" alt="A full example of the Morning Brief email"></p>
 <p align="center"><sub>A full example, with made-up data (Classic colors, Clean font).</sub></p>
 
 ## Make it yours
 
 Pick one of four color palettes, or use your own color or brand HEX code.
 
-<p align="center"><img src="docs/palettes.png" width="760" alt="Paper, Midnight, Classic, and Sage color palettes"></p>
+<p align="center"><img src="images/palettes.png" width="760" alt="Paper, Midnight, Classic, and Sage color palettes"></p>
 
 Then pick a font:
 
-<p align="center"><img src="docs/fonts.png" width="600" alt="Editorial, Modern, Clean, and Bookish fonts"></p>
+<p align="center"><img src="images/fonts.png" width="600" alt="Editorial, Modern, Clean, and Bookish fonts"></p>
 
 You can change anything later by just asking: *"switch me to Midnight," "use #E4572E as my
 color," "add birthdays," "more music events, fewer talks."*
@@ -34,7 +34,7 @@ color," "add birthdays," "more music events, fewer talks."*
 
 Every morning, Claude checks the places your life already lives, then writes one email.
 
-<p align="center"><img src="docs/sources.gif" width="820" alt="Animation: on a laptop, mock screens of Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club open one at a time, while the morning email fills in section by section"></p>
+<p align="center"><img src="images/sources.gif" width="820" alt="Animation: on a laptop, mock screens of Google Calendar, Gmail, Contacts, Spotify, Partiful, and a members club open one at a time, while the morning email fills in section by section"></p>
 <p align="center"><sub>Mock screens and made-up data. Spotify, Partiful, and members clubs are optional.</sub></p>
 
 In the order you'll read it:
@@ -60,16 +60,16 @@ Say "Set up my morning email brief" and Claude asks you five tappable cards abou
 want to see. It scans your inbox first, so most answers are already filled in for you.
 
 <p align="center">
-  <img src="docs/setup/card-1-layout.png" width="380" alt="Card 1: email layout">
-  <img src="docs/setup/card-2-digest.png" width="380" alt="Card 2: email digest">
+  <img src="images/setup/card-1-layout.png" width="380" alt="Card 1: email layout">
+  <img src="images/setup/card-2-digest.png" width="380" alt="Card 2: email digest">
 </p>
 <p align="center">
-  <img src="docs/setup/card-3-calendar.png" width="380" alt="Card 3: calendar">
-  <img src="docs/setup/card-4-events.png" width="380" alt="Card 4: what kinds of events">
+  <img src="images/setup/card-3-calendar.png" width="380" alt="Card 3: calendar">
+  <img src="images/setup/card-4-events.png" width="380" alt="Card 4: what kinds of events">
 </p>
 <p align="center">
-  <img src="docs/setup/card-4-people.png" width="380" alt="Card 4: who do you want to meet">
-  <img src="docs/setup/card-5-finishing.png" width="380" alt="Card 5: finishing up">
+  <img src="images/setup/card-4-people.png" width="380" alt="Card 4: who do you want to meet">
+  <img src="images/setup/card-5-finishing.png" width="380" alt="Card 5: finishing up">
 </p>
 
 1. **Email layout:** pick your sections, colors, and font
@@ -162,6 +162,7 @@ config + latest picks ─► sections ─► brief.json ─► render_brief.py �
 skills/morning-email-brief/
 ├── SKILL.md                     # the brain: setup vs. run mode, ground rules, section order
 ├── brief-config.example.yaml    # every setting, explained
+├── examples/sample-brief.json   # made-up data to try the renderer
 ├── references/
 │   ├── setup.md                 # the 5-card interview, word for word
 │   ├── brief-schema.md          # the JSON contract between Claude and the renderer
@@ -186,7 +187,7 @@ a separate "events scout" whenever your computer is on. A free hourly check star
 Claude only when a search is due, and the morning brief uses the latest results.
 
 **Try the renderer on fake data:**
-`python3 skills/morning-email-brief/scripts/render_brief.py examples/sample-brief.json --theme sage --font bookish`
+`python3 skills/morning-email-brief/scripts/render_brief.py skills/morning-email-brief/examples/sample-brief.json --theme sage --font bookish`
 
 **Add a section:** drop a file in `references/modules/` and add a row to the table in `SKILL.md`.
 
