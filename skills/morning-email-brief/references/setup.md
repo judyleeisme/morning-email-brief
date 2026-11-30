@@ -26,8 +26,7 @@ Google Docs), and Claude in Chrome. Only offer options they can actually use.
 
 ## Step 1: Quiet scan (silent, ~10 searches, metadata and snippets only)
 - **First name:** from the connected Gmail account's display name (or how they sign their
-  sent mail). Save it as `profile.first_name` and show it in the final "Look right?" card so
-  they can correct it.
+  sent mail). This pre-fills the first question of Card 1.
 - **Newsletters:** first look for an existing label named like "Newsletters" / "Reading" /
   "Subscriptions"; if there is one, use it. Otherwise search
   `newer_than:30d (from:substack.com OR from:beehiiv.com OR from:convertkit.com OR from:ghost.io OR "view this post on the web" OR "read online") -category:promotions -category:purchases`.
@@ -45,14 +44,18 @@ Use this copy as written: short, plain, direct. Every question starts with
 "Card N of 5 · {Topic}." so people always know where they are and what the card is for.
 Each card covers one topic. Ask follow-ups only when needed (see after Card 5).
 
-**Card 1 of 5 · Email layout**
-1. "Email layout. Every brief includes an email digest: newsletters + messages to act on.
+**Card 1 of 5 · You & your email**
+1. "You & your email. What should I call you? (Your brief opens with \"Good morning, ___\")" ·
+   {first name from Gmail} (Recommended): "From your Gmail account" · A nickname: "Type it
+   below". Save the answer as `profile.first_name`. If the scan found no name,
+   offer Type my name: "Type it in Other" · Skip: "Just say \"Good morning\"".
+2. "Every brief includes an email digest: newsletters + messages to act on.
    Pick any add-ons:" (multi) · Calendar (Recommended): "Today's events and weather.
    Sundays: your week ahead." · Events near you: "Things to do, twice a week" ·
    Birthdays: "From your contacts and calendar" · Affirmations: "3 a day from your own list"
-2. "Pick a color scheme." · Paper (Recommended): "Cream and burgundy" · Midnight: "Black and pink" ·
+3. "Pick a color scheme." · Paper (Recommended): "Cream and burgundy" · Midnight: "Black and pink" ·
    Classic: "White and blue" · Sage: "Off-white and green. Type any color in Other."
-3. "Pick a font." · Editorial (Recommended): "Magazine serif (Didot)" · Modern: "Rounded sans (Futura)" ·
+4. "Pick a font." · Editorial (Recommended): "Magazine serif (Didot)" · Modern: "Rounded sans (Futura)" ·
    Clean: "Simple sans (Helvetica)" · Bookish: "Classic serif (Baskerville)"
 
 **Card 2 of 5 · Email digest** (pre-filled from the scan)
@@ -112,8 +115,7 @@ be left out of the draw. If you can't read it, say which connector to turn on or
 local `affirmations.md`.
 
 ## Step 2: Write the config
-Write `brief-config.yaml` next to `SKILL.md`, including `profile.first_name` from Step 1
-(or the correction they typed). Store **preferences only**: no email
+Write `brief-config.yaml` next to `SKILL.md`, including `profile.first_name` from Card 1. Store **preferences only**: no email
 contents, and no names beyond the ones they chose. Show a short numbered summary
 of their choices (not the YAML), starting with the name you'll greet them by, inside one last card: "Look right?" · Looks right: "Save it
 and make my first brief" · Change something: "Type what to change in Other".

@@ -60,19 +60,22 @@ Say "Set up my morning email brief" and Claude asks you five tappable cards abou
 want to see. It scans your inbox first, so most answers are already filled in for you.
 
 <p align="center">
-  <img src="images/setup/card-1-layout.png" width="380" alt="Card 1: email layout">
+  <img src="images/setup/card-1-name.png" width="380" alt="Card 1: what should I call you">
+  <img src="images/setup/card-1-layout.png" width="380" alt="Card 1: pick your sections">
+</p>
+<p align="center">
   <img src="images/setup/card-2-digest.png" width="380" alt="Card 2: email digest">
-</p>
-<p align="center">
   <img src="images/setup/card-3-calendar.png" width="380" alt="Card 3: calendar">
-  <img src="images/setup/card-4-events.png" width="380" alt="Card 4: what kinds of events">
 </p>
 <p align="center">
+  <img src="images/setup/card-4-events.png" width="380" alt="Card 4: what kinds of events">
   <img src="images/setup/card-4-people.png" width="380" alt="Card 4: who do you want to meet">
+</p>
+<p align="center">
   <img src="images/setup/card-5-finishing.png" width="380" alt="Card 5: finishing up">
 </p>
 
-1. **Email layout:** pick your sections, colors, and font
+1. **You & your email:** what to call you, plus your sections, colors, and font
 2. **Email digest:** which newsletter topics matter most and whose emails always show up
 3. **Calendar:** your home city, Trip mode, which calendars to include
 4. **Events near you:** what kinds of events, who you want to meet, where to look, how often
