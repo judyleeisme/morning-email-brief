@@ -1,6 +1,6 @@
 # Morning Email Brief
 
-**A Claude Skill that turns your inbox and calendar into one calm email each morning.**
+**A Claude Skill that turns your inbox and calendar into one email of TL;DRs each morning.**
 What's on today, with the weather wherever you'll be; one-line TL;DRs of your
 newsletters; the few emails that actually need you; and twice a week, a short list of
 things worth leaving the house for, matched to the kinds of people and activities you
@@ -17,11 +17,15 @@ Five tap-through cards, about two minutes. Most answers come pre-filled from a q
 your own inbox, so you're mostly confirming.
 
 <p align="center">
-  <img src="docs/setup/card-1-layout.png" width="420" alt="Card 1: pick add-ons">
-  <img src="docs/setup/card-4-sources.png" width="420" alt="Card 4: where to look for events">
+  <img src="docs/setup/card-1-layout.png" width="400" alt="Card 1: email layout">
+  <img src="docs/setup/card-2-digest.png" width="400" alt="Card 2: email digest">
 </p>
 <p align="center">
-  <img src="docs/setup/card-5-confirm.png" width="420" alt="Final card: confirm your choices">
+  <img src="docs/setup/card-3-calendar.png" width="400" alt="Card 3: calendar">
+  <img src="docs/setup/card-4-sources.png" width="400" alt="Card 4: events near you">
+</p>
+<p align="center">
+  <img src="docs/setup/card-5-finishing.png" width="400" alt="Card 5: finishing up">
 </p>
 
 | Card | What it sets |
@@ -58,43 +62,41 @@ need to know before 8am?** It came down to a few jobs:
 | "Where should I be this week, and who'll be there?" | ⚑ Out & about, with a **Room:** line for every event |
 | "Start me off grounded." | Three of your own affirmations (optional) |
 
-## Modules: keep what you like
+## What's in it
 
-Setup turns on the core three. Everything else is one checkbox away, and you can
-add or drop sections any time by just asking.
+Every brief includes the **email digest**. Everything else is a checkbox in Card 1, and
+you can add or drop sections any time by just asking.
 
-| | Module | What it does |
+| | Section in your email | What it does |
 |---|---|---|
-| **Core** | ✎ Newsletter TL;DR | One line per issue, the actual takeaway; read time; same story merged across senders; a pick of the morning |
-| | ⌕ Worth a look | Real people, deadlines, renewals and trials ending, plus replies you're still waiting on |
-| | ◷ Your day | Today's calendar, with weather for each event that's somewhere else; defaults to your home city |
-| **Add-ons** | ⚑ Out & about | Curated events twice a week (below) |
-| | ✈ Trip mode | Spots flights and hotels; weather and events follow you; a heads-up line on travel days |
-| | ✦ Week ahead | Sunday preview: busiest day, deadlines, open evenings |
-| | ✧ Birthdays | Upcoming birthdays from your contacts and calendar |
-| | Affirmations | Paste a link to your own list; 3 picked at random by code, quoted exactly |
-| | Weather | Standalone weather line, if you skip the calendar |
+| **Email digest** (always) | ✎ Newsletter TL;DR | One line per issue, the actual takeaway; read time; same story merged across senders; a pick of the morning |
+| | ⌕ Worth a look | Messages to act on: real people, deadlines, renewals and trials ending, plus replies you're still waiting on |
+| **Add-on: Calendar** | ◷ Your day | Today's events with their time zones, and the weather wherever you'll be (defaults to your home city) |
+| | ✦ Week ahead | Sundays: busiest day, deadlines, open evenings |
+| **Add-on: Events near you** | ⚑ Out & about | Things worth leaving the house for (below) |
+| **Add-on: Birthdays** | ✧ Birthdays | Upcoming birthdays from your contacts and calendar |
+| **Add-on: Affirmations** | Today's affirmations | Paste a link to your own list; 3 picked at random by code, quoted exactly |
+| **Setting** | ➶ Trip mode | On by default: spots trips in your email and calendar, and weather and events follow you |
 
 ### ⚑ Out & about: built around people and activities
 
-The setup interview helps you *think*, not just fill in a form ("Who do you wish you
-knew in your city?", "What would you happily go to alone?"). Then it asks two things:
+Card 4 of setup asks:
 
-- **What kinds of things?** Networking ◆ · concerts ♡ · arts & culture ✿ · talks &
-  workshops ✎ · food & drink ♨ · wellness ❀ · one-offs ★. You rank your top three.
-- **What kinds of people?** Founders, builders, designers, artists, people new to
-  the city, and so on. Every pick gets a one-line note on who'll actually be in the room.
+- **What kinds of events?** ◆ Networking · ♡ Live music · ✿ Arts & culture · ❀ Wellness,
+  or type your own.
+- **Who do you want to meet?** ◆ Founders & builders · ✎ Designers & researchers ·
+  ♡ Artists & musicians · ★ Anyone interesting. Every pick gets a one-line **Room:** note
+  on who'll actually be there.
+- **How often should it search?** Twice a week, once a week, or every other week.
 
-**And where to look.** Switch on only the sources you use:
+**And where to look:**
 
 | Source | How |
 |---|---|
-| ✉ Your email | Invites and event newsletters *(always on)* |
-| Luma · Partiful · Eventbrite | Public listings for your city |
-| Partiful, signed in | Your invites and what friends are going to *(via Claude in Chrome)* |
-| Spotify | Reads your playlists, finds your artists' shows nearby *(via Claude in Chrome)* |
-| Members clubs & memberships | A social club, museum or studio you belong to: from their emails, or their signed-in events page |
-| Ticketing & culture calendars | The ticket sites and museums you love |
+| Email + Luma + Partiful | Your invites and public listings. Cheapest; works from anywhere. |
+| Spotify | Reads your playlists and finds your artists' shows nearby *(Claude in Chrome)* |
+| Partiful, signed in | What friends are going to *(Claude in Chrome)* |
+| A members club | Like Soho House, signed in: its member events *(Claude in Chrome)* |
 
 Browser sources are strictly read-only: no RSVPs, no purchases, no settings. If a
 site needs you to sign back in, the brief tells you.
@@ -106,8 +108,8 @@ sources are opt-in.
 **If you do use browser sources, it scouts when your computer is on, not at 6am.** Scheduled jobs usually fire while
 a laptop is asleep and quietly skip. So the browser part is a separate **events scout**:
 a tiny LaunchAgent checks every hour while your Mac is awake (a plain script, no
-credits), and only if the last scout is older than a week does Claude open Chrome and
-look, on a smaller model. Spotify playlists are re-read just once a month. The morning brief (which can run in
+credits), and only when the last search is older than the frequency you chose does
+Claude open Chrome and look, on a smaller model. Spotify playlists are re-read just once a month. The morning brief (which can run in
 the cloud) always uses the freshest scout.
 
 ## Install (no coding needed)
@@ -120,9 +122,10 @@ the cloud) always uses the freshest scout.
    - **Claude app:** zip the `skills/morning-email-brief` folder and upload it in your Skills settings.
    - **Claude Code:** copy `skills/morning-email-brief` into `~/.claude/skills/`.
 3. Say: **"Set up my morning email brief."**
-4. Tap through 5 short pop-up cards: email layout, email digest, calendar, events, finishing up (most answers are pre-filled from your inbox). It starts in **draft mode**,
-   so your first briefs land in Drafts until you're happy.
-5. Say **"Schedule my morning brief for 6am."**
+4. Tap through 5 short pop-up cards: email layout, email digest, calendar, events,
+   finishing up (most answers are pre-filled from your inbox).
+5. Your first brief arrives right away as a draft. When it looks right, say
+   **"Schedule it,"** and it arrives every morning at the time you picked.
 6. Using Spotify or signed-in sites for events? Run `bash skills/morning-email-brief/scripts/install_scout.sh`
    once (macOS) so the events scout runs whenever your Mac is on.
 
@@ -149,7 +152,7 @@ skills/morning-email-brief/
 │   ├── brief-schema.md          # the JSON contract between Claude and the renderer
 │   └── modules/                 # one file per section; add your own
 └── scripts/
-    ├── render_brief.py          # 3 themes; email-safe HTML + plain text; escapes everything
+    ├── render_brief.py          # 4 palettes × 4 fonts; email-safe HTML + plain text; escapes everything
     ├── weather.py               # forecast + "bring an umbrella" tip for any city
     ├── pick_affirmations.py     # true random picks, spread across sections, no repeats
     ├── scout_due.py             # "is a scout due?" freshness check
@@ -169,7 +172,7 @@ strange email can't break it.
 | Colors | Paper · Midnight · Classic · Sage, or any custom accent color |
 | Font | Editorial (Didot) · Modern (Futura) · Clean (Helvetica) · Bookish (Baskerville) |
 | Sections | Turn any module on or off |
-| Events | Kinds of things, kinds of people, which sources, lean or standard mode |
+| Events | Kinds of events, who you want to meet, where to look, how often to search |
 
 <p align="center"><img src="docs/fonts.png" width="460" alt="The four font pairings"></p>
 
@@ -190,5 +193,5 @@ strange email can't break it.
 
 ---
 
-Built by [Judy Lee](https://github.com/judyleeisme), a UX researcher who studies what
-makes people feel at home, now building the tools she wishes she had. MIT licensed.
+Built by [Judy Lee](https://github.com/judyleeisme), a UX research lead who studies what
+makes people feel at home and builds things for the fun of it.

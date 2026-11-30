@@ -82,7 +82,8 @@ Each card covers one topic. Ask follow-ups only when needed (see after Card 5).
    A members club: "Like Soho House (signed in). Needs Chrome."
 4. "How often do you want to run a search for events?" · Twice a week (Recommended):
    "New picks Mon + Thu" · Once a week: "New picks Mondays. Uses fewer credits." ·
-   Every other week: "Fewest credits"
+   Every other week: "Fewest credits". Save as `events.search_every` and set
+   `events.scout_every_hours` to 84 / 168 / 336 and `events.days` to Mon+Thu / Mon / Mon (every other week).
 
 If they pick any "Needs Chrome" source, say in one line after the card: "These run when
 your computer is on; I'll set that up at the end." Offer the events scout install at the end.

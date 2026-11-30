@@ -1,6 +1,6 @@
 {
   "date_label": "Mon · Jan 11",
-  "headline": "Today is soft and full of yeses, Sam",
+  "headline": "Good morning, Judy",
   "vibe": "Two sharp AI essays, one form with a Friday deadline, and a supper club worth leaving the house for.",
   "affirmations": [
     "I make thoughtful work at a pace that feels like mine.",
@@ -154,7 +154,7 @@
   "theme": "paper",
   "weather": {
     "city": "New York",
-    "symbol": "☂",
+    "symbol": "☂︎",
     "summary": "Rain from 3pm",
     "high": 11,
     "low": 4,
@@ -178,7 +178,7 @@
         "time": "3 p.m.",
         "title": "Studio visit",
         "where": "Hoboken",
-        "weather": "☂ 10°"
+        "weather": "☂︎ 10°"
       }
     ],
     "tz": "America/New_York"

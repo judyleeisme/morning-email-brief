@@ -86,7 +86,7 @@ KINDS = {
     "music":    ("♡", "shows",        "music",               "cool"),
     "culture":  ("✿", "culture",      "arts & culture",      "cool"),
     "learn":    ("✎", "learning",     "talks & workshops",   "neutral"),
-    "food":     ("♨\ufe0e", "food & drink", "food & drink",        "neutral"),
+    "food":     ("✱", "food & drink", "food & drink",        "neutral"),
     "wellness": ("❀", "wellness",     "wellness",            "neutral"),
     "wildcard": ("★", "wildcards",    "wildcards",           "neutral"),
 }

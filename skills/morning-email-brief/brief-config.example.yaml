@@ -2,7 +2,7 @@
 # Everything here is a preference. Nothing here should be a password or API key.
 
 profile:
-  first_name: Sam
+  first_name: Judy
   home_city: New York          # default for weather and events
   timezone: America/New_York
   interests: [AI products, design research, cities & housing, live music]
@@ -16,8 +16,8 @@ look:
   palette: paper               # paper | midnight | classic | sage
   accent: ""                   # optional custom accent, e.g. "#E4572E" (overrides the palette's)
   font: editorial              # editorial | modern | clean | bookish
-  playful_headlines: true
-  # Section titles use monochrome text symbols (☀ ◷ ✎ ⌕ ✧ ⚑), never color emoji.
+  playful_headlines: false     # true = a short warm line instead of "Good morning" some days
+  # Section titles use monochrome text symbols (☼ ◷ ✎ ⌕ ✧ ⚑), never color emoji.
 
 components:                    # core three on; everything else opt-in
   newsletters: true
@@ -55,7 +55,8 @@ events:
   radius: "45 min by transit"
   days: [Mon, Thu]
   mode: standard               # lean = email + public listings only, no browser, no scout (cheapest)
-  scout_every_hours: 168       # browser scout runs when your computer is on and results are older than this
+  search_every: twice_a_week   # twice_a_week | weekly | every_other_week (Card 4)
+  scout_every_hours: 84        # set from search_every: 84 / 168 / 336
   activities: [network, music, culture]          # ranked; see modules/events.md
   people: [AI builders & founders, designers & researchers, musicians]  # ranked
   exclude: [generic mixers, job fairs, webinars, pay-to-pitch]

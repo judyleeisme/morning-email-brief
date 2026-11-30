@@ -13,7 +13,7 @@ Two lists from setup drive every pick:
   | `music` | concerts & live music | ♡ |
   | `culture` | arts & culture (museums, galleries, theater, film, readings) | ✿ |
   | `learn` | talks, workshops, classes, hackathons | ✎ |
-  | `food` | food & drink (supper clubs, tastings, pop-ups) | ♨ |
+  | `food` | food & drink (supper clubs, tastings, pop-ups) | ✱ |
   | `wellness` | movement & wellness (run clubs, yoga, sound baths, hikes) | ❀ |
   | `wildcard` | interesting one-offs that don't fit a box | ★ |
 - **`events.people`**: the *rooms* they want to be in, ranked (e.g. founders & investors,

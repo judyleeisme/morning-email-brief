@@ -18,5 +18,5 @@ Don't scrape weather web pages as a fallback: in testing, a fetched forecast pag
 back as a months-old cached copy. A missing weather line is better than a wrong one.
 
 You may rewrite `tip` to be warmer or more specific to their day (e.g. "Umbrella for
-your 6pm supper club"), but never change the numbers. If ✈ Trip mode says they're
+your 6pm supper club"), but never change the numbers. If ➶ Trip mode says they're
 away, use the destination city.

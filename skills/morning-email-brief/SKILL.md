@@ -49,11 +49,11 @@ affirmations and Out & about items so you don't repeat them.
 ### Step 2: Modules
 Run each enabled module (independently; if one fails, skip it and keep going) and
 collect the results into one `brief.json` (schema: `references/brief-schema.md`).
-Run ✈ Trip mode first if it's on, because it changes the city for weather and events.
+Run ➶ Trip mode first if it's on, because it changes the city for weather and events.
 
 | Module | File | When |
 |---|---|---|
-| ✈ Trip mode | `modules/trip.md` | every run (first) |
+| ➶ Trip mode | `modules/trip.md` | every run (first) |
 | ◷ Your day + weather where you'll be | `modules/today.md` | every run |
 | ☼ Weather (standalone) | `modules/weather.md` | every run, if Your day is off |
 | ♡ Affirmations | `modules/affirmations.md` | every run |
@@ -64,7 +64,7 @@ Run ✈ Trip mode first if it's on, because it changes the city for weather and 
 | ⚑ Out & about | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
 
 ### Step 3: Headline and vibe line
-- Headline: `Good morning, {first_name}` most days. If `look.playful_headlines`, about
+- Headline: `Good morning, {first_name}`. Only if `look.playful_headlines` is true, about
   half the days use a short, warm one-liner with their name instead (≤40 chars, never
   about body, money or relationships, never the same two days running). No emoji,
   kaomoji or symbols in the headline, and keep it grown-up, not cutesy.
@@ -84,8 +84,8 @@ The renderer owns the design, palettes, fonts and all HTML-escaping. Don't hand-
 Never add color emoji anywhere in the brief; the design uses monochrome text symbols only.
 
 ### Step 5: Deliver
-- Subject: `☼ Morning brief—{Ddd, Mon D}`, plus ` · ⌂ out & about` when events are
-  included. Always keep the words "Morning brief" so the next run can find it.
+- Subject: `Morning Brief ☼ {Ddd, Mon D}`, e.g. "Morning Brief ☼ Mon, Jan 11". Always keep
+  the words "Morning Brief" so the next run can find it.
 - `delivery.mode: send` → send to `delivery.to` with the HTML body and the plain-text
   alternative. `draft` → create a draft instead.
 

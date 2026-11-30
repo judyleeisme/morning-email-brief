@@ -1,4 +1,4 @@
-# ✈ Trip mode (optional)
+# ➶ Trip mode (optional)
 
 Notices when the user is traveling and quietly adapts the whole brief.
 

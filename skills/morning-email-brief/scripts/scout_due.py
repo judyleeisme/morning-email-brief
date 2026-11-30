@@ -5,7 +5,7 @@
     scout_due.py --mark-done     record that a scout just finished
     scout_due.py --hours 48      override the freshness window
 
-The freshness window defaults to events.scout_every_hours in brief-config.yaml (168h = weekly).
+The freshness window is events.scout_every_hours in brief-config.yaml (84h = twice a week by default).
 Stdlib only: the config is read with a tiny line parser, not a YAML library.
 """
 import argparse
@@ -20,7 +20,7 @@ STAMP = os.path.join(SKILL, ".last-scout")
 CONFIG = os.path.join(SKILL, "brief-config.yaml")
 
 
-def configured_hours(default=168.0):
+def configured_hours(default=84.0):
     try:
         with open(CONFIG, encoding="utf-8") as fh:
             for line in fh:

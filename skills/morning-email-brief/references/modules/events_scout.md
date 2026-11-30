@@ -26,7 +26,7 @@ scripts/run_scout.sh ──► scout_due.py: is the last scout older than events
   club pages. Email and public listings (Luma, public Partiful, Eventbrite) run inside
   the brief from anywhere, no computer needed.
 - Browser reading is the expensive part. To keep it lean:
-  - **Weekly by default** (`events.scout_every_hours: 168`).
+  - **Follows the frequency they chose** in setup: twice a week (84h, default), weekly (168h) or every other week (336h).
   - **Spotify artists are cached** for `events.sources.spotify.refresh_days` (default 30):
     playlists are read once a month into `artists-cache.json`; weekly scouts only look up
     those artists' shows on ticket sites.
