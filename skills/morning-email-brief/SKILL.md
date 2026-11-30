@@ -36,6 +36,10 @@ The skill has two modes. Decide which first:
 - Never show a home street address. Use neighborhoods or venue names.
 - Never invent events, speakers, prices, times, or weather. Drop what you can't verify.
 - Keep it short. A quiet edition beats a padded one.
+- **Use their name, never an example's.** Wherever the brief or setup addresses the reader,
+  use `profile.first_name` from their config. If it's missing, use the first name on the
+  connected Gmail account; if that isn't available either, leave the name out ("Good
+  morning"). Names in the examples and sample files (like "Judy") are placeholders only.
 
 ## Run mode
 
@@ -64,9 +68,7 @@ Run ➶ Trip mode first if it's on, because it changes the city for weather and 
 | ⚑ Events you might be interested in | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
 
 ### Step 3: Headline
-- Headline: `Good morning, {first_name}`, using `profile.first_name` from their config. If
-  it's missing, use the first name on their connected Gmail account, and if that isn't
-  available either, just "Good morning". Never use a name from the examples. Only if `look.playful_headlines` is true, about
+- Headline: `Good morning, {first_name}` (see "Use their name" above). Only if `look.playful_headlines` is true, about
   half the days use a short, warm one-liner with their name instead (≤40 chars, never
   about body, money, or relationships, never the same two days running). No emoji,
   kaomoji or symbols in the headline, and keep it grown-up, not cutesy.

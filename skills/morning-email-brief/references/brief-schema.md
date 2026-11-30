@@ -11,7 +11,7 @@ and only allows http(s)/mailto links.
   "accent": "#RRGGBB (optional custom accent)",
   "date_label": "Mon · Jan 11",
   "date_iso": "2027-01-11",
-  "headline": "Good morning, {their first name}",
+  "headline": "Good morning, Judy",
 
   "weather": {"city": "New York", "symbol": "☂︎", "summary": "Rain from 3pm",
               "high": 11, "low": 4, "unit": "°C", "precip_chance": 80, "tip": "Bring an umbrella"},
@@ -47,6 +47,8 @@ and only allows http(s)/mailto links.
 ```
 
 Every time renders with its zone ("7 p.m. EST"): give `tz` as an IANA name on the section or the item.
+"Judy" is a placeholder: the headline always uses the reader's own `profile.first_name`.
+
 Keep it spare: no summary pills, no counts, no commentary lines. Section order: masthead (+ weather) → affirmations →
 your day → week ahead → newsletters → possible action items → birthdays → events → footer.
 

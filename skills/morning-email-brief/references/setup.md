@@ -112,9 +112,10 @@ be left out of the draw. If you can't read it, say which connector to turn on or
 local `affirmations.md`.
 
 ## Step 2: Write the config
-Write `brief-config.yaml` next to `SKILL.md`. Store **preferences only**: no email
+Write `brief-config.yaml` next to `SKILL.md`, including `profile.first_name` from Step 1
+(or the correction they typed). Store **preferences only**: no email
 contents, and no names beyond the ones they chose. Show a short numbered summary
-of their choices (not the YAML) inside one last card: "Look right?" · Looks right: "Save it
+of their choices (not the YAML), starting with the name you'll greet them by, inside one last card: "Look right?" · Looks right: "Save it
 and make my first brief" · Change something: "Type what to change in Other".
 
 ## Step 3: First run
