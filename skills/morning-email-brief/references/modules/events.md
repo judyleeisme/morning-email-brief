@@ -27,7 +27,7 @@ Always exclude `events.exclude` (defaults: generic mixers, job fairs, 300-person
 panels with no mingling, webinars, pay-to-pitch, sold out with no waitlist, anything
 you can't verify, anything while they're away).
 
-Every pick gets a **room line** (≤14 words): who will actually be there and why it's
+Every pick gets a **"Who's there" line** (`room` field, ≤14 words): who will actually be there and why it's
 worth the evening, taken from the event page or email. If the source doesn't say,
 describe the format. Never invent names or numbers.
 

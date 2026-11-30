@@ -438,7 +438,7 @@ def events(b, ref: date) -> str:
             if it.get("conflict"):
                 meta += f'<span style="color:{T["accent"]};"> · clashes with your calendar</span>'
             room = (f'<div style="font-size:12.5px;line-height:1.45;color:{T["body"]};padding-top:2px;">'
-                    f'<b style="color:{T["accent"]};font-weight:700;">Room:</b> {e(it.get("room"))}</div>'
+                    f'<b style="color:{T["accent"]};font-weight:700;">Who’s there:</b> {e(it.get("room"))}</div>'
                     if it.get("room") else "")
             action = e(it.get("action") or "Info")
             filled = action in {"RSVP", "Apply", "Request", "Book", "Waitlist"}
