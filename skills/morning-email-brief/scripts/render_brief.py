@@ -76,7 +76,7 @@ T: dict = {}
 TEXT = "\ufe0e"
 TITLES = {
     "today": "◷ Your day", "week": "✦ Week ahead",
-    "newsletters": "✎ Your reads", "inbox": "⌕ Possible actions",
+    "newsletters": "✎ Newsletters", "inbox": "⌕ Possible action items",
     "birthdays": "✧ Birthdays", "events": "⚑ Out &amp; about",
 }
 
@@ -344,7 +344,7 @@ def newsletters(b) -> str:
                    f"font-family:{font('head')};font-weight:{T['head_weight']};font-size:18px;line-height:1.3;"
                    f"color:{T['ink']};text-decoration:none;")
             + f'</div><div style="font-family:{font()};font-size:14.5px;line-height:1.55;color:{T["body"]};'
-            f'padding-top:5px;">{e(it.get("tldr"))} ' + link(it.get("url"), "read&nbsp;→", arrow())
+            f'padding-top:5px;">{e(it.get("summary"))} ' + link(it.get("url"), "read&nbsp;→", arrow())
             + "</div>" + nl_meta(it) + f'{divider}</td></tr>')
     also = sec.get("also_in") or []
     if also:
@@ -499,7 +499,7 @@ def preheader(b) -> str:
     if w:
         parts.append(f"{w.get('high')}{w.get('unit', '°')} {w.get('summary', '')}".strip())
     parts.append(plural(len((b.get("newsletters") or {}).get("items") or []), "newsletter"))
-    parts.append(f"{len((b.get('inbox') or {}).get('items') or [])} possible actions")
+    parts.append(f"{len((b.get('inbox') or {}).get('items') or [])} possible action items")
     k = len((b.get("events") or {}).get("items") or [])
     if k:
         parts.append(plural(k, "thing") + " to do")
@@ -544,14 +544,14 @@ def render_text(b: dict) -> str:
     if b.get("week_ahead") and b["week_ahead"].get("items"):
         L += ["Week ahead"] + [f"{i.get('day')}: {i.get('text')}" for i in b["week_ahead"]["items"]] + [""]
     if b.get("newsletters") is not None:
-        L.append("Your reads")
+        L.append("Newsletters")
         for it in sorted(b["newsletters"].get("items") or [], key=lambda x: not x.get("pick")):
-            L.append(f"{'[Pick] ' if it.get('pick') else ''}{it.get('sender')}: {it.get('title')}\n  {it.get('tldr')}\n  {it.get('url')}")
+            L.append(f"{'[Pick] ' if it.get('pick') else ''}{it.get('sender')}: {it.get('title')}\n  {it.get('summary') or it.get('tldr')}\n  {it.get('url')}")
         for a in b["newsletters"].get("also_in") or []:
             L.append(f"Also in: {a.get('sender')}—{a.get('subject')} {a.get('url')}")
         L.append("")
     if b.get("inbox") is not None:
-        L.append("Possible actions")
+        L.append("Possible action items")
         for it in b["inbox"].get("items") or []:
             L.append(f"[{TAGS.get(it.get('tag'), TAGS['fyi'])[0]}] {it.get('who')}—{it.get('what')} {it.get('url')}")
         L.append("")

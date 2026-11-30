@@ -1,4 +1,4 @@
-# ✎ Your reads
+# ✎ Newsletters
 
 **Find** newsletters that arrived in the window:
 - `label:{newsletters.label} after:{ts}` if a label is configured, plus
@@ -14,11 +14,11 @@ List an issue once even if it arrived twice. Skip `newsletters.skip_senders`.
 calendar invites, personal mail.
 
 **Reading mail cheaply:** fetch threads as plain text and read only the first ~3,000
-characters of the body; that's enough for a TL;DR and keeps runs fast and cheap. If an
+characters of the body; that's enough for a summary and keeps runs fast and cheap. If an
 email has no plain-text body (some brand and club emails are HTML only), fetch the full
 content and strip the HTML tags before reading.
 
-**For each issue**, read it and write a TL;DR of 1–2 lines (≤28 words) with the
+**For each issue**, read it and write a summary of 1–2 lines (≤28 words) with the
 actual takeaway, not "this issue discusses…". Link to the post's web URL if
 the email has one ("view in browser", Substack post link), else the thread URL.
 Add `minutes`: estimated reading time of the full post (words ÷ 230, rounded up).

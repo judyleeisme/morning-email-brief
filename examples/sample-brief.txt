@@ -18,7 +18,7 @@ Tue: Light day; good for deep work.
 Wed: Packed: 5 meetings, done by 4 p.m. EST. Demo Night is that evening.
 Fri: Renewal form due to Riley.
 
-Your reads
+Newsletters
 [Pick] The Interface Letter: Agents need onboarding too
   Teams that write a one-page 'how we work' doc for their AI agents see fewer weird outputs; treat context like a new-hire handbook.
   https://example.com/agents-onboarding
@@ -31,7 +31,7 @@ City Desk: Why every new building looks the same
 Also in: Gadget Digest—Weekend deals roundup https://example.com/deals
 Also in: Some New Letter—welcome note https://example.com/welcome
 
-Possible actions
+Possible action items
 [ACT] Riley (landlord)—needs the signed renewal form back by Friday, Jan 15. https://example.com/thread/1
 [WAITING] Jordan—hasn't replied to your Tuesday question about the workshop date; a nudge might help. https://example.com/thread/3
 [FYI] Alex—shared slides from last week's workshop; nothing needed. https://example.com/thread/2

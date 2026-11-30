@@ -4,7 +4,7 @@ On the first brief of the week (`week_ahead.day`, default Sunday), add up to 5 s
 one per day that matters:
 
 - the busiest day (count of events, back-to-backs)
-- deadlines or bills due this week (from Possible actions and calendar)
+- deadlines or bills due this week (from Possible action items and calendar)
 - evenings that are still open (pair with an Out & about pick if one fits)
 - travel days (if Trip mode is on)
 

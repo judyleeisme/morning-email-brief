@@ -1,6 +1,6 @@
 ---
 name: morning-email-brief
-description: Builds and sends a personal ☼ Morning Brief email from the user's own Gmail and calendar (Your readss, inbox triage, today's schedule with weather where they'll be, curated local events, and optional add-ons like trip mode, affirmations and a week-ahead). Use when the user asks to set up, run, customize, re-theme or schedule their morning brief.
+description: Builds and sends a personal ☼ Morning Brief email from the user's own Gmail and calendar (Newsletterss, inbox triage, today's schedule with weather where they'll be, curated local events, and optional add-ons like trip mode, affirmations and a week-ahead). Use when the user asks to set up, run, customize, re-theme or schedule their morning brief.
 ---
 
 # ☼ Morning Email Brief
@@ -58,8 +58,8 @@ Run ➶ Trip mode first if it's on, because it changes the city for weather and 
 | ☼ Weather (standalone) | `modules/weather.md` | every run, if Your day is off |
 | ♡ Affirmations | `modules/affirmations.md` | every run |
 | ✦ Week ahead | `modules/week_ahead.md` | Sundays (`week_ahead.day`) |
-| ✎ Your reads | `modules/newsletters.md` | every run |
-| ⌕ Possible actions (+ waiting on) | `modules/inbox.md` | every run |
+| ✎ Newsletters | `modules/newsletters.md` | every run |
+| ⌕ Possible action items (+ waiting on) | `modules/inbox.md` | every run |
 | ✧ Birthdays | `modules/birthdays.md` | every run |
 | ⚑ Out & about | `modules/events.md` (uses the latest scout from `modules/events_scout.md`) | `events.days` only |
 

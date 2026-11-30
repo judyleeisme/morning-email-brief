@@ -13,7 +13,7 @@
       {
         "sender": "The Interface Letter",
         "title": "Agents need onboarding too",
-        "tldr": "Teams that write a one-page 'how we work' doc for their AI agents see fewer weird outputs; treat context like a new-hire handbook.",
+        "summary": "Teams that write a one-page 'how we work' doc for their AI agents see fewer weird outputs; treat context like a new-hire handbook.",
         "url": "https://example.com/agents-onboarding",
         "pick": true,
         "minutes": 6,
@@ -24,14 +24,14 @@
       {
         "sender": "Field Notes Weekly",
         "title": "Five interview questions that never fail",
-        "tldr": "Ask about the last time, not the usual time; specific memories beat opinions about habits.",
+        "summary": "Ask about the last time, not the usual time; specific memories beat opinions about habits.",
         "url": "https://example.com/interview-questions",
         "minutes": 4
       },
       {
         "sender": "City Desk",
         "title": "Why every new building looks the same",
-        "tldr": "Building codes and financing push developers toward the same five-over-one box; small code tweaks could change that.",
+        "summary": "Building codes and financing push developers toward the same five-over-one box; small code tweaks could change that.",
         "url": "https://example.com/five-over-one",
         "minutes": 9
       }

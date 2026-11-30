@@ -1,4 +1,4 @@
-# ☆ Possible actions (inbox triage)
+# ☆ Possible action items (inbox triage)
 
 Non-newsletter mail in the window that is **interesting or needs action**:
 

@@ -30,7 +30,7 @@ and only allows http(s)/mailto links.
   "week_ahead": {"items": [{"day": "Wed", "text": "Packed: 5 meetings; open evening."}]},
 
   "newsletters": {
-    "items": [{"sender": "…", "title": "…", "tldr": "…", "url": "https://…", "pick": true,
+    "items": [{"sender": "…", "title": "…", "summary": "…", "url": "https://…", "pick": true,
                "minutes": 6, "also_covered": ["Other Letter"]}],
     "also_in": [{"sender": "…", "subject": "…", "url": "https://…", "skip": false}]
   },
@@ -49,6 +49,6 @@ and only allows http(s)/mailto links.
 
 Every time renders with its zone ("7 p.m. EST"): give `tz` as an IANA name on the section or the item.
 Keep it spare: no summary pills, no counts, no commentary lines. Section order: masthead (+ weather) → affirmations →
-your day → week ahead → newsletters → possible actions → birthdays → out & about → footer.
+your day → week ahead → newsletters → possible action items → birthdays → out & about → footer.
 
 Section titles carry one monochrome text symbol each (◷ ✦ ✎ ⌕ ✧ ⚑); never color emoji. The headline and footer carry none.
