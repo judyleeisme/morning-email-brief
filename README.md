@@ -32,17 +32,22 @@ color," "add birthdays," "more music events, fewer talks."*
 
 ## What's in your morning email
 
+Every morning, Claude checks the places your life already lives, then writes one email.
+
+<p align="center"><img src="docs/sources.gif" width="760" alt="Animation: Claude reads Google Calendar, Gmail, Contacts, Spotify, Partiful and a members club, and the morning email fills in section by section"></p>
+<p align="center"><sub>Made-up data. Spotify, Partiful and members clubs are optional.</sub></p>
+
 In the order you'll read it:
 
-| Section | What you get | Click in |
-|---|---|---|
-| **Today's affirmations** | Three lines picked at random from your own list | "all affirmations →" opens your list |
-| **◷ Your day** | Today's events with their time zones, plus the weather wherever you'll be | |
-| **✦ Week ahead** *(Sundays)* | Busiest day, deadlines, open evenings | |
-| **✎ Newsletters** | One-line summary of each newsletter, its read time, and a pick of the morning | "read →" opens the full post |
-| **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), good-to-knows (FYI) | "open →" jumps to the email |
-| **✧ Birthdays** | Today's and upcoming birthdays from your contacts and calendar | |
-| **⚑ Events you might be interested in** | Industry dinners, conferences, concerts, talks and run clubs picked for your taste, each with a "Who's there" line | RSVP, Book or Tickets buttons |
+| Section | What you get | Comes from | Click in |
+|---|---|---|---|
+| **Today's affirmations** | Three lines picked at random from your own list | Your own list (a Notion page, Google Doc or file) | "all affirmations →" |
+| **◷ Your day** | Today's events with their time zones, plus the weather wherever you'll be | Google Calendar | |
+| **✦ Week ahead** *(Sundays)* | Busiest day, deadlines, open evenings | Google Calendar | |
+| **✎ Newsletters** | One-line summary of each newsletter, its read time, and a pick of the morning | Gmail | "read →" opens the full post |
+| **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), good-to-knows (FYI) | Gmail | "open →" jumps to the email |
+| **✧ Birthdays** | Today's and upcoming birthdays | Google Contacts and Calendar | |
+| **⚑ Events you might be interested in** | Industry dinners, conferences, concerts, talks and run clubs picked for your taste, each with a "Who's there" line | Your invites, Luma, Partiful, Spotify, a members club like Soho House | RSVP, Book or Tickets buttons |
 
 Add or remove any of these sections whenever you like.
 
