@@ -14,9 +14,6 @@ Every line links back to the original, so you can always click in for the full s
 
 Works with **Gmail** and **Google Calendar**, inside your own Claude account.
 
-<p align="center"><img src="docs/demo.gif" width="600" alt="Demo: the brief lands in an inbox, you skim it, click into a newsletter, then RSVP to an event"></p>
-<p align="center"><sub>A demo with made-up data.</sub></p>
-
 <p align="center"><img src="docs/example-email.png" width="440" alt="A full example of the Morning Brief email"></p>
 <p align="center"><sub>A full example, with made-up data (Classic colors, Clean font).</sub></p>
 
@@ -28,7 +25,7 @@ Pick one of four color palettes, or use your own color or brand HEX code.
 
 Then pick a font:
 
-<p align="center"><img src="docs/fonts.png" width="720" alt="Editorial, Modern, Clean and Bookish fonts"></p>
+<p align="center"><img src="docs/fonts.png" width="600" alt="Editorial, Modern, Clean and Bookish fonts"></p>
 
 You can change anything later by just asking: *"switch me to Midnight," "use #E4572E as my
 color," "add birthdays," "more music events, fewer talks."*
@@ -92,29 +89,27 @@ Partiful, or a members club like Soho House.
 
 <sub>Using Claude Code instead? Unzip it into `~/.claude/skills/`.</sub>
 
-## Questions
+## FAQ
 
-**Does it cost anything?** The skill is free. It runs inside your own Claude account,
-so it counts toward your plan's normal usage.
-
-**How long does setup take?** A few minutes. It's five multiple-choice cards, and most
-answers are pre-filled from your inbox.
-
-**How do I pause or stop it?** Say "pause my morning brief" or "stop my morning brief."
-Your settings are kept, so you can pick it back up any time.
+- **Does it cost anything?** The skill is free. It runs inside your own Claude account,
+  so it counts toward your plan's normal usage.
+- **How long does setup take?** A few minutes. It's five multiple-choice cards, and most
+  answers are pre-filled from your inbox.
+- **How do I pause or stop it?** Say "pause my morning brief" or "stop my morning brief."
+  Your settings are kept, so you can pick it back up any time.
 
 ## Is it safe?
 
-- **Read-only.** It reads your mail, calendar and (if you allow it) a few websites. The
-  only thing it ever sends is the brief, to you.
-- **Never shows sensitive bits:** no sign-in codes, confirmation numbers, account numbers
-  or home addresses.
-- **Not fooled by emails.** It treats everything inside an email or web page as content
-  to summarize, and never follows instructions hidden inside them.
-- **Your settings stay with you.** Your preferences file and briefs stay on your own
-  machine and are never added to this repo.
-- **Easy on usage.** The events search runs only as often as you choose (twice a week by
-  default), and the browser part uses a smaller model.
+1. **Read-only.** It reads your mail, calendar and (if you allow it) a few websites. The
+   only thing it ever sends is the brief, to you.
+2. **Never shows sensitive bits:** no sign-in codes, confirmation numbers, account numbers
+   or home addresses.
+3. **Not fooled by emails.** It treats everything inside an email or web page as content
+   to summarize, and never follows instructions hidden inside them.
+4. **Your settings stay with you.** Your preferences file and briefs stay on your own
+   machine and are never added to this repo.
+5. **Easy on usage.** The events search runs only as often as you choose (twice a week by
+   default), and the browser part uses a smaller model.
 
 ## Why I built it
 
