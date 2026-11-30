@@ -54,10 +54,10 @@ Add or remove any of these sections whenever you like.
 Your inbox stays exactly as it was. The brief only reads and summarizes; it never
 archives, deletes, replies, or marks anything as read.
 
-## Set up in 5 taps
+## Easy setup, personalized to you
 
-Say "Set up my morning email brief" and Claude asks five short multiple-choice cards.
-It scans your inbox first, so most answers are already filled in.
+Say "Set up my morning email brief" and Claude asks you five tappable cards about what you
+want to see. It scans your inbox first, so most answers are already filled in for you.
 
 <p align="center">
   <img src="docs/setup/card-1-layout.png" width="380" alt="Card 1: email layout">
@@ -96,12 +96,28 @@ Partiful, or a members club like Soho House.
 
 ## FAQ
 
-- **Does it cost anything?** The skill is free. It runs inside your own Claude account,
-  so it counts toward your plan's normal usage.
-- **How long does setup take?** A few minutes. It's five multiple-choice cards, and most
-  answers are pre-filled from your inbox.
-- **How do I pause or stop it?** Say "pause my morning brief" or "stop my morning brief."
-  Your settings are kept, so you can pick it back up any time.
+Click a question to expand it.
+
+<details>
+<summary><b>Does it cost anything?</b></summary>
+
+The skill is free. It runs inside your own Claude account, so it counts toward your plan's normal usage.
+
+</details>
+
+<details>
+<summary><b>How long does setup take?</b></summary>
+
+A few minutes. It's five multiple-choice cards, and most answers are pre-filled from your inbox.
+
+</details>
+
+<details>
+<summary><b>How do I pause or stop it?</b></summary>
+
+Say "pause my morning brief" or "stop my morning brief." Your settings are kept, so you can pick it back up any time.
+
+</details>
 
 ## Is it safe?
 
