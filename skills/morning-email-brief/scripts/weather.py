@@ -94,7 +94,7 @@ def main():
     ap.add_argument("--units", choices=["f", "c"], default="f")
     ap.add_argument("--fixture", help="read a saved Open-Meteo response instead of the network")
     ap.add_argument("--compact", action="store_true",
-                    help='print just "☂ 50°" (for an event row in Today's meetings)')
+                    help='print just "☂ 50°" (for an event row in Today\'s meetings)')
     a = ap.parse_args()
     if a.fixture:
         with open(a.fixture, encoding="utf-8") as fh:
