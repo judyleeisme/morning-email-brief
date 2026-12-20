@@ -48,7 +48,9 @@ Read `brief-config.yaml`. Run only the components set to `true`.
 ### Step 1: Window
 Find the last brief you sent (`in:sent subject:"Morning brief"`, newest first). The window
 starts at that message's timestamp; if none, use the last 24 hours. Note its headline,
-affirmations and event picks so you don't repeat them.
+affirmations and event picks so you don't repeat them. Also skim the last 5 briefs (plain
+text is enough) and note each ACT and WAITING item, its thread link, and the first day it
+appeared; ⌕ Possible action items uses this to carry open items forward.
 
 ### Step 2: Modules
 Run each enabled module (independently; if one fails, skip it and keep going) and

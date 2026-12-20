@@ -352,9 +352,10 @@ def _day_order(label, ref_wd):
 
 def week_rows(b):
     """Week-ahead notes plus upcoming birthdays, in day order."""
-    rows = [(it.get("day"), it.get("text"), False)
+    rows = [(it.get("day"), it.get("text"), False, it.get("url"))
             for it in (b.get("week_ahead") or {}).get("items") or [] if it.get("text")]
-    rows += [(it.get("when") or "Soon", f"{it['who']}'s birthday" + (f" · {it['note']}" if it.get("note") else ""), True)
+    rows += [(it.get("when") or "Soon", f"{it['who']}'s birthday" + (f" · {it['note']}" if it.get("note") else ""),
+              True, None)
              for it in (b.get("birthdays") or {}).get("items") or [] if it.get("who")]
     try:
         ref_wd = date.fromisoformat(b.get("date_iso")).weekday()
@@ -371,8 +372,9 @@ def week_ahead(b) -> str:
         f'<tr><td valign="top" width="64" class="lab2" style="padding:6px 0;font-family:{font()};font-size:11px;'
         f'line-height:22px;font-weight:700;letter-spacing:1.2px;color:{T["accent"]};">{e(str(day or "").upper())}</td>'
         f'<td valign="top" style="padding:6px 0;font-family:{font()};font-size:14px;line-height:22px;'
-        f'color:{T["ink"] if bday else T["body"]};">{"✧ " if bday else ""}{e(text)}</td></tr>'
-        for day, text, bday in rows)
+        f'color:{T["ink"] if bday else T["body"]};">{"✧ " if bday else ""}{e(text)}'
+        + (" " + link(url, "open&nbsp;→", arrow()) if url else "") + '</td></tr>'
+        for day, text, bday, url in rows)
     return section_header(TITLES["week"]) + f'<tr><td style="padding:10px 36px 0;">{table(html)}</td></tr>'
 
 
@@ -444,8 +446,18 @@ def inbox(b) -> str:
                 f'font-family:{font()};font-size:10px;font-weight:700;letter-spacing:1.2px;color:{fg};background:{bg};'
                 f'border-radius:6px;padding:4px 7px;white-space:nowrap;">{label}</span></td>'
                 f'<td valign="top" style="font-family:{font()};font-size:14px;line-height:22px;color:{T["body"]};">'
-                f'<b style="color:{T["ink"]};">{e(it.get("who"))}</b>—{e(it.get("what"))} '
-                + link(it.get("url"), "open&nbsp;→", arrow()) + '</td></tr>') + '</td></tr>')
+                f'<b style="color:{T["ink"]};">{e(it.get("who"))}</b>—{e(it.get("what"))}'
+                + (f'<span style="color:{T["muted"]};"> · day {int(it["days_open"])}</span>'
+                   if str(it.get("days_open") or "").isdigit() and int(it["days_open"]) > 1 else "")
+                + " " + link(it.get("url"), "open&nbsp;→", arrow()) + '</td></tr>') + '</td></tr>')
+    still = [s for s in sec.get("still_open") or [] if s.get("who")]
+    if still:
+        parts = "; ".join(
+            link(s.get("url"), e(s.get("who")), f"color:{T['body']};text-decoration:none;border-bottom:1px solid {T['dot']};")
+            + (f" ({e(s.get('what'))}, day {int(s['days_open'])})" if str(s.get("days_open") or "").isdigit()
+               else (f" ({e(s.get('what'))})" if s.get("what") else ""))
+            for s in still)
+        out.append(gray_line(f'<span style="font-size:13px;">Still open: {parts}</span>'))
     return "".join(out)
 
 
@@ -487,6 +499,8 @@ def events(b, ref: date) -> str:
                 meta += f' · <span style="color:{T["cool_ink"]};">{e(it["source"])}</span>'
             if it.get("conflict"):
                 meta += f'<span style="color:{T["accent"]};"> · clashes with your calendar</span>'
+            elif it.get("open"):
+                meta += f'<span style="color:{T["cool_ink"]};"> · ✓ open evening</span>'
             room = (f'<div style="font-size:12.5px;line-height:1.45;color:{T["body"]};padding-top:2px;">'
                     f'<b style="color:{T["accent"]};font-weight:700;">Who’s there:</b> {e(it.get("room"))}</div>'
                     if it.get("room") else "")
@@ -636,6 +650,13 @@ def _join(sep, *parts) -> str:
     return sep.join(str(x) for x in parts if x not in (None, ""))
 
 
+def _still_text(s) -> str:
+    """One 'still open' item for the plain-text version: Who (what, day N) URL."""
+    days = f"day {s['days_open']}" if str(s.get("days_open") or "").isdigit() else ""
+    detail = _join(", ", s.get("what"), days)
+    return _join(" ", s.get("who"), f"({detail})" if detail else "", s.get("url"))
+
+
 def render_text(b: dict) -> str:
     L = ["THE MORNING BRIEF", b.get("headline") or "Good morning"]
     try:
@@ -663,15 +684,19 @@ def render_text(b: dict) -> str:
             L.append(f"Travel day: {b['today']['trip']}")
         L.append("")
     if week_rows(b):
-        L += ["Week ahead"] + [_join(": ", day, text) for day, text, _ in week_rows(b)] + [""]
+        L += ["Week ahead"] + [_join(" ", _join(": ", day, text), url) for day, text, _, url in week_rows(b)] + [""]
     if b.get("inbox") is not None:
         L.append("Possible action items")
         items = b["inbox"].get("items") or []
         for it in items:
+            days = f"(day {it['days_open']})" if str(it.get("days_open") or "").isdigit() and int(it["days_open"]) > 1 else ""
             L.append(_join(" ", f"[{TAGS.get(it.get('tag'), TAGS['fyi'])[0]}]",
-                           _join("—", it.get("who"), it.get("what")), it.get("url")))
+                           _join("—", it.get("who"), it.get("what")), days, it.get("url")))
         if not items:
             L.append("Nothing needs you today.")
+        still = [s for s in b["inbox"].get("still_open") or [] if s.get("who")]
+        if still:
+            L.append("Still open: " + "; ".join(_still_text(x) for x in still))
         L.append("")
     if b.get("newsletters") is not None:
         L.append("Newsletters")
@@ -688,7 +713,8 @@ def render_text(b: dict) -> str:
         L.append(_join(" · ", "Events you might be interested in", b["events"].get("city")))
         for it in sorted(b["events"]["items"], key=lambda x: str(x.get("date_iso") or "")):
             L.append(_join(" · ", it.get("date_iso"), when(it, b["events"].get("tz")), it.get("name"),
-                           it.get("venue"), it.get("room"), it.get("url")))
+                           it.get("venue"), "open evening" if it.get("open") and not it.get("conflict") else "",
+                           it.get("room"), it.get("url")))
         L.append("")
     L.append((b.get("footer") or {}).get("signoff") or DEFAULT_SIGNOFF)
     L.append(f"Template built by @judyleeisme · {CREDIT_URL}")

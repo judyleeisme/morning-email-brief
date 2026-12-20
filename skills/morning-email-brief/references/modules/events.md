@@ -61,7 +61,10 @@ automatically). Use the time zone of where the thing happens.
 ## Verify, then choose
 Verify every pick: real date and time, venue, still open or waitlist, and a direct link.
 An event in an official invite or club email counts as verified. If a calendar is
-connected, set `conflict: true` when a pick overlaps one of their events (never name it).
+connected, set `conflict: true` when a pick overlaps one of their events (never name it),
+and `open: true` when it falls on an evening with nothing else on their calendar after
+5pm; the renderer marks it "✓ open evening". When two picks are equally good, prefer the
+one on an open evening.
 
 Choose up to 8 events, ordered by their activity ranking, with at most 3 of any one
 activity so the mix stays varied. Add up to 2 **ongoing** exhibitions (date ranges).
@@ -75,7 +78,7 @@ activity so the mix stays varied. Add up to 2 **ongoing** exhibitions (date rang
             "date_iso": "2027-01-14", "time": "7pm", "tz": "(optional, if different from the section's)", "venue": "…", "area": "…",
             "source": "Partiful invite", "room": "…",
             "action": "RSVP|Apply|Request|Book|Waitlist|Tickets|Info",
-            "url": "https://…", "conflict": false}],
+            "url": "https://…", "conflict": false, "open": true}],
  "ongoing": [{"name": "…", "venue": "…", "until": "Feb 2", "url": "https://…"}],
  "notice": "Sign back into Spotify in Chrome so concerts show up again. (only when needed)"}
 ```
