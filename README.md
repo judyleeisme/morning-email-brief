@@ -51,10 +51,10 @@ In the order you'll read it:
 | **Greeting, date, and weather** | "Good morning" with your name, today's date, and a weather box with the high, the low, and a tip like "Bring an umbrella" | Your home city, or wherever you're traveling | |
 | **Today's affirmations** | Three lines picked at random from your own list | Your own list (a Notion page, Google Doc, or file) | "all affirmations →" |
 | **✿ Today's meetings** | Today's events with their time zones, plus the weather wherever you'll be | Google Calendar | |
-| **❀ Week ahead** | The next few days at a glance: your busiest day, deadlines, open evenings, and birthdays (marked ✧) | Google Calendar and Contacts | |
-| **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), and good-to-knows (FYI) | Gmail | "open →" jumps to the email |
+| **❀ Week ahead** | The next few days at a glance: your busiest day, deadlines (including ones buried in your newsletters), open evenings, and birthdays (marked ✧) | Google Calendar, Contacts, and Gmail | "open →" on deadlines |
+| **⌕ Possible action items** | Emails that need you (ACT), replies you're waiting on (WAITING), and good-to-knows (FYI). Items that stay open carry a "day 3" count; anything already on your calendar is left out | Gmail | "open →" jumps to the email |
 | **✎ Newsletters** | A one-line summary of each newsletter, its read time, and a pick of the morning | Gmail | "read →" opens the full post |
-| **☆ Events you might be interested in** | Industry dinners, conferences, concerts, talks, and run clubs picked for your taste, each with a "Who's there" line | Your invites, Luma, Partiful, Spotify, and a members club like Soho House | RSVP, Book, or Tickets buttons |
+| **☆ Events you might be interested in** | Industry dinners, conferences, concerts, talks, and run clubs picked for your taste, each with a "Who's there" line and a ✓ when it fits a free evening | Your invites, Luma, Partiful, Spotify, and a members club like Soho House | RSVP, Book, or Tickets buttons |
 
 Add or remove any of these sections whenever you like.
 
@@ -233,6 +233,13 @@ Claude only when a search is due, and the morning brief uses the latest results.
   on a computer and one smaller column on a phone.
 - Birthdays were easy to miss in their own section, so they now sit inside the week
   ahead, on the day they happen.
+- Deadlines hid inside newsletter summaries, so dated ones now also land on their day in
+  the week ahead, with a link.
+- "Your meeting moved" emails were cluttering action items even though the calendar already
+  showed them, so the brief now leaves out anything the calendar covers.
+- Action items either repeated every day or vanished without being done, so open items now
+  carry a day count, and after five days they move to one "Still open" line.
+- Event picks ignored how full the week was, so picks on a free evening are now marked ✓.
 
 </details>
 

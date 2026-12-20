@@ -26,7 +26,8 @@ and only allows http(s)/mailto links.
     "trip": "Flight at 4:10pm; online check-in is open. (travel days only)"
   },
 
-  "week_ahead": {"items": [{"day": "Wed", "text": "Packed: 5 meetings, done by 4pm EST; open evening."}]},
+  "week_ahead": {"items": [{"day": "Wed", "text": "Packed: 5 meetings, done by 4pm EST; open evening."},
+                           {"day": "Thu", "text": "Essay contest entries due.", "url": "https://… (optional)"}]},
 
   "newsletters": {
     "items": [{"sender": "…", "title": "…", "summary": "…", "url": "https://…", "pick": true,
@@ -35,7 +36,8 @@ and only allows http(s)/mailto links.
   },
 
   "inbox": {
-    "items": [{"tag": "act|wait|fyi", "who": "…", "what": "…", "url": "https://…"}]
+    "items": [{"tag": "act|wait|fyi", "who": "…", "what": "…", "url": "https://…", "days_open": 3}],
+    "still_open": [{"who": "…", "what": "…", "days_open": 6, "url": "https://…"}]
   },
 
   "birthdays": {"items": [{"who": "Maya Chen", "when": "Today", "note": "optional"}]},

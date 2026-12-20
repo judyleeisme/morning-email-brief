@@ -60,13 +60,22 @@
         "tag": "wait",
         "who": "Jordan",
         "what": "hasn't replied to your Tuesday question about the workshop date; a nudge might help.",
-        "url": "https://example.com/thread/3"
+        "url": "https://example.com/thread/3",
+        "days_open": 3
       },
       {
         "tag": "fyi",
         "who": "Alex",
         "what": "shared slides from last week's workshop; nothing needed.",
         "url": "https://example.com/thread/2"
+      }
+    ],
+    "still_open": [
+      {
+        "who": "Sam",
+        "what": "sign the venue contract",
+        "days_open": 6,
+        "url": "https://example.com/thread/4"
       }
     ]
   },
@@ -85,7 +94,8 @@
         "room": "24 seats; hosted by two founders; guests are product and design leads.",
         "action": "Request",
         "url": "https://example.com/supper-club",
-        "conflict": false
+        "conflict": false,
+        "open": true
       },
       {
         "name": "Demo Night: Tiny Tools",
@@ -192,8 +202,14 @@
         "text": "Packed: 5 meetings, done by 4pm EST. Demo Night is that evening."
       },
       {
+        "day": "Thu",
+        "text": "Essay contest entries due (from City Desk).",
+        "url": "https://example.com/five-over-one"
+      },
+      {
         "day": "Fri",
-        "text": "Renewal form due to Riley."
+        "text": "Renewal form due to Riley.",
+        "url": "https://example.com/thread/1"
       }
     ]
   },

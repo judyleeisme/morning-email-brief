@@ -23,6 +23,10 @@ actual takeaway, not "this issue discusses…". Link to the post's web URL if
 the email has one ("view in browser", Substack post link), else the thread URL.
 Add `minutes`: estimated reading time of the full post (words ÷ 230, rounded up).
 
+**Deadlines:** if an issue mentions a dated deadline that fits the reader (a call for
+entries, an application, an early-bird price ending) within the next 5 days, also add it
+to ❀ Week ahead on its day, linked to the post. Keep the summary as it is.
+
 **Same story, many senders:** if two or more issues lead with the same news or launch,
 keep the best one and list the others in its `also_covered` (sender names), so the
 reader sees it once.
