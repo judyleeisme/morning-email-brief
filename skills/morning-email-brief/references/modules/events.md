@@ -1,7 +1,8 @@
 # ☆ Events you might be interested in
 
 Runs only on `events.days` (default Mon + Thu). Skip if a brief already sent today
-included an Events section.
+included an Events section. If `events.search_every` is `every_other_week`, also skip it when a
+brief in the last 13 days had one.
 
 ## What they asked for
 Two lists from setup drive every pick:
@@ -43,9 +44,9 @@ there's no scout; skip those rows.
 | `luma` | 1–2 searches/fetches of lu.ma for `{city}` + activity/people keywords. | web |
 | `partiful` | Public: `site:partiful.com {city}` searches. **Account mode** (if `partiful.mode: account`): open partiful.com in their browser and read upcoming invites and the "friends are going" feed. | web, or Claude in Chrome |
 | `eventbrite` | 1 search for `{city}` + top activity. | web |
-| `spotify` | Open open.spotify.com in their browser, read their most recent ~15 playlists, collect artists (weight artists who appear in several), then check ticket sites for those artists in `{city}`. Falls back to `events.favorite_artists`. | Claude in Chrome |
-| `clubs` | Members clubs, museums, or venues in `events.clubs` (e.g. a members club, a museum membership). Read their "what's on" emails; if `mode: account`, read the club's events page in their browser. Skip anything already booked. | Gmail, or Claude in Chrome |
-| `ticketing` | Ticketing sites in `events.ticket_sites` for `favorite_artists`; note the lowest listed price. | web |
+| `spotify` | Open open.spotify.com in their browser, read their most recent ~15 playlists, collect artists (weight artists who appear in several), then check ticket sites for those artists in `{city}`. Falls back to `events.sources.ticketing.favorite_artists`. | Claude in Chrome |
+| `clubs` | Members clubs, museums, or venues in `events.sources.clubs` (e.g. a members club, a museum membership). Read their "what's on" emails; if `mode: account`, read the club's events page in their browser. Skip anything already booked. | Gmail, or Claude in Chrome |
+| `ticketing` | Ticketing sites in `events.sources.ticketing.sites` for its `favorite_artists`; note the lowest listed price. | web |
 | `culture` | Museum, gallery, and talk calendars in `{city}` (only if budget remains). | web |
 
 **Browser sources are read-only.** Work in a new tab and close it when done; never

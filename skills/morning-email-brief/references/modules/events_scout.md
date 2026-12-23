@@ -53,19 +53,20 @@ scripts/run_scout.sh ──► scout_due.py: is the last scout older than events
 4. Also save it as a Gmail **draft** (no recipients) with subject
    `[morning-email-brief] events scout <YYYY-MM-DD>` and the JSON as the plain-text body.
    Delete older scout drafts first, so only the newest remains. Touch no other draft.
-5. Run `python3 scripts/scout_due.py --mark-done`. Only mark done if steps 3–4 worked.
+5. Run `python3 scripts/scout_due.py --mark-done` if steps 3–4 worked, **even if a site was signed
+   out**: list that site in `signed_out` and move on, so one login wall doesn't restart Claude
+   all day.
 
-If Chrome or a site isn't available, still save what the email and web sources found,
-list the site in `signed_out` or note "browser unavailable", and **don't** mark done,
-so the scout tries again next hour.
+If Chrome itself can't be reached, note "browser unavailable" and **don't** mark done. The
+trigger waits about 6 hours between unfinished attempts, so it won't burn through usage.
 
 ## How the brief uses it (on `events.days`)
-1. Load the newest scout result (local file, else the newest scout draft) from the last 7 days.
+1. Load the newest scout result (local file, else the newest scout draft) from the last 15 days.
 2. Drop past events, anything already shown in a previous brief, and anything that
    clashes with a later calendar change.
 3. Top up with a quick email-only check for invites that arrived since the scout.
 4. Choose the final picks per `events.md`. If a site needs signing back in, set `notice`.
-5. No scout result in 7 days → run the email + public web sources yourself, and mention
+5. No scout result in 15 days → run the email + public web sources yourself, and mention
    it in your final reply (not in the email).
 
 ## Install the trigger (one time, during setup)

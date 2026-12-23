@@ -15,7 +15,7 @@ sent, and anything matching `today.hide` (e.g. focus blocks, meals). Show times 
 time zone the user is in today (their trip city if ➶ Trip mode says they're away), even
 when an event was created in another time zone.
 
-**Weather where they'll be:**
+**Weather where they'll be** (skip all of this if `weather.show` is `false`; see `weather.md`):
 1. Home weather: run `scripts/weather.py --city "{profile.home_city}" --lat {lat} --lon {lon} --tz {time zone} --units {weather.units}`;
    that's the weather widget beside the headline.
 2. For each event with a physical location in a **different city or area** from home
