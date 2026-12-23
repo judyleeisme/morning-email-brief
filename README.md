@@ -102,10 +102,11 @@ Your first brief arrives right away as a draft, so you can see it before anythin
 **You need:** a Claude account with Gmail connected. Right now it works with Gmail and
 Google Calendar only (not Outlook or Apple Mail). Calendar is optional, and so is the
 Claude in Chrome extension, which lets the events search read Spotify, signed-in
-Partiful, or a members club like Soho House.
+Partiful, or a members club like Soho House. Those browser searches also need
+[Claude Code](https://code.claude.com/docs/en/quickstart) on your computer. Everything else works without it.
 
 1. **[Download morning-email-brief.zip](https://github.com/judyleeisme/morning-email-brief/raw/main/morning-email-brief.zip)**. No need to unzip it.
-2. In the Claude app, open your Skills settings and upload the zip.
+2. In the Claude app, open **Customize > Skills**, click **+**, then **Create skill > Upload a skill**, and pick the zip. (No **Customize**? Look under **Plugins**.) If uploading is off, first turn on **Create and edit files** in Settings > Capabilities.
 3. Say **"Set up my morning email brief"** and tap through the five cards.
 4. Choose [weather on or off](#weather-turn-it-on-or-skip-it). It's one setting, with no API key.
 5. Check your first draft. When it looks right, say **"Schedule it."**
