@@ -24,7 +24,7 @@ components:                    # email digest (newsletters + inbox) always on; a
   newsletters: true            # email digest
   inbox: true
   today: true                  # today's meetings + weather where you'll be
-  weather: false               # standalone weather line (only if today is off)
+  weather: false               # weather without a calendar (only if today is off)
   events: true
   trip: false
   week_ahead: true             # the next 5 days, every morning
@@ -49,6 +49,7 @@ today:
   hide: [Focus time, Lunch]
 
 weather:
+  show: true                   # false = no weather anywhere in the brief (nothing to connect)
   units: f                     # f | c
 
 events:
