@@ -130,6 +130,19 @@ A few minutes. It's five multiple-choice cards, and most answers are pre-filled 
 </details>
 
 <details>
+<summary><b>Why is my weather missing?</b></summary>
+
+Claude's cloud blocks outside websites until you allow them, including the free weather service. You only do this once:
+
+1. Open [Settings > Capabilities](https://claude.ai/settings/capabilities) in your web browser and make sure **Use the internet while making files** is on.
+2. Next to **Allowed websites**, click **Manage**. If it's set to None, choose **Standard download sites only**.
+3. Under **Add a website**, add `api.met.no`.
+
+You need a paid Claude plan to add a website. On a Team or Enterprise plan, ask your admin. Until it's allowed, the brief leaves weather out instead of guessing.
+
+</details>
+
+<details>
 <summary><b>Does it work on my phone?</b></summary>
 
 Yes. The email is two columns on a computer and switches to one column with smaller text on a phone. Say "make it one column" if you'd like a single column everywhere.
@@ -186,7 +199,7 @@ Chrome + Gmail ─► events scout ─► latest event picks
                         every morning
 config + latest picks ─► sections ─► brief.json ─► render_brief.py ─► HTML + plain text ─► your inbox
                              │
-                             └─ weather.py (Open-Meteo, free, no API key)
+                             └─ weather.py (MET Norway, free, no API key)
 ```
 
 ```
@@ -247,3 +260,5 @@ Claude only when a search is due, and the morning brief uses the latest results.
 
 Built by [Judy Lee](https://github.com/judyleeisme), a UX Research Lead who likes to build things
 for the fun of it. Built with [Claude](https://claude.ai). MIT licensed.
+
+Weather data from [MET Norway](https://api.met.no/) and [Open-Meteo](https://open-meteo.com/), both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
