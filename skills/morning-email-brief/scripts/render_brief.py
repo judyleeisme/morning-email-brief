@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render a brief.json into an email-safe HTML body and a plain-text alternative.
 
-Design goals: inline CSS for the whole design (one small <style> block only shrinks
-type and spacing on phones), table layout, no images or web fonts (font stacks fall
+Design goals: inline CSS for the whole design (one small <style> block only enlarges
+type on wide screens), table layout, no images or web fonts (font stacks fall
 back gracefully per email client), well under Gmail's ~102KB clipping limit, and every
 piece of user content HTML-escaped.
 
@@ -194,12 +194,12 @@ def font(kind="text"):
 
 # ── Building blocks ──────────────────────────────────────────────────────────
 def rule() -> str:
-    return (f'<tr><td style="padding:0 36px;"><div style="height:1px;line-height:1px;'
-            f'font-size:0;background:{T["hair"]};">&nbsp;</div></td></tr>')
+    return (f'<tr><td style="padding:0 36px;"><div style="height:0;line-height:0;'
+            f'font-size:0;border-top:1px solid {T["hair"]};"></div></td></tr>')
 
 
 
-def section_header(title, right="", top=32) -> str:
+def section_header(title, right="", top=24) -> str:
     r = min(T["radius"], 12)
     return (f'<tr><td class="sec" style="padding:{top}px 36px 0;"><table role="presentation" width="100%" '
             f'cellpadding="0" cellspacing="0" border="0" style="background:{T["page"]};'
@@ -243,12 +243,12 @@ def weather_box(b) -> str:
         lines.append(f'<div style="font-size:12px;color:{T["cool_ink"]};padding-top:1px;">{e(w["tip"])}</div>')
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
             f'style="background:{T["cool_tint"]};border-radius:{min(T["radius"], 14)}px;">'
-            f'<tr><td valign="middle" width="1%" class="wb wt" style="padding:16px 18px 16px 20px;font-family:{font()};'
+            f'<tr><td valign="middle" width="1%" class="wb wt" style="padding:12px 14px;font-family:{font()};'
             f'color:{T["cool_ink"]};white-space:nowrap;">'
             f'<span class="f22" style="font-size:22px;line-height:1;">{e(w.get("symbol"))}</span>'
             f'<span style="font-size:32px;line-height:1;font-weight:600;letter-spacing:-0.5px;">'
             f'&nbsp;{e(w.get("high"))}{e(unit)}</span></td>'
-            f'<td valign="middle" class="wb wd" style="padding:16px 20px 16px 18px;font-family:{font()};'
+            f'<td valign="middle" class="wb wd" style="padding:12px 14px;font-family:{font()};'
             f'line-height:18px;border-left:1px solid {mix(T["cool"], T["cool_tint"], 0.35)};">'
             + "".join(lines) + '</td></tr></table>')
 
@@ -271,13 +271,13 @@ def masthead(b) -> str:
             f'line-height:1.12;letter-spacing:-0.3px;color:{T["ink"]};padding-top:14px;">{e(headline)}</div>'
             + today_line(b))
     wide = CARD_W > 700
-    lw, ww = (436, 370) if wide else (528, 528)
     box = weather_box(b)
-    right = (f'<div class="wtop" style="display:inline-block;vertical-align:middle;width:100%;max-width:{ww}px;'
-             f'text-align:left;padding-top:{0 if wide else 20}px;">{box}</div>') if box else ""
-    return (f'<tr><td class="mtop" style="padding:36px 36px 0;font-size:0;text-align:right;">'
-            f'<div style="display:inline-block;vertical-align:middle;width:100%;max-width:{lw}px;'
-            f'text-align:left;">{left}</div>{right}</td></tr>')
+    lw = COL_W if box and wide else CARD_W - 40
+    right = (f'<div style="display:inline-block;vertical-align:middle;width:100%;max-width:{lw}px;text-align:left;">'
+             + table(f'<tr><td style="padding:16px 18px 0;">{box}</td></tr>') + '</div>') if box else ""
+    return (f'<tr><td style="padding:24px 6px 0;font-size:0;text-align:center;">'
+            f'<div style="display:inline-block;vertical-align:middle;width:100%;max-width:{lw}px;text-align:left;">'
+            + table(f'<tr><td style="padding:0 18px;">{left}</td></tr>') + f'</div>{right}</td></tr>')
 
 
 def spacer(px, cls="") -> str:
@@ -300,8 +300,8 @@ def affirmations(b) -> str:
         more = (f'<div style="font-family:{font()};font-size:12px;line-height:18px;padding-top:14px;">'
                 + link(b["affirmations_url"], "all affirmations&nbsp;→",
                        f"color:{T['accent']};font-weight:600;text-decoration:none;") + "</div>")
-    return (f'<tr><td class="sec" style="padding:32px 36px 0;">' + table(
-            f'<tr><td class="abox" style="padding:20px 22px;background:{T["accent_tint"]};'
+    return (f'<tr><td style="padding:20px 36px 0;">' + table(
+            f'<tr><td class="abox" style="padding:14px 14px;background:{T["accent_tint"]};'
             f'border-radius:{T["radius"] - 4}px;">' + kicker("Today's affirmations", T["accent"])
             + f'<div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>{body}{more}</td></tr>') + '</td></tr>')
 
@@ -321,7 +321,7 @@ def today(b) -> str:
         extra = f' <span style="color:{T["muted"]};">· {e(it.get("where"))}</span>' if it.get("where") else ""
         if it.get("weather"):
             extra += f' <span style="color:{T["cool_ink"]};white-space:nowrap;">· {e(it["weather"])}</span>'
-        rows.append(f'<tr><td valign="top" width="96" class="lab1" style="padding:10px 0;{border}font-family:{font()};'
+        rows.append(f'<tr><td valign="top" width="78" style="padding:10px 0;{border}font-family:{font()};'
                     f'font-size:12px;line-height:22px;font-weight:700;color:{T["accent"]};white-space:nowrap;">{e(when(it, sec.get("tz"), b.get("date_iso")))}</td>'
                     f'<td valign="top" style="padding:10px 0;{border}font-family:{font()};font-size:14px;'
                     f'line-height:22px;color:{T["ink"]};">{e(it.get("title"))}{extra}</td></tr>')
@@ -369,7 +369,7 @@ def week_ahead(b) -> str:
     if not rows:
         return ""
     html = "".join(
-        f'<tr><td valign="top" width="64" class="lab2" style="padding:6px 0;font-family:{font()};font-size:11px;'
+        f'<tr><td valign="top" width="48" style="padding:6px 0;font-family:{font()};font-size:11px;'
         f'line-height:22px;font-weight:700;letter-spacing:1.2px;color:{T["accent"]};">{e(str(day or "").upper())}</td>'
         f'<td valign="top" style="padding:6px 0;font-family:{font()};font-size:14px;line-height:22px;'
         f'color:{T["ink"] if bday else T["body"]};">{"✧ " if bday else ""}{e(text)}'
@@ -441,15 +441,13 @@ def inbox(b) -> str:
         label, role = TAGS.get(it.get("tag"), TAGS["fyi"])
         fg, bg = role_colors(role)
         out.append(
-            f'<tr><td style="padding:14px 36px 0;">' + table(
-                f'<tr><td valign="top" width="86" class="lab3" style="padding-top:2px;"><span style="display:inline-block;'
-                f'font-family:{font()};font-size:10px;font-weight:700;letter-spacing:1.2px;color:{fg};background:{bg};'
-                f'border-radius:6px;padding:4px 7px;white-space:nowrap;">{label}</span></td>'
-                f'<td valign="top" style="font-family:{font()};font-size:14px;line-height:22px;color:{T["body"]};">'
+            f'<tr><td style="padding:12px 36px 0;font-family:{font()};font-size:14px;line-height:22px;color:{T["body"]};">'
+                f'<span style="font-size:9.5px;font-weight:700;letter-spacing:1px;color:{fg};background:{bg};'
+                f'border:1px solid {mix(fg, T["card"], 0.35)};border-radius:5px;padding:2px 5px;white-space:nowrap;">{label}</span>&nbsp; '
                 f'<b style="color:{T["ink"]};">{e(it.get("who"))}</b>—{e(it.get("what"))}'
                 + (f'<span style="color:{T["muted"]};"> · day {int(it["days_open"])}</span>'
                    if str(it.get("days_open") or "").isdigit() and int(it["days_open"]) > 1 else "")
-                + " " + link(it.get("url"), "open&nbsp;→", arrow()) + '</td></tr>') + '</td></tr>')
+                + " " + link(it.get("url"), "open&nbsp;→", arrow()) + '</td></tr>')
     still = [s for s in sec.get("still_open") or [] if s.get("who")]
     if still:
         parts = "; ".join(
@@ -505,18 +503,14 @@ def events(b, ref: date) -> str:
                     f'<b style="color:{T["accent"]};font-weight:700;">Who’s there:</b> {e(it.get("room"))}</div>'
                     if it.get("room") else "")
             action = e(it.get("action") or "Info")
-            filled = action in {"RSVP", "Apply", "Request", "Book", "Waitlist"}
-            btn = (f"font-family:{font()};font-size:11.5px;font-weight:700;color:{T['on_accent']};"
-                   f"background:{T['accent']};border-radius:999px;padding:5px 10px;text-decoration:none;white-space:nowrap;"
-                   if filled else
-                   f"font-family:{font()};font-size:11.5px;font-weight:700;color:{T['accent']};"
-                   f"border:1px solid {T['accent']};border-radius:999px;padding:4px 9px;"
+            btn = (f"font-family:{font()};font-size:11px;font-weight:700;color:{T['accent']};"
+                   f"border:1px solid {T['accent']};border-radius:999px;padding:3px 8px;"
                    f"text-decoration:none;white-space:nowrap;")
             trs.append(
-                f'<tr><td valign="top" width="46" style="padding:11px 0;font-family:{font()};">'
+                f'<tr><td valign="top" width="30" style="padding:11px 0;font-family:{font()};">'
                 f'<div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:{T["muted"]};">{top_lbl}</div>'
                 f'<div style="font-family:{font("head")};font-size:22px;line-height:1.05;color:{T["ink"]};">{d.day}</div></td>'
-                f'<td width="14"></td>'
+                f'<td width="8"></td>'
                 f'<td valign="top" style="padding:11px 0;{border}font-family:{font()};">'
                 + link(it.get("url"), e(it.get("name")),
                        f"font-family:{font('head')};font-weight:{T['head_weight']};font-size:16px;line-height:1.3;"
@@ -550,7 +544,7 @@ def footer(b) -> str:
                 f"color:{T['muted']};text-decoration:none;border-bottom:1px solid {T['dot']};"))
     signoff = e(f.get("signoff") or DEFAULT_SIGNOFF)
     return (f'<tr><td style="padding:40px 36px 34px;" align="center">'
-            f'<div style="width:40px;height:1px;line-height:1px;font-size:0;background:{T["hair"]};">&nbsp;</div>'
+            f'<div style="width:40px;height:0;line-height:0;font-size:0;border-top:1px solid {T["hair"]};"></div>'
             f'<div class="so" style="font-family:{font("head")};font-size:16px;line-height:1.6;color:{T["muted"]};'
             f'padding-top:16px;">{signoff}</div>'
             f'<div style="font-family:{font()};font-size:11.5px;line-height:1.7;color:{T["faint"]};padding-top:10px;">'
@@ -573,62 +567,57 @@ def preheader(b) -> str:
 LAYOUT, CARD_W, COL_W = "two", 880, 420
 
 
-def _column(parts) -> str:
+def _column(parts, width=None) -> str:
     """One column of a two-column layout: a fluid block that stacks on phones."""
     inner = re.sub(r"(padding:[^;\"]*?)36px", r"\g<1>18px", "".join(parts))
-    return (f'<div style="display:inline-block;vertical-align:top;width:100%;max-width:{COL_W}px;">'
+    return (f'<div style="display:inline-block;vertical-align:top;width:100%;max-width:{width or COL_W}px;text-align:left;">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
             f'{inner}</table></div>')
 
 
-# Phones: email clients that honor <style> (Apple Mail, Gmail apps, iOS) get a
-# tighter, smaller version. Inline sizes stay the desktop design.
-PHONE_SIZES = {"36": 23, "32": 20, "30": 19, "24": 18, "22": 16, "19": 14.5, "18": 14, "17": 13.5,
-               "16": 13, "15": 12.5, "14.5": 12.5, "14": 12, "13": 11.5, "12.5": 11.5, "12": 11}
-PHONE_CSS = ("@media only screen and (max-width:520px){"
-             + "".join(f".f{k.replace('.', '_')}{{font-size:{v}px!important}}" for k, v in PHONE_SIZES.items())
-             + ".p36{padding-left:18px!important;padding-right:18px!important}"
-             + ".p18{padding-left:9px!important;padding-right:9px!important}"
-             + ".pcard{padding:12px 8px 28px!important}"
-             + ".wb{padding-top:12px!important;padding-bottom:12px!important}"
-             + ".wt{padding-left:16px!important;padding-right:14px!important}"
-             + ".wd{padding-left:14px!important}"
-             + ".sh{padding:9px 12px!important}.shr{display:none!important}.l22{line-height:19px!important}"
-             + ".sec{padding-top:24px!important}.gap{height:20px!important;line-height:20px!important}"
-             + ".abox{padding:16px!important}.lab1{width:92px!important}.lab2{width:58px!important}.lab3{width:88px!important}"
-             + ".so{font-size:11.5px!important;letter-spacing:-0.1px}.mtop{padding-top:28px!important}.wtop{padding-top:16px!important}}")
+# Many senders (including Gmail's API connector) strip <style>, class names, and CSS
+# backgrounds. So the compact phone design is written inline, colors also use the
+# bgcolor attribute, and the <style> block only makes type larger on wide screens.
+SMALL = {"36": 24, "32": 24, "30": 22, "22": 18, "19": 15, "18": 15, "16": 14,
+         "15": 13, "14": 13, "13": 12, "12.5": 12, "12": 11.5, "11.5": 11}
+PAD = {"36": 16, "18": 10}
+WIDE_CSS = ("@media only screen and (min-width:900px){"
+            + "".join(f".f{k.replace('.', '_')}{{font-size:{k}px!important}}" for k in SMALL)
+            + ".l22{line-height:22px!important}}")
 
 
-def _phone_classes(html: str) -> str:
-    """Tag elements with classes the phone stylesheet can shrink."""
+def _email_safe(html: str) -> str:
+    """Write compact sizes inline and mirror CSS backgrounds into bgcolor."""
     def tag(m):
         el, attrs, style = m.group(1), m.group(2), m.group(3)
         cls = []
         fs = re.search(r"font-size:([0-9.]+)px", style)
-        if fs and fs.group(1) in PHONE_SIZES:
+        if fs and fs.group(1) in SMALL:
             cls.append("f" + fs.group(1).replace(".", "_"))
-        pad = re.match(r"padding:\S+ (36|18)px", style)
-        if pad:
-            cls.append("p" + pad.group(1))
+            style = style.replace(fs.group(0), f"font-size:{SMALL[fs.group(1)]}px", 1)
+        style = re.sub(r"^(padding:\S+ )(36|18)px", lambda p: f"{p.group(1)}{PAD[p.group(2)]}px", style)
         if "line-height:22px" in style:
             cls.append("l22")
-        if not cls:
-            return m.group(0)
-        have = re.search(r' class="([^"]*)"', attrs)
-        if have:
-            attrs = attrs.replace(have.group(0), f' class="{have.group(1)} {" ".join(cls)}"')
-        else:
+            style = style.replace("line-height:22px", "line-height:19px")
+        bg = re.search(r"background:(#[0-9A-Fa-f]{6})", style)
+        if bg and el in {"table", "td"} and "bgcolor=" not in attrs:
+            attrs += f' bgcolor="{bg.group(1)}"'
+        attrs = re.sub(r' class="[^"]*"', "", attrs)
+        if cls:
             attrs += f' class="{" ".join(cls)}"'
         return f'<{el}{attrs} style="{style}"'
-    return re.sub(r'<(div|td|span|a)((?: [a-z-]+="[^"]*")*) style="([^"]*)"', tag, html)
+    return re.sub(r'<(div|td|span|a|table)((?: [a-z-]+="[^"]*")*) style="([^"]*)"', tag, html)
 
 
 def render_html(b: dict, ref: date) -> str:
     if LAYOUT == "two":
         left = [x for x in (affirmations(b), today(b), week_ahead(b)) if x]
         right = [x for x in (inbox(b), newsletters(b)) if x]
-        cols = (f'<tr><td style="padding:0 18px;font-size:0;">{_column(left)}{_column(right)}</td></tr>')
-        rows = [masthead(b), spacer(28, "gap"), rule(), cols, events(b, ref), footer(b)]
+        cols = (f'<tr><td style="padding:0 6px;font-size:0;text-align:center;">{_column(left)}{_column(right)}</td></tr>')
+        ev = events(b, ref)
+        if ev:
+            ev = f'<tr><td style="padding:0 6px;font-size:0;text-align:center;">{_column([ev], CARD_W - 40)}</td></tr>'
+        rows = [masthead(b), spacer(18, "gap"), rule(), cols, ev, footer(b)]
     else:
         sections = [affirmations(b), today(b), week_ahead(b), inbox(b), newsletters(b), events(b, ref)]
         rows = [masthead(b), spacer(28, "gap"), rule()] + sections + [footer(b)]
@@ -636,14 +625,14 @@ def render_html(b: dict, ref: date) -> str:
         '<!DOCTYPE html><html><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<meta name="color-scheme" content="{T["scheme"]}"><meta name="supported-color-schemes" content="{T["scheme"]}">'
-        f'<title>Morning brief</title><style>{PHONE_CSS}</style></head><body style="margin:0;padding:0;background:{T["page"]};'
+        f'<title>Morning brief</title><style>{WIDE_CSS}</style></head><body style="margin:0;padding:0;background:{T["page"]};'
         '-webkit-text-size-adjust:100%;">'
         f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{T["page"]};">{e(preheader(b))}</div>'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{T["page"]}" '
-        f'style="background:{T["page"]};"><tr><td align="center" class="pcard" style="padding:28px 12px 44px;">'
+        f'style="background:{T["page"]};"><tr><td align="center" style="padding:10px 4px 24px;">'
         f'<table role="presentation" width="{CARD_W}" cellpadding="0" cellspacing="0" border="0" bgcolor="{T["card"]}" '
         f'style="width:100%;max-width:{CARD_W}px;background:{T["card"]};border:1px solid {T["hair"]};'
-        f'border-radius:{T["radius"]}px;">' + _phone_classes("".join(rows)) + "</table></td></tr></table></body></html>")
+        f'border-radius:{T["radius"]}px;">' + _email_safe("".join(rows)) + "</table></td></tr></table></body></html>")
 
 
 def _join(sep, *parts) -> str:
