@@ -14,10 +14,11 @@ for typing). Rules:
 - Use multi-select where more than one answer makes sense.
 - Free text (a link, a name) goes in the card's type-your-own box (apps label it
   "Other" or "Something else"). Never name that box in the copy; say "type your own".
+- If the scan found only one option for a question, add "Something else: Type your own" as the second.
 - Skip any card or question that doesn't apply to what they picked.
 - If no question tool exists, ask the same cards as short numbered lists in chat.
 
-Before Card 1, send one short line: "I'll set up your Morning Email Brief in 5 quick cards. Most answers are pre-filled; mostly you'll just confirm."
+Before Card 1, send one short line: "I'll set up your Morning Email Brief in up to 5 quick cards. Most answers are pre-filled; mostly you'll just confirm."
 
 ## Step 0: Check access (silent)
 Confirm you can search Gmail. If not, explain which connector they need (a Gmail
@@ -73,7 +74,7 @@ Card 4 (events), since you didn't add it."
 **Card 2 of 5 · Email digest** (pre-filled from the scan)
 1. "Card 2 of 5 · Email digest. Which topics should I put first? (Found in your
    newsletters. Or type your own.)" (multi) · up to 4 inferred topics, each with
-   "e.g. {a newsletter they get}"
+   "e.g. {a newsletter they get}". Save to both `profile.interests` and `newsletters.pick_topics`.
 2. "Read newsletters from your Gmail label \"{label}\"?" · Yes (Recommended): "Use my label" ·
    No: "Find them for me" (skip this question if no such label exists)
 3. "Whose emails should always show up? (Or type names.)" (multi) · up to 3 real people
@@ -82,7 +83,8 @@ Card 4 (events), since you didn't add it."
 **Card 3 of 5 · Calendar & location** (ask each question only if it applies)
 1. (if Calendar or Events) "Card 3 of 5 · Calendar & location. What's your home city?
    (Used for weather and events. Or type your own.)" · inferred city (Recommended):
-   "Found in your calendar and event emails" · runner-up city: "Also found in your email"
+   "Found in your calendar and event emails" · runner-up city: "Also found in your email".
+   Set `profile.timezone` from this city, even if their calendar uses another zone
 2. (if Calendar or Events) "Trip mode: when you travel, switch weather and events to where
    you are?" · On (Recommended): "I'll spot trips in your email and calendar" ·
    Off: "Always use my home city"
@@ -104,22 +106,22 @@ Card 4 (events), since you didn't add it."
    A members club: "Like Soho House (signed in). Needs Chrome."
 4. "How often should I search for new events?" · Twice a week (Recommended):
    "New picks Mon + Thu" · Once a week: "New picks Mondays. Lighter on usage." ·
-   Every other week: "Lightest on usage". Save as `events.search_every` and set
+   Every other week: "New picks every other Monday. Lightest on usage". Save as `events.search_every` and set
    `events.scout_every_hours` to 84 / 168 / 336 and `events.days` to Mon+Thu / Mon / Mon (every other week).
 
 "Needs Chrome" means the Claude in Chrome browser extension. If they pick any "Needs
-Chrome" source, say in one line after the card: "These use the Claude in Chrome extension
-and run when your computer is on; I'll set that up at the end." If the extension isn't
-available, say so and leave those sources off. Offer the events scout install at the end.
+Chrome" source, say in one line after the card: "These need Claude Code
+and the Claude in Chrome extension on your computer; I'll walk you through it at the end." If they don't have
+either one, follow "Needs" in `modules/events_scout.md`: say so and leave those sources off. Offer the events scout install at the end.
 
 **Card 5 of 5 · Finishing up**
 1. (if Affirmations) "Card 5 of 5 · Finishing up. Where are your affirmations?" ·
    I have a list: "Paste a link to a Notion page, Google Doc, or file" · Start me a list:
-   "I'll make a simple starter list you can edit"
+   "I'll write 12 lines you can edit" (see `modules/affirmations.md`)
 2. "What time should your brief arrive? (Your local time. Or type your own.)" ·
    6am (Recommended): "Ready before you wake up" · 7am: "With your coffee" · 8am: "At the start of work"
-3. "Send it, or save it as a draft first?" · Save as a draft (Recommended): "Look it over
-   first. Say \"start sending it\" whenever you're ready." · Send to my inbox: "Starts tomorrow"
+3. "Send it, or save it as a draft first?" · Save as a draft (Recommended): "It waits in
+   your Gmail Drafts at that time. Say \"start sending it\" whenever you're ready." · Send to my inbox: "Starts once you schedule it"
 4. "Which email should it go to?" · {connected address} (Recommended): "Your connected Gmail" ·
    Another address: "Type your own"
 (If Affirmations is off, question 2 carries the "Card 5 of 5 · Finishing up." opener.)
@@ -136,14 +138,16 @@ local `affirmations.md`.
 ## Step 2: Write the config
 Write `brief-config.yaml` (see "Where settings live" in `SKILL.md`), including `profile.first_name` from Card 1.
 Picking Calendar turns on `today` and `week_ahead`. Set `weather.units` to `f` in the
-United States and `c` elsewhere (from their home city). Leave `look.layout` at `two`. Store **preferences only**: no email
+United States and `c` elsewhere (from their home city). Leave `look.layout` at `two`.
+For anything the cards didn't ask, use the example file's default, except: leave `today.hide`,
+`inbox.vip`, `newsletters.known_senders` and `profile.interests` empty unless they told you, and never
+copy the example's name, city, address or time zone. Store **preferences only**: no email
 contents, and no names beyond the ones they chose. Show a short numbered summary
 of their choices (not the YAML), starting with the name you'll greet them by, inside one last card: "Look right?" · Looks right: "Save it
 and make my first brief" · Change something: "Type what to change".
 
 ## Step 3: First run
-Run a brief right away in draft mode so they can see it in their theme, then offer to
-schedule it, with their settings inside the scheduled task when `SKILL.md` calls for it (and install the events scout if they picked Chrome sources).
+Before the first brief, settle weather:
 
 **Weather: on or off.** If they picked Calendar and the brief will run in Claude's cloud, ask one
 small card: "Want weather in your brief? It's free, with no API key. You'd allow one website in
@@ -151,3 +155,6 @@ your Claude settings, once." · Yes, show me how (Recommended): "About a minute.
 No weather: "Skip it. Nothing to connect". For yes, show the "Turn weather on" steps in
 `modules/weather.md`. For no, save `weather.show: false`. On their own computer, leave it on;
 there's nothing to connect.
+
+Run a brief right away in draft mode so they can see it in their theme, then offer to
+schedule it, with their settings inside the scheduled task when `SKILL.md` calls for it (and install the events scout if they picked Chrome sources).
