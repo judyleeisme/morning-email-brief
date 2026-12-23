@@ -13,6 +13,11 @@ import re
 import sys
 
 
+def clean(line):
+    """Drop a leading bullet or list number: '1. I am calm' -> 'I am calm'."""
+    return re.sub(r"^(?:[-*•☆♡✿]\s*|\d+[.)]\s+)+", "", line.strip()).strip()
+
+
 def load_pool(path):
     sections, current = {}, "_"
     with open(path, encoding="utf-8") as fh:
@@ -23,7 +28,7 @@ def load_pool(path):
             if line.startswith("#"):
                 current = line.lstrip("#").strip() or "_"
                 continue
-            text = re.sub(r"^(?:[-*•☆♡✿]\s*|\d+[.)]\s+)+", "", line).strip()
+            text = clean(line)
             if text and text not in sections.setdefault(current, []):
                 sections[current].append(text)
     return sections
@@ -57,7 +62,7 @@ def main():
     if a.exclude:
         try:
             with open(a.exclude, encoding="utf-8") as fh:
-                exclude = {line.strip() for line in fh if line.strip()}
+                exclude = {clean(line) for line in fh if line.strip()}
         except OSError:
             pass  # no previous brief yet: nothing to avoid
     try:

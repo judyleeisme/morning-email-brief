@@ -21,8 +21,16 @@ if [[ "$(uname)" != "Darwin" ]]; then
 fi
 
 CLAUDE_BIN="$(command -v claude || true)"
+if [[ -z "$CLAUDE_BIN" && -x "$HOME/.local/bin/claude" ]]; then CLAUDE_BIN="$HOME/.local/bin/claude"; fi
 if [[ -z "$CLAUDE_BIN" ]]; then
-  echo "Couldn't find the 'claude' command. Install Claude Code first."
+  echo "Couldn't find the 'claude' command. The Claude desktop app alone doesn't include it."
+  echo "Install Claude Code for the terminal (https://code.claude.com/docs), run 'claude' once to sign in,"
+  echo "then run this again. Or skip the scout: the brief still finds events from email and public listings."
+  exit 1
+fi
+if [[ ! -f "$HERE/../brief-config.yaml" ]]; then
+  echo "There are no brief settings on this computer yet, so the scout would never run."
+  echo "Save your brief-config.yaml in $(dirname "$HERE"), then run this again."
   exit 1
 fi
 
