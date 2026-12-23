@@ -10,5 +10,6 @@ last_brief.txt
 __pycache__/
 events-scout.json
 .last-scout
+.last-scout-try
 .scout.log
 artists-cache.json

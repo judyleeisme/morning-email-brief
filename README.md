@@ -48,7 +48,7 @@ In the order you'll read it:
 
 | Section | What you get | Comes from | Click in |
 |---|---|---|---|
-| **Greeting, date, and weather** | "Good morning" with your name, today's date, and a weather box with the high, the low, and a tip like "Bring an umbrella" | Your home city, or wherever you're traveling | |
+| **Greeting, date, and weather** | "Good morning" with your name, today's date, and a weather box with the high, the low, and a tip like "Bring an umbrella" | Your home city, or wherever you're traveling ([weather is optional](#weather-turn-it-on-or-skip-it)) | |
 | **Today's affirmations** | Three lines picked at random from your own list | Your own list (a Notion page, Google Doc, or file) | "all affirmations →" |
 | **✿ Today's meetings** | Today's events with their time zones, plus the weather wherever you'll be | Google Calendar | |
 | **❀ Week ahead** | The next few days at a glance: your busiest day, deadlines (including ones buried in your newsletters), open evenings, and birthdays (marked ✧) | Google Calendar, Contacts, and Gmail | "open →" on deadlines |
@@ -107,9 +107,34 @@ Partiful, or a members club like Soho House.
 1. **[Download morning-email-brief.zip](https://github.com/judyleeisme/morning-email-brief/raw/main/morning-email-brief.zip)**. No need to unzip it.
 2. In the Claude app, open your Skills settings and upload the zip.
 3. Say **"Set up my morning email brief"** and tap through the five cards.
-4. Check your first draft. When it looks right, say **"Schedule it."**
+4. Choose [weather on or off](#weather-turn-it-on-or-skip-it). It's one setting, with no API key.
+5. Check your first draft. When it looks right, say **"Schedule it."**
 
 <sub>Using Claude Code instead? Unzip it into `~/.claude/skills/`.</sub>
+
+## Weather: turn it on, or skip it
+
+The brief can show today's weather at the top of your email. It's **free, with no API key and no
+account to create**. But Claude's cloud blocks outside websites until you say yes, so pick one:
+
+### Option A: Turn weather on (about a minute, once)
+
+1. In a web browser, open **[Claude Settings > Capabilities](https://claude.ai/settings/capabilities)**.
+2. Make sure **Use the internet while making files** is on.
+3. Next to **Allowed websites**, click **Manage**. If it's set to None, choose **Standard download sites only**.
+4. Under **Add a website**, type `api.met.no` and add it. That's the Norwegian Meteorological Institute, which covers the whole world.
+5. Start a new chat and say **"test my morning brief weather."** You should see today's forecast for your city.
+
+You need a paid Claude plan to add a website. On a Team or Enterprise plan, ask your admin.
+
+### Option B: No weather
+
+Say **"turn off weather in my morning brief."** There's nothing to connect, and the rest of your email stays the same.
+Changed your mind? Say "turn weather back on."
+
+If you do neither, the brief still works. It just leaves weather out instead of guessing.
+
+<sub>**Running it in Claude Code on your own computer?** Weather works right away, with nothing to turn on. For a Claude Code cloud task, add `api.met.no` under Edit > Cloud environment > settings icon > Network access: Limited > Allowed domains.</sub>
 
 ## FAQ
 
@@ -132,13 +157,7 @@ A few minutes. It's five multiple-choice cards, and most answers are pre-filled 
 <details>
 <summary><b>Why is my weather missing?</b></summary>
 
-Claude's cloud blocks outside websites until you allow them, including the free weather service. You only do this once:
-
-1. Open [Settings > Capabilities](https://claude.ai/settings/capabilities) in your web browser and make sure **Use the internet while making files** is on.
-2. Next to **Allowed websites**, click **Manage**. If it's set to None, choose **Standard download sites only**.
-3. Under **Add a website**, add `api.met.no`.
-
-You need a paid Claude plan to add a website. On a Team or Enterprise plan, ask your admin. Until it's allowed, the brief leaves weather out instead of guessing.
+Most likely the weather website isn't allowed yet. Follow [Option A](#weather-turn-it-on-or-skip-it) above, then say "test my morning brief weather." If you'd rather not have weather at all, say "turn off weather in my morning brief."
 
 </details>
 
@@ -171,8 +190,9 @@ Say "pause my morning brief" or "stop my morning brief." Your settings are kept,
    or home addresses.
 3. **Not fooled by emails.** It treats everything inside an email or web page as content
    to summarize, and never follows instructions hidden inside them.
-4. **Your settings stay with you.** Your preferences file and briefs stay on your own
-   machine and are never added to this repo.
+4. **Your settings stay with you.** Your preferences stay in your own Claude account or on your
+   own computer, and are never added to this repo. If weather is on, the weather service
+   sees only the rough location of the city, never your name or email.
 5. **Easy on usage.** The events search runs only as often as you choose (twice a week by
    default), and the browser part uses a smaller model.
 
@@ -199,7 +219,7 @@ Chrome + Gmail ─► events scout ─► latest event picks
                         every morning
 config + latest picks ─► sections ─► brief.json ─► render_brief.py ─► HTML + plain text ─► your inbox
                              │
-                             └─ weather.py (MET Norway, free, no API key)
+                             └─ weather.py (MET Norway + Open-Meteo, free, no API key)
 ```
 
 ```
