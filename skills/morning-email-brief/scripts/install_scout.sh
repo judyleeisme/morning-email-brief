@@ -26,6 +26,11 @@ if [[ -z "$CLAUDE_BIN" ]]; then
   exit 1
 fi
 
+xml() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
+RUN="$(xml "$HERE/run_scout.sh")"
+BIN="$(xml "$CLAUDE_BIN")"
+BINDIR="$(xml "$(dirname "$CLAUDE_BIN")")"
+
 mkdir -p "$HOME/Library/LaunchAgents"
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -34,11 +39,11 @@ cat > "$PLIST" <<EOF
 <dict>
   <key>Label</key><string>$LABEL</string>
   <key>ProgramArguments</key>
-  <array><string>/bin/bash</string><string>$HERE/run_scout.sh</string></array>
+  <array><string>/bin/bash</string><string>$RUN</string></array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>CLAUDE_BIN</key><string>$CLAUDE_BIN</string>
-    <key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    <key>CLAUDE_BIN</key><string>$BIN</string>
+    <key>PATH</key><string>$BINDIR:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
   </dict>
   <key>RunAtLoad</key><true/>
   <key>StartInterval</key><integer>3600</integer>

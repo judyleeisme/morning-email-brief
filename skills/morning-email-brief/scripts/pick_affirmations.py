@@ -9,6 +9,7 @@ Usage:
 """
 import argparse
 import random
+import re
 import sys
 
 
@@ -22,11 +23,14 @@ def load_pool(path):
             if line.startswith("#"):
                 current = line.lstrip("#").strip() or "_"
                 continue
-            sections.setdefault(current, []).append(line.lstrip("-*•☆♡✿ ").strip())
+            text = re.sub(r"^(?:[-*•☆♡✿]\s*|\d+[.)]\s+)+", "", line).strip()
+            if text and text not in sections.setdefault(current, []):
+                sections[current].append(text)
     return sections
 
 
 def pick(sections, n, exclude, rng):
+    everything = [x for v in sections.values() for x in v]
     pools = {k: [x for x in v if x not in exclude] for k, v in sections.items()}
     pools = {k: v for k, v in pools.items() if v}
     chosen = []
@@ -35,6 +39,9 @@ def pick(sections, n, exclude, rng):
         chosen.append(rng.choice(pools[sec]))
     # ...then top up from everything left.
     rest = [x for v in pools.values() for x in v if x not in chosen]
+    chosen += rng.sample(rest, min(n - len(chosen), len(rest)))
+    # Short list? Reuse a recent line rather than come up short.
+    rest = list(dict.fromkeys(x for x in everything if x not in chosen))
     chosen += rng.sample(rest, min(n - len(chosen), len(rest)))
     return chosen
 

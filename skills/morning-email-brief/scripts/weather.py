@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Today's weather for the brief (free, no API key, no account).
 
-With --lat/--lon it asks MET Norway (worldwide, one site: api.met.no) and falls back to
-Open-Meteo. With only --city it uses Open-Meteo, which can also look up the city.
+With --lat/--lon it asks MET Norway (worldwide, one site: api.met.no) and Open-Meteo, and
+uses whichever answers. With only --city it uses Open-Meteo, which can also look up the city.
 
 Prints one JSON object ready to drop into brief.json as "weather":
     {"city": "New York", "symbol": "☂", "summary": "Rain after 3pm",
@@ -16,6 +16,8 @@ Usage:
 """
 import argparse
 import json
+import os
+import ssl
 import sys
 import urllib.parse
 import urllib.request
@@ -48,14 +50,25 @@ def describe(code):
     return "☁", "Changeable"
 
 
+def tls():
+    """Python from python.org on a Mac ships without certificates; borrow the system's."""
+    ctx = ssl.create_default_context()
+    if not ctx.get_ca_certs() and os.path.exists("/etc/ssl/cert.pem"):
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    return ctx
+
+
 def get_json(url, params):
     req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(params)}", headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=15) as r:
+    with urllib.request.urlopen(req, timeout=15, context=tls()) as r:
         return json.load(r)
 
 
 def geocode(city):
-    res = get_json(GEO, {"name": city, "count": 1}).get("results") or []
+    # The lookup only knows plain names, so "Santa Monica, CA" retries as "Santa Monica".
+    res = []
+    for name in dict.fromkeys((city, city.split(",")[0].strip())):
+        res = res or get_json(GEO, {"name": name, "count": 1}).get("results") or []
     if not res:
         raise SystemExit(f"couldn't find '{city}'")
     return res[0]["latitude"], res[0]["longitude"], res[0].get("timezone", "auto")
@@ -129,6 +142,28 @@ def summarize(daily, hourly, unit):
             "tip": tip_for(high, low, precip, code, unit)}
 
 
+def zone(a):
+    try:
+        return ZoneInfo(a.tz)
+    except (TypeError, ValueError, KeyError):  # none given, or a name this computer doesn't know
+        return timezone(timedelta(hours=round((a.lon or 0) / 15)))
+
+
+def ask_met(a):
+    data = get_json(MET, {"lat": round(a.lat, 4), "lon": round(a.lon, 4)})
+    return summarize(*from_met(data, zone(a), a.units), a.units)
+
+
+def ask_open_meteo(a):
+    lat, lon, tz = (a.lat, a.lon, a.tz or "auto") if None not in (a.lat, a.lon) else geocode(a.city)
+    data = get_json(FORECAST, {
+        "latitude": lat, "longitude": lon, "timezone": tz, "forecast_days": 1,
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+        "hourly": "precipitation_probability",
+        "temperature_unit": "fahrenheit" if a.units == "f" else "celsius"})
+    return summarize(data["daily"], data.get("hourly"), a.units)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--city", required=True)
@@ -146,27 +181,23 @@ def main():
             data = json.load(fh)
         out = summarize(data["daily"], data.get("hourly"), a.units)
     problems = []
-    if out is None and a.lat is not None and a.lon is not None:
-        try:
-            tz = ZoneInfo(a.tz) if a.tz else timezone(timedelta(hours=round(a.lon / 15)))
-            data = get_json(MET, {"lat": round(a.lat, 4), "lon": round(a.lon, 4)})
-            out = summarize(*from_met(data, tz, a.units), a.units)
-        except (OSError, KeyError, ValueError) as err:
-            problems.append(f"MET Norway: {err}")
     if out is None:
-        try:
-            lat, lon, tz = (a.lat, a.lon, a.tz or "auto") if a.lat is not None else geocode(a.city)
-            data = get_json(FORECAST, {
-                "latitude": lat, "longitude": lon, "timezone": tz, "forecast_days": 1,
-                "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-                "hourly": "precipitation_probability",
-                "temperature_unit": "fahrenheit" if a.units == "f" else "celsius"})
-            out = summarize(data["daily"], data.get("hourly"), a.units)
-        except (OSError, KeyError, ValueError) as err:  # no internet, blocked host, rate limit, or a timeout
-            problems.append(f"Open-Meteo: {err}")
-            raise SystemExit(f"weather unavailable ({'; '.join(problems)}); leave weather out. If this is a cloud run, "
-                             "allow api.met.no in its network settings and pass --lat, --lon and --tz "
-                             "(steps: references/modules/weather.md)")
+        has_spot = None not in (a.lat, a.lon)
+        sources = [("MET Norway", ask_met), ("Open-Meteo", ask_open_meteo)] if has_spot else [("Open-Meteo", ask_open_meteo)]
+        # MET Norway only covers the rest of today. That's fine for a morning brief, but later
+        # in the day it would miss the real high and low, so ask Open-Meteo first.
+        if has_spot and datetime.now(zone(a)).hour >= 10:
+            sources.reverse()
+        for name, ask in sources:
+            try:
+                out = ask(a)
+                break
+            except (OSError, KeyError, ValueError) as err:  # blocked site, rate limit, timeout
+                problems.append(f"{name}: {err}")
+    if out is None:
+        raise SystemExit(f"weather unavailable ({'; '.join(problems)}); leave weather out. If this is a cloud run, "
+                         "the user can allow api.met.no or turn weather off, and --lat, --lon and --tz are needed "
+                         "(steps: references/modules/weather.md)")
     out = {"city": a.city, **out}
     if a.compact:
         print(f'{out["symbol"]} {out["high"]}°')

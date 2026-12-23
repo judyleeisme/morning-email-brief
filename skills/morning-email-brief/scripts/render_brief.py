@@ -132,7 +132,10 @@ def tz_abbr(tz: str | None, day: str | None = None) -> str:
     try:
         d = date.fromisoformat(day) if day else date.today()
         from datetime import datetime
-        return datetime(d.year, d.month, d.day, 12, tzinfo=ZoneInfo(tz)).tzname() or ""
+        name = datetime(d.year, d.month, d.day, 12, tzinfo=ZoneInfo(tz)).tzname() or ""
+        # Some zones have no letters ("-03", "+0530"): write "GMT-3", "GMT+5:30".
+        m = re.fullmatch(r"([+-])(\d\d)(\d\d)?", name)
+        return f"GMT{m[1]}{int(m[2])}" + (f":{m[3]}" if m[3] else "") if m else name
     except (ZoneInfoNotFoundError, ValueError):
         return ""
 
@@ -145,6 +148,21 @@ def when(item, default_tz=None, day=None) -> str:
     z = tz_abbr(item.get("tz") or default_tz, item.get("date_iso") or day)
     t = re.sub(r"(?<=\d)\s*([ap])\.?\s*m\b\.?", lambda m: m.group(1).lower() + "m", str(t), flags=re.I)
     return f"{t} {z}".strip()
+
+
+def clock(t) -> int:
+    """'9:30am' -> 570, so events on the same day sort by time, not alphabetically."""
+    m = re.search(r"(\d{1,2})(?::(\d\d))?\s*([ap])?", str(t or "").lower())
+    if not m:
+        return 1440  # no time given: last
+    h = int(m[1])
+    if m[3]:
+        h = h % 12 + (12 if m[3] == "p" else 0)
+    return h * 60 + int(m[2] or 0)
+
+
+def event_order(it):
+    return str(it.get("date_iso") or ""), clock(it.get("time"))
 
 
 def kind_of(item) -> str:
@@ -171,7 +189,10 @@ def safe_url(url) -> str:
 
 
 def link(url, text, style) -> str:
-    return f'<a href="{safe_url(url)}" style="{style}">{text}</a>'
+    href = safe_url(url)
+    if href == "#":  # no usable link: keep the words, drop "open →" and buttons
+        return "" if text.endswith("→") else f'<span style="{style}">{text}</span>'
+    return f'<a href="{href}" style="{style}">{text}</a>'
 
 
 def arrow():
@@ -339,6 +360,13 @@ def today(b) -> str:
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
+def _day_label(label, ref_wd) -> str:
+    """'Tomorrow' is too wide for the day column, so show its weekday."""
+    if ref_wd is not None and str(label or "").strip().lower().startswith("tomorrow"):
+        return DAYS[(ref_wd + 1) % 7].title()
+    return "Tmrw" if str(label or "").strip().lower().startswith("tomorrow") else str(label or "")
+
+
 def _day_order(label, ref_wd):
     l = str(label or "").strip().lower()
     if l.startswith("today"):
@@ -360,8 +388,9 @@ def week_rows(b):
     try:
         ref_wd = date.fromisoformat(b.get("date_iso")).weekday()
     except (TypeError, ValueError):
-        ref_wd = 0
-    return sorted(rows, key=lambda r: _day_order(r[0], ref_wd))
+        ref_wd = None
+    rows.sort(key=lambda r: _day_order(r[0], ref_wd or 0))
+    return [(_day_label(r[0], ref_wd), *r[1:]) for r in rows]
 
 
 def week_ahead(b) -> str:
@@ -472,13 +501,13 @@ def events(b, ref: date) -> str:
     sec = b.get("events")
     if not sec:
         return ""
-    items = sorted(sec.get("items") or [], key=lambda x: (str(x.get("date_iso") or ""), str(x.get("time") or "")))
+    items = sorted(sec.get("items") or [], key=event_order)
     out = [section_header(TITLES["events"], sec.get("city") or "")]
     bands: dict[str, list] = {}
     for it in items:
         try:
             d = date.fromisoformat(it["date_iso"])
-        except (KeyError, ValueError):
+        except (KeyError, TypeError, ValueError):
             continue
         bands.setdefault(_band(d, ref), []).append((d, it))
     for label in ("This week", "Next week", "Later"):
@@ -555,9 +584,9 @@ def preheader(b) -> str:
     parts = []
     w = b.get("weather")
     if w:
-        parts.append(f"{w.get('high')}{w.get('unit', '°')} {w.get('summary', '')}".strip())
+        parts.append(f"{w.get('high')}{w.get('unit', '°')} {w.get('summary') or ''}".strip())
     parts.append(plural(len((b.get("newsletters") or {}).get("items") or []), "newsletter"))
-    parts.append(f"{len((b.get('inbox') or {}).get('items') or [])} possible action items")
+    parts.append(plural(len((b.get("inbox") or {}).get("items") or []), "possible action item"))
     k = len((b.get("events") or {}).get("items") or [])
     if k:
         parts.append(plural(k, "thing") + " to do")
@@ -698,16 +727,28 @@ def render_text(b: dict) -> str:
         for a in b["newsletters"].get("also_in") or []:
             L.append("Also in: " + _join(" ", _join("—", a.get("sender"), a.get("subject")), a.get("url")))
         L.append("")
-    if b.get("events") and b["events"].get("items"):
+    if b.get("events") and (b["events"].get("items") or b["events"].get("ongoing") or b["events"].get("notice")):
         L.append(_join(" · ", "Events you might be interested in", b["events"].get("city")))
-        for it in sorted(b["events"]["items"], key=lambda x: str(x.get("date_iso") or "")):
+        for it in sorted(b["events"].get("items") or [], key=event_order):
             L.append(_join(" · ", it.get("date_iso"), when(it, b["events"].get("tz")), it.get("name"),
-                           it.get("venue"), "open evening" if it.get("open") and not it.get("conflict") else "",
+                           it.get("venue"), "clashes with your calendar" if it.get("conflict") else "open evening" if it.get("open") else "",
                            it.get("room"), it.get("url")))
+        for o in b["events"].get("ongoing") or []:
+            L.append(_join(" · ", f"Ongoing: {o.get('name')}", o.get("venue"),
+                           f"thru {o['until']}" if o.get("until") else "", o.get("url")))
+        if b["events"].get("notice"):
+            L.append(str(b["events"]["notice"]))
         L.append("")
     L.append((b.get("footer") or {}).get("signoff") or DEFAULT_SIGNOFF)
     L.append(f"Template built by @judyleeisme · {CREDIT_URL}")
     return "\n".join(L)
+
+
+def _known(b, key, allowed, default):
+    value = str(b.get(key) or "").strip().lower()
+    if value and value not in allowed:
+        print(f"warning: unknown {key} {value!r}; using the default.", file=sys.stderr)
+    return value if value in allowed else default
 
 
 def main() -> int:
@@ -720,14 +761,24 @@ def main() -> int:
     ap.add_argument("--layout", choices=["one", "two"], help="two columns that stack on phones (default), or one column")
     ap.add_argument("--out-html", default="brief.html")
     ap.add_argument("--out-text", default="brief.txt")
-    ap.add_argument("--today", help="YYYY-MM-DD, for date bands (default: today)")
+    ap.add_argument("--today", help="YYYY-MM-DD, for date bands (default: the brief's date_iso, else today)")
     a = ap.parse_args()
     with open(a.brief, encoding="utf-8") as fh:
         b = json.load(fh)
-    T = build_theme(a.theme or b.get("theme") or "paper", a.font or b.get("font"), a.accent or b.get("accent"))
-    LAYOUT = a.layout or b.get("layout") or "two"
+    # A typo in the settings shouldn't cost anyone their morning email: warn and use the default.
+    theme = a.theme or _known(b, "theme", THEMES, "paper")
+    fnt = a.font or _known(b, "font", FONTS, None)
+    accent = a.accent or b.get("accent")
+    if accent and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(accent)):
+        print(f"warning: accent {accent!r} should look like #7A2232; using the palette's color.", file=sys.stderr)
+        accent = None
+    T = build_theme(theme, fnt, accent)
+    LAYOUT = a.layout or _known(b, "layout", ("one", "two"), "two")
     CARD_W = 880 if LAYOUT == "two" else 600
-    ref = date.fromisoformat(a.today) if a.today else date.today()
+    try:
+        ref = date.fromisoformat(a.today or b.get("date_iso"))
+    except (TypeError, ValueError):
+        ref = date.today()
     html = render_html(b, ref)
     size = len(html.encode("utf-8"))
     if size > MAX_HTML_BYTES:
