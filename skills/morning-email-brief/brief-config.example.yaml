@@ -17,6 +17,7 @@ look:
   accent: ""                   # optional custom accent, e.g. "#E4572E" (overrides the palette's)
   font: editorial              # editorial | modern | clean | bookish
   layout: two                  # two = two columns on a computer, one on phones | one = always one column
+  signoff: ""                  # optional closing line; empty = the standard one
   playful_headlines: false     # true = a short warm line instead of "Good morning" some days
   # Section titles use monochrome text symbols (✿ ❀ ⌕ ✎ ☆), never color emoji.
 
@@ -46,7 +47,7 @@ inbox:
 
 today:
   calendars: all
-  hide: [Focus time, Lunch]
+  hide: []                     # e.g. [Focus time, Commute]; matches event titles
 
 weather:
   show: true                   # false = no weather anywhere in the brief (nothing to connect)
@@ -81,4 +82,5 @@ birthdays:
 affirmations:
   source: ""                   # paste a Notion / Google Doc link, or a local path
   exclude_sections: []
+  list: []                     # or keep the lines right here (used when source is empty)
 
