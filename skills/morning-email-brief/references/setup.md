@@ -134,7 +134,7 @@ be left out of the draw. If you can't read it, say which connector to turn on or
 local `affirmations.md`.
 
 ## Step 2: Write the config
-Write `brief-config.yaml` next to `SKILL.md`, including `profile.first_name` from Card 1.
+Write `brief-config.yaml` (see "Where settings live" in `SKILL.md`), including `profile.first_name` from Card 1.
 Picking Calendar turns on `today` and `week_ahead`. Set `weather.units` to `f` in the
 United States and `c` elsewhere (from their home city). Leave `look.layout` at `two`. Store **preferences only**: no email
 contents, and no names beyond the ones they chose. Show a short numbered summary
@@ -143,8 +143,11 @@ and make my first brief" · Change something: "Type what to change".
 
 ## Step 3: First run
 Run a brief right away in draft mode so they can see it in their theme, then offer to
-schedule it (and install the events scout if they picked Chrome sources).
+schedule it, with their settings inside the scheduled task when `SKILL.md` calls for it (and install the events scout if they picked Chrome sources).
 
-**Weather in the cloud.** If they picked Calendar and the brief will run in Claude's cloud,
-the weather site is blocked until they allow it, even if weather worked in this chat. Show them
-the "Turning weather on" steps in `modules/weather.md`: it's one website to add, once.
+**Weather: on or off.** If they picked Calendar and the brief will run in Claude's cloud, ask one
+small card: "Want weather in your brief? It's free, with no API key. You'd allow one website in
+your Claude settings, once." · Yes, show me how (Recommended): "About a minute. Needs a paid plan" ·
+No weather: "Skip it. Nothing to connect". For yes, show the "Turn weather on" steps in
+`modules/weather.md`. For no, save `weather.show: false`. On their own computer, leave it on;
+there's nothing to connect.
