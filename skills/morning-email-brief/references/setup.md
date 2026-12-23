@@ -144,3 +144,7 @@ and make my first brief" · Change something: "Type what to change".
 ## Step 3: First run
 Run a brief right away in draft mode so they can see it in their theme, then offer to
 schedule it (and install the events scout if they picked Chrome sources).
+
+**Weather in the cloud.** If they picked Calendar and the brief will run in Claude's cloud,
+the weather site is blocked until they allow it, even if weather worked in this chat. Show them
+the "Turning weather on" steps in `modules/weather.md`: it's one website to add, once.
