@@ -21,7 +21,8 @@ content and strip the HTML tags before reading.
 **For each issue**, read it and write a summary of 1–2 lines (≤28 words) with the
 actual takeaway, not "this issue discusses…". Link to the post's web URL if
 the email has one ("view in browser", Substack post link), else the thread URL.
-Add `minutes`: estimated reading time of the full post (words ÷ 230, rounded up).
+Add `minutes`: estimated reading time of the full post (words ÷ 230, rounded up). Leave it out if you only read part of the post and it doesn't
+state a reading time.
 
 **Deadlines:** if an issue mentions a dated deadline that fits the reader (a call for
 entries, an application, an early-bird price ending) within the next 5 days, also add it

@@ -1,7 +1,7 @@
 # ❀ Week ahead (every day)
 
 Every brief looks at the next 5 days (today through four days out) and adds up to 5
-short lines, one per day that matters:
+short lines, one per day that matters. Use the same `today.calendars` and `today.hide` settings as Today's meetings:
 
 - the busiest day (count of events, back-to-backs)
 - deadlines or bills due: from Possible action items and the calendar, **plus any dated

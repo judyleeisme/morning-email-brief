@@ -1,6 +1,7 @@
 # ☆ Events you might be interested in
 
-Runs only on `events.days` (default Mon + Thu). Skip if a brief already sent today
+Runs only on `events.days` (default Mon + Thu), **plus the first run after setup**, so they see
+what it looks like. Skip if a brief already sent today
 included an Events section. If `events.search_every` is `every_other_week`, also skip it when a
 brief in the last 13 days had one.
 

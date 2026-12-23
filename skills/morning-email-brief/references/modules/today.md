@@ -7,11 +7,12 @@ Needs a calendar connection (e.g. Google Calendar). Read today's events from
 Set `today.tz` to the IANA time zone the user is in today (e.g. `America/Los_Angeles`).
 **Every time shows its time zone**, written compactly: "9:30am PST", "7pm EST"
 (the renderer adds the abbreviation from the `tz` field, so PST/PDT and EST/EDT switch
-automatically). Use the time zone of where the thing happens.
+automatically).
 For `where`, use a short place name: a venue, neighborhood, or city ("Pasadena",
 "Zoom"). Never show a full street address, especially not their home's.
-Skip all-day reminders, declined events, events that already ended before the brief is
-sent, and anything matching `today.hide` (e.g. focus blocks, meals). Show times in the
+Skip all-day reminders, declined events, events that already ended before a scheduled brief is
+sent (**in a first run or preview, keep all of today's events**, even if it's evening, so they
+see a real example), and anything matching `today.hide` (e.g. focus blocks, meals). Show times in the
 time zone the user is in today (their trip city if ➶ Trip mode says they're away), even
 when an event was created in another time zone.
 

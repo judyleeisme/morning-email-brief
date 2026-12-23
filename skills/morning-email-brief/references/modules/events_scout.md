@@ -52,7 +52,8 @@ scripts/run_scout.sh ──► scout_due.py: is the last scout older than events
      "ongoing": [...], "signed_out": ["Spotify"], "screened": 31, "source_counts": {...}}`
 4. Also save it as a Gmail **draft** (no recipients) with subject
    `[morning-email-brief] events scout <YYYY-MM-DD>` and the JSON as the plain-text body.
-   Delete older scout drafts first, so only the newest remains. Touch no other draft.
+   If an older scout draft exists and your Gmail tools can edit drafts, update that one;
+   otherwise add a new one. The brief always reads the newest. Never delete a draft.
 5. Run `python3 scripts/scout_due.py --mark-done` if steps 3–4 worked, **even if a site was signed
    out**: list that site in `signed_out` and move on, so one login wall doesn't restart Claude
    all day.
@@ -70,14 +71,23 @@ trigger waits about 6 hours between unfinished attempts, so it won't burn throug
    it in your final reply (not in the email).
 
 ## Install the trigger (one time, during setup)
+**Needs:** Claude Code for the terminal, signed in (the desktop app alone has no `claude`
+command), the Claude in Chrome extension, and a copy of `brief-config.yaml` next to `SKILL.md`
+**on that computer**. If they set up in the Claude app, give them that file and tell them where it goes.
+If they don't have or want Claude Code, leave the Chrome sources off and say why in one line.
+For concerts, offer to type a few favorite artists instead
+(`events.sources.ticketing.favorite_artists`), which works from anywhere.
+
 - **macOS:** `bash scripts/install_scout.sh`. Creates a LaunchAgent that runs at login and
   hourly while the Mac is awake, so a scout happens within about an hour of opening the lid. It does nothing unless a scout is due, so it's cheap.
   Undo: `bash scripts/install_scout.sh --uninstall`.
 - **Windows / Linux:** run `scripts/run_scout.sh` from Task Scheduler ("At log on" +
   repeat hourly) or cron (`@reboot` plus `0 * * * *`).
-- **Claude app only (no Claude Code):** create a scheduled task that runs every 2 hours
-  with the prompt "Run the events scout from my morning-email-brief skill if one is due."
-  It exits fast when there's nothing to do or the computer is off.
 
-The first run should be interactive (`claude --chrome`) so the user can approve the
-browser and Gmail tools once; later headless runs reuse those permissions.
+**What it may do on its own.** Nobody is there to click "allow", so `run_scout.sh` allows a
+short list up front: open and read pages in Chrome, search the web, save its own two result files,
+record that it ran, and search for or write Gmail drafts. It can't click, type, or fill in forms on a
+site, or send mail. Anything else is refused.
+
+**Do the first run together:** open `claude --chrome` in a terminal, say "run the events scout",
+and check that `events-scout.json` was saved. If a later run can't save, `.scout.log` says so.

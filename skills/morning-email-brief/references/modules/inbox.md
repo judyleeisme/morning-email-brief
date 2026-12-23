@@ -1,4 +1,4 @@
-# ☆ Possible action items (inbox triage)
+# ⌕ Possible action items (inbox triage)
 
 Non-newsletter mail in the window that is **interesting or needs action**:
 
@@ -35,7 +35,7 @@ Pick **2–6 items** total, ranked by urgency. Tag each:
 One line each: **who**, then what and by when, **in your own words** (never paste the
 email). Link = the thread URL.
 
-Nothing qualifies → `inbox.items = []`; the renderer shows "Nothing needs you today ☆".
+Nothing qualifies → `inbox.items = []`; the renderer shows "Nothing needs you today.".
 
 Output:
 ```json

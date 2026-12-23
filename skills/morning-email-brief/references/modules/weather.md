@@ -36,10 +36,14 @@ task's own cloud environment: Edit > Cloud environment > settings icon > Network
 Limited > Allowed domains. If Claude Code runs the brief on their own computer, there is
 nothing to turn on.
 
+If Calendar isn't one of their add-ons, also set `components.weather: true` and ask for their home
+city if it isn't saved; otherwise weather has nowhere to show.
+
 ## Turn weather off
 When they say "turn off weather in my morning brief" (or "no weather"), set `weather.show: false` wherever their
 settings are saved (see "Where settings live" in `SKILL.md`) and confirm in one line. Everything
-else in the brief stays the same. "Turn weather back on" sets it to `true`.
+else in the brief stays the same. "Turn weather back on" sets it to `true`; if the brief runs in
+the cloud, also show the "Turn weather on" steps in case they never allowed the site.
 
 ## Good to know
 Don't scrape weather web pages as a fallback: in testing, a fetched forecast page came
